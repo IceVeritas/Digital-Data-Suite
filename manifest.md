@@ -1,4 +1,4 @@
-# GigaVeritas Digital Evidence Suite
+# GigaVeritas Digital Data Suite
 ## Project Manifest
 
 **Manifest Version:** 1.1.0  
@@ -15,7 +15,7 @@
 **Project Repository:** `GigaVeritas-Digital-Evidence-Suite`  
 **Ecosystem:** GigaVeritas / IceVeritas
 
-The GigaVeritas Digital Evidence Suite is a modular ecosystem for digital evidence acquisition, preservation, processing, verification, and documentation.
+The GigaVeritas Digital Data Suite is a modular ecosystem for digital evidence acquisition, preservation, processing, verification, and documentation.
 
 The Suite brings together independent tools and components under a common architectural framework. Its purpose is to provide a structured and traceable workflow for handling digital material while preserving the distinction between original evidence, derived artifacts, processing records, and verification data.
 
