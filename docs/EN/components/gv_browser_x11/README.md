@@ -1,6 +1,6 @@
 # GV Browser X11
 
-**GigaVeritas Digital Evidence Suite - Browser Acquisition Component**
+**GigaVeritas Digital Data Suite — Browser Acquisition Component**
 
 | Property | Value |
 |---|---|
@@ -17,7 +17,7 @@
 
 GV Browser X11 is an experimental browser-based acquisition component of the GigaVeritas ecosystem.
 
-It launches Chromium with a dedicated browser profile and provides a graphical interface for manual or sequential navigation and evidence capture.
+It launches Chromium with a dedicated browser profile and provides a graphical interface for manual or sequential navigation and data capture.
 
 The component is designed to preserve multiple representations of a web page or its visible desktop context, together with associated metadata, cryptographic hashes, and acquisition records.
 
@@ -52,7 +52,7 @@ When enabled in `config.json`, the component loads URLs from a predefined list a
 
 Sequential navigation requires a non-empty, valid URL list.
 
-### 2.3 Evidence capture modes
+### 2.3 Data capture modes
 
 The graphical interface provides four capture modes:
 
@@ -67,7 +67,7 @@ The selected capture mode determines the PNG acquisition method.
 
 A corresponding MHTML snapshot of the active Chromium page is also generated.
 
-## 3. Evidence package structure
+## 3. Data package structure
 
 Each acquisition is assigned a record identifier and stored in an individual directory under the configured output directory.
 
@@ -81,7 +81,7 @@ watch_dir/
     ├── fsb_doc_chr-0001-CAP-0001_full.png
     ├── fsb_doc_chr-0001-CAP-0001.mhtml
     ├── fsb_doc_chr-0001-CAP-0001.meta.json
-    ├── EVIDENCE_fsb_doc_chr-0001-CAP-0001.txt
+    ├── DATA_fsb_doc_chr-0001-CAP-0001.txt
     └── manifest.json
 ```
 
@@ -113,7 +113,7 @@ It includes:
 - PNG and MHTML filenames.
 - SHA-256 hashes of both artifacts.
 
-### 3.4 TXT evidence record
+### 3.4 TXT data record
 
 A human-readable acquisition record containing the principal metadata, hashes, tool version, and operator annotation.
 
@@ -125,13 +125,13 @@ The `manifest.json` file follows the schema identifier:
 
 It indexes the captures associated with an individual record.
 
-The manifest is updated atomically. Existing evidence artifacts are not modified when a new capture is registered.
+The manifest is updated atomically. Existing data artifacts are not modified when a new capture is registered.
 
 ## 4. Integrity and acquisition logging
 
 GV Browser calculates SHA-256 hashes for the PNG and MHTML artifacts.
 
-Evidence files are created using exclusive file creation, preventing accidental overwriting of existing files.
+Data files are created using exclusive file creation, preventing accidental overwriting of existing files.
 
 The component also maintains a chronological JSON Lines log:
 
@@ -247,7 +247,7 @@ Example:
 
 ```bash
 python3 beta_gv_browser_x11.py \
-  --watch-dir "/path/to/evidence/inbox" \
+  --watch-dir "/path/to/data/inbox" \
   --prefix "AUD-WEB" \
   --start-index 1
 ```
@@ -256,7 +256,7 @@ To specify a Chromium executable explicitly:
 
 ```bash
 python3 beta_gv_browser_x11.py \
-  --watch-dir "/path/to/evidence/inbox" \
+  --watch-dir "/path/to/data/inbox" \
   --browser-bin "/usr/bin/chromium"
 ```
 
@@ -268,7 +268,7 @@ Each capture receives a sequential capture identifier within its record.
 
 The operator can choose whether to continue adding captures to the current record directory or create a new record.
 
-Existing evidence filenames are not overwritten.
+Existing data filenames are not overwritten.
 
 The component maintains the active record context during the running session.
 
@@ -276,15 +276,15 @@ The component maintains the active record context during the running session.
 
 GV Browser X11 provides an acquisition output directory intended to be monitored by `ingesta.py`.
 
-Its evidence package contains:
+Its data package contains:
 
 - PNG visual acquisition.
 - MHTML page snapshot.
 - JSON acquisition metadata.
-- TXT evidence record.
+- TXT data record.
 - JSON record manifest.
 
-These artifacts provide structured inputs for subsequent evidence ingestion, preservation, integrity processing, and reporting stages.
+These artifacts provide structured inputs for subsequent data ingestion, preservation, integrity processing, and reporting stages.
 
 The component does not itself perform the complete downstream forensic workflow.
 
@@ -307,23 +307,19 @@ The browser uses a dedicated profile to separate its session data from the opera
 
 The CDP debugging endpoint is configured on a local TCP port. The host must be protected against unauthorized local access to that endpoint.
 
-Evidence directories should be stored with appropriate filesystem permissions and included in the project's preservation and backup procedures.
+Data directories should be stored with appropriate filesystem permissions and included in the project's preservation and backup procedures.
 
 Operator annotations should be factual, descriptive, and distinguish direct observations from interpretations.
 
-
 ## 13. Development status
 
-**GV Browser X11 1.2.0 Beta**
-
-This component is currently in beta development.
+**GV Browser X11 1.2.0 is an experimental implementation.**
 
 Its current scope includes Chromium session control, manual and sequential navigation, four acquisition modes, SHA-256 artifact hashing, JSON metadata, record manifests, and UTC JSONL event logging.
 
-Further testing and validation are required before considering the component stable or making claims about forensic reproducibility, evidentiary reliability, or suitability for specific legal proceedings.
-
+Further validation is required before making claims about forensic reproducibility, evidentiary reliability, or suitability for specific legal proceedings.
 
 ---
 
-**GigaVeritas Digital Evidence Suite**  
-*Evidence acquisition, integrity and provenance.*
+**GigaVeritas Digital Data Suite**  
+*Data acquisition, integrity and provenance.*
