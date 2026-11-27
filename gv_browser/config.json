@@ -1,0 +1,25 @@
+{
+  "_metadata": {
+    "project": "GigaVeritas Digital Data Suite",
+    "ecosystem": "IceVeritas",
+    "component": "GV Browser",
+    "file": "config.json",
+    "file_type": "Runtime Configuration",
+    "purpose": "Defines runtime settings for logging and initial URL configuration.",
+    "format": "JSON",
+    "status": "Active Configuration",
+    "version": "1.0.0"
+  },
+  "logging": {
+    "enabled": true,
+    "directory": "../Logs",
+    "filename": "gv_browser.log"
+  },
+  "url_list": {
+    "enabled": true,
+    "items": [
+      "https://www.google.com/",
+      "https://www.google.com/maps"
+    ]
+  }
+}
