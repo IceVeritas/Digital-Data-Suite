@@ -1,6 +1,6 @@
 # GV Browser X11
 
-**GigaVeritas Digital Evidence Suite — Browser Acquisition Component**
+**GigaVeritas Digital Evidence Suite - Browser Acquisition Component**
 
 | Property | Value |
 |---|---|
