@@ -130,6 +130,13 @@
     font-family: var(--iv-motto-font);
     font-weight: var(--iv-motto-weight);
     color: var(--iv-motto-color);
+   
     letter-spacing: var(--iv-motto-spacing);
     text-transform: var(--iv-motto-transform);
+}
+.iv-logo {
+    width: var(--iv-logo-size);
+    height: auto;
+    object-fit: contain;
+    display: block;
 }
