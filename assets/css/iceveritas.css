@@ -1,0 +1,103 @@
+
+/* ==========================================================
+   ICEVERITAS — DESIGN SYSTEM
+   GigaVeritas Digital Evidence Framework
+   ========================================================== */
+
+:root {
+
+    /* 01. PALETA CROMÁTICA PRINCIPAL */
+
+    --iv-background:       #0B1030;
+    --iv-accent:           #8DF9FC;
+    --iv-surface:          #151D3B;
+    --iv-text:             #E8EDF5;
+    --iv-text-muted:       #94A3B8;
+
+
+    /* 02. COLORES COMPLEMENTARIOS */
+
+    --iv-border:           #293451;
+    --iv-surface-hover:    #1D2848;
+    --iv-accent-hover:     #B5FCFE;
+    --iv-accent-muted:     rgba(141, 249, 252, 0.10);
+    --iv-transparent:      transparent;
+
+
+    /* 03. ESTADOS DE VERIFICACIÓN */
+
+    --iv-success:          #4ADE80;
+    --iv-warning:          #FBBF24;
+    --iv-error:            #F87171;
+    --iv-info:             #60A5FA;
+    --iv-neutral:          #94A3B8;
+
+
+    /* 04. TIPOGRAFÍA */
+
+    --iv-font-primary:     'Inter', system-ui, sans-serif;
+    --iv-font-mono:        'JetBrains Mono', monospace;
+
+    --iv-font-weight-normal:    400;
+    --iv-font-weight-medium:    500;
+    --iv-font-weight-semibold:  600;
+    --iv-font-weight-bold:      700;
+
+
+    /* 05. TAMAÑOS TIPOGRÁFICOS */
+
+    --iv-font-xs:          0.75rem;
+    --iv-font-sm:          0.875rem;
+    --iv-font-base:        1rem;
+    --iv-font-lg:          1.125rem;
+    --iv-font-xl:          1.25rem;
+    --iv-font-2xl:         1.5rem;
+    --iv-font-3xl:         2rem;
+    --iv-font-4xl:         2.5rem;
+
+    --iv-line-height:      1.6;
+    --iv-line-height-title: 1.2;
+
+
+    /* 06. IDENTIDAD INSTITUCIONAL */
+
+    --iv-motto-font:       var(--iv-font-mono);
+    --iv-motto-color:      var(--iv-accent);
+    --iv-motto-weight:     500;
+    --iv-motto-spacing:    0.12em;
+    --iv-motto-transform:  uppercase;
+
+
+    /* 07. ESPACIADO */
+
+    --iv-space-xs:         0.25rem;
+    --iv-space-sm:         0.5rem;
+    --iv-space-md:         1rem;
+    --iv-space-lg:         1.5rem;
+    --iv-space-xl:         2rem;
+    --iv-space-2xl:        3rem;
+    --iv-space-3xl:        4rem;
+
+
+    /* 08. BORDES */
+
+    --iv-border-width:     1px;
+    --iv-radius-sm:        4px;
+    --iv-radius-md:        6px;
+    --iv-radius-lg:        8px;
+
+
+    /* 09. DIMENSIONES */
+
+    --iv-container-width:  1280px;
+    --iv-content-width:    960px;
+    --iv-header-height:    80px;
+    --iv-logo-size:        48px;
+
+
+    /* 10. TRANSICIONES */
+
+    --iv-transition-fast:  150ms ease;
+    --iv-transition-base:  250ms ease;
+
+}
