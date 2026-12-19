@@ -134,9 +134,21 @@
     letter-spacing: var(--iv-motto-spacing);
     text-transform: var(--iv-motto-transform);
 }
-.iv-logo {
-    width: var(--iv-logo-size);
-    height: auto;
-    object-fit: contain;
-    display: block;
+/* ICEVERITAS — HEADER */
+
+.iv-header {
+    background-color: var(--iv-background);
+    border-bottom: 1px solid var(--iv-border);
+}
+
+.ice-veritas-logo {
+    color: var(--iv-accent);
+    font-size: var(--iv-font-2xl);
+    font-weight: var(--iv-font-weight-semibold);
+    letter-spacing: 0.08em;
+}
+
+.iv-header h1 {
+    color: var(--iv-text);
+    font-weight: var(--iv-font-weight-medium);
 }
