@@ -100,6 +100,29 @@
 
     --iv-transition-fast:  150ms ease;
     --iv-transition-base:  250ms ease;
+   /* 11. INTEGRACIÓN CON BOOTSTRAP */
+
+--bs-body-bg: var(--iv-background);
+--bs-body-color: var(--iv-text);
+--bs-body-font-family: var(--iv-font-primary);
+--bs-body-line-height: var(--iv-line-height);
+
+--bs-font-sans-serif: var(--iv-font-primary);
+--bs-font-monospace: var(--iv-font-mono);
+
+--bs-primary: var(--iv-accent);
+--bs-primary-rgb: 141, 249, 252;
+
+--bs-secondary-color: var(--iv-text-muted);
+--bs-secondary-bg: var(--iv-surface);
+
+--bs-border-color: var(--iv-border);
+
+--bs-link-color: var(--iv-accent);
+--bs-link-color-rgb: 141, 249, 252;
+
+--bs-link-hover-color: var(--iv-accent-hover);
+--bs-link-hover-color-rgb: 181, 252, 254;
 
 }
 
