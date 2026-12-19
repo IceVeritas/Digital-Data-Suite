@@ -141,13 +141,24 @@
     border-bottom: 1px solid var(--iv-border);
 }
 
-.ice-veritas-logo {
-    color: var(--iv-accent);
-    font-size: var(--iv-font-2xl);
-    font-weight: var(--iv-font-weight-semibold);
-    letter-spacing: 0.08em;
+ice-veritas-logo {
+  position: absolute;
+  top: 30px;
+  left: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  line-height: 1.35;
+  color: #d7e5eb;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  max-width: 48%;
+  box-sizing: border-box;
 }
-
 .iv-header h1 {
     color: var(--iv-text);
     font-weight: var(--iv-font-weight-medium);
