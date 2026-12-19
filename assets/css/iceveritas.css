@@ -5,6 +5,7 @@
    ========================================================== */
 
 :root {
+   
 
     /* 01. PALETA CROMÁTICA PRINCIPAL */
 
@@ -100,4 +101,12 @@
     --iv-transition-fast:  150ms ease;
     --iv-transition-base:  250ms ease;
 
+}
+
+.iv-motto {
+    font-family: var(--iv-motto-font);
+    font-weight: var(--iv-motto-weight);
+    color: var(--iv-motto-color);
+    letter-spacing: var(--iv-motto-spacing);
+    text-transform: var(--iv-motto-transform);
 }
