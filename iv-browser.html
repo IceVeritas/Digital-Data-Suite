@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>IV Browser | Adquisición y preservación de evidencia digital</title>
+        <meta name="description" content="IV Browser: adquisición gráfica controlada, contexto técnico, ingesta, cadena de custodia, firmas digitales, árboles de Merkle y verificación temporal de expedientes digitales.">
+        <meta name="author" content="IceVeritas">
+        <meta name="robots" content="index, follow">
+        <meta name="theme-color" content="#0B1030">
+        <!-- Open Graph (WhatsApp, Telegram, LinkedIn, Facebook) -->
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="es_ES">
+        <meta property="og:site_name" content="IceVeritas">
+        <meta property="og:title" content="IV Browser | Adquisición y preservación de evidencia digital">
+        <meta property="og:description" content="Del registro de adquisición al expediente verificable de forma independiente.">
+        <meta property="og:url" content="https://icedux.com/iv-browser.html">
+        <meta property="og:image" content="https://icedux.com/assets/img/iv-iceveritas-og.png">
+         <meta property="og:image:width" content="1200"> 
+        <meta property="og:image:height" content="675">
+        <meta property="og:image:alt" content="IceVeritas — Herramientas OSINT y evidencia digital">
+        <!-- Twitter / X -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="IV Browser | Adquisición y preservación de evidencia digital">
+        <meta name="twitter:description" content="Del registro de adquisición al expediente verificable de forma independiente.">
+        <meta name="twitter:image" content="https://icedux.com/assets/img/iv-iceveritas-og.png">
+        <meta name="twitter:image:alt" content="IceVeritas — Herramientas OSINT y evidencia digital">
+        <!-- URL canónica e iconos -->
+        <link rel="canonical" href="https://icedux.com/iv-browser.html">
+        <link rel="icon" type="image/x-icon" href="assets/icons/iv_browser.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+        <link rel="manifest" href="site.webmanifest">
+        <link href="assets/css/bootstrap.css" rel="stylesheet">
+        <link href="assets/css/iceveritas.css" rel="stylesheet">
+        <link href="assets/css/iv-browser.css" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <script defer src="assets/js/iv-browser-merkle.js"></script>
+    </head>
+    <body class="ivb-page">
+        <header class="ivb-top">
+            <div class="ivb-shell">
+                <nav class="ivb-nav" aria-label="Navegación principal">
+                    <a class="ivb-brand" href="index.html"><img src="assets/img/logo/iceveritas_isotipo_transparente_92_92.png" width="40" height="40" alt="">IceVeritas OSINT y Software</a>
+                    <a href="index.html">← Inicio</a>
+                </nav>
+                <div class="ivb-hero">
+                    <div>
+                        <p class="ivb-edition">GigaVeritas Digital Data Suite · 1.4.0 Beta 3</p>
+                        <h1>IV Browser</h1>
+                        <p class="ivb-hero-sub">Adquisición y preservación de evidencia digital</p>
+                        <p>Un entorno de escritorio para producir registros documentales verificables a partir de contenido visible y de su contexto técnico, incorporar los archivos a un expediente y comprobar su integridad, procedencia y evidencias de confianza y tiempo</p>
+                        <a href="https://github.com/IceVeritas/GigaVeritas-Digital-Data-Suite" target="_blank" rel="noopener noreferrer">Repositorio y documentación ↗</a>
+                    </div>
+                    <dl class="ivb-hero-summary">
+                        <dt>Adquisición</dt>
+                        <dd>Chromium · CDP · X11 · cuatro modalidades gráficas</dd>
+                        <dt>Preservación</dt>
+                        <dd>Originales separados · derivados · manifiestos · custodia</dd>
+                        <dt>Verificación</dt>
+                        <dd>Integridad · Merkle · CMS / X.509 · RFC 3161 · OpenTimestamps</dd>
+                    </dl>
+                </div>
+            </div>
+        </header>
+        <main class="ivb-content ivb-shell">
+            <nav class="ivb-toc" aria-label="Contenido de la página">
+                <a href="#adquisicion">Adquisición</a>
+                <a href="#ingesta">Ingesta y custodia</a>
+                <a href="#verificacion">Verificación</a>
+                <a href="#ejemplo">Expediente IV-0001</a>
+                <a href="#validacion">Validación y límites</a>
+            </nav>
+            <section id="adquisicion" aria-labelledby="ivb-acq-title">
+                <h2 id="ivb-acq-title">Documentar el contenido y su contexto</h2>
+                <p>IV Browser utiliza un entorno Chromium controlado con perfil separado y herramientas gráficas de Linux X11. El operador selecciona qué desea documentar y puede reunir varias adquisiciones bajo un mismo identificador de registro. Cada captura conserva sus propios identificadores y referencias.</p>
+                <div class="ivb-modes">
+                    <article>
+                        <h3>Página completa</h3>
+                        <p>Captura el contenido renderizado de la página, también fuera de la zona inicialmente visible, dentro de los límites del navegador y del mecanismo de captura.</p>
+                    </article>
+                    <article>
+                        <h3>Área seleccionada</h3>
+                        <p>Registra la región elegida dentro del contenido de la página cuando solo interesa un fragmento concreto.</p>
+                    </article>
+                    <article>
+                        <h3>Ventana del navegador</h3>
+                        <p>Documenta la ventana de Chromium en X11, incluyendo los elementos visibles de la interfaz y el contenido mostrado.</p>
+                    </article>
+                    <article>
+                        <h3>Región del escritorio</h3>
+                        <p>Permite adquirir una región de la pantalla en X11. El contexto visible puede abarcar elementos que queden fuera del contenido de una página web.</p>
+                    </article>
+                </div>
+                <div class="ivb-split ivb-context">
+                    <div>
+                        <h3>Artefactos nativos por captura</h3>
+                        <ul>
+                            <li>
+                                <strong>PNG:</strong> representación visual de lo adquirido.
+                            </li>
+                            <li>
+                                <strong>MHTML:</strong> archivo de página y recursos que Chromium consiga conservar.
+                            </li>
+                            <li>
+                                <strong>JSON:</strong> URL, título, fecha declarada, modo de captura, detalles técnicos y huellas de los artefactos.
+                            </li>
+                            <li>
+                                <strong>TXT:</strong> registro documental legible, contexto y observaciones del operador.
+                            </li>
+                        </ul>
+                        <p>El manifiesto de registro v2 indexa los cuatro artefactos con sus huellas SHA-256. Puede incluir múltiples capturas y una firma CMS separada.</p>
+                    </div>
+                    <div>
+                        <h3>Contexto DNS e identificación técnica</h3>
+                        <p>La adquisición registra, cuando están disponibles, resultados de resolución y consultas DNS. Esta información permite situar el dominio y documentar las observaciones técnicas durante la adquisición.</p>
+                        <div class="ivb-note">
+                            <p><strong>Distinción importante.</strong> Una IP obtenida mediante DNS no acredita la conexión efectiva del navegador. La hora registrada por el equipo tampoco equivale a una fecha certificada por una autoridad de tiempo.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="ingesta" aria-labelledby="ivb-ing-title">
+                <h2 id="ivb-ing-title">De la adquisición al expediente portátil</h2>
+                <div class="ivb-split">
+                    <div>
+                        <ol class="ivb-timeline">
+                            <li>
+                                <strong>Incorporación controlada</strong>Ingesta puede ejecutarse como proceso independiente y observar el directorio de adquisición. Comprueba estabilidad, manifiestos y referencias de los archivos antes de incorporarlos.
+                            </li>
+                            <li>
+                                <strong>Preservación de los originales</strong>Las copias de preservación mantienen los bytes del original. Los PNG con metadatos embebidos se guardan por separado y disponen de una huella propia.
+                            </li>
+                            <li>
+                                <strong>Derivados documentales</strong>La conversión PNG a PDF facilita la consulta. El informe de conversión vincula su archivo de origen con el PDF mediante rutas, tamaños y huellas. Un PDF es un derivado, con identidad propia.
+                            </li>
+                            <li>
+                                <strong>Custodia y cierre</strong>La cadena JSONL registra operaciones encadenadas. El manifiesto de ejecución inventaría los archivos y sus relaciones. El cierre exige resolver las discrepancias que impidan finalizar de forma coherente.
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="ivb-tree">
+                        <h3>Estructura de preservación</h3>
+                        <pre>RUN_ID/
+├── originals/
+│   └── IV-0001/
+│       ├── captura.png
+│       ├── captura.mhtml
+│       ├── captura.meta.json
+│       ├── EVIDENCE_*.txt
+│       ├── manifest.json
+│       └── manifest.json.p7s (opcional)
+├── sealed/
+│   └── IV-0001/…png
+├── derivatives/
+│   └── IV-0001/…pdf + conversión.json
+├── logs/
+├── ingesta_custody_log.jsonl
+├── ingesta_manifest.json
+└── proofs/
+    ├── merkle_tree_*.json
+    └── recibo y token temporal (opcional)</pre>
+                        <small>Esquema ilustrativo de Beta 3. Los nombres exactos dependen del registro, la modalidad y la configuración.</small>
+                    </div>
+                </div>
+                <div class="ivb-note">
+                    <p>Las rutas relativas y la separación entre originales, sellados y derivados permiten trasladar el expediente cerrado y repetir las comprobaciones sin depender del directorio inicial de adquisición. Las interrupciones y los estados pendientes se gestionan mediante mecanismos de recuperación; una discrepancia no se convierte en un éxito.</p>
+                </div>
+            </section>
+            <section id="verificacion" aria-labelledby="ivb-ver-title">
+                <h2 id="ivb-ver-title">Verificar propiedades distintas de la evidencia</h2>
+                <p>La evaluación se realiza por capas. Cada mecanismo responde a una pregunta diferente y los resultados se conservan por separado.</p>
+                <div class="ivb-crypto">
+                    <article>
+                        <h3>SHA-256 e inventarios</h3>
+                        <p>Identifican cambios en los bytes y permiten detectar archivos ausentes o modificados al contrastarlos con una referencia fiable. Los manifiestos v2 abarcan los cuatro artefactos nativos por captura.</p>
+                    </article>
+                    <article>
+                        <h3>Árbol de Merkle</h3>
+                        <p>Una raíz criptográfica compromete el conjunto inventariado y el manifiesto de cierre. Las pruebas de inclusión permiten reconstruir la raíz desde una hoja. El cierre independiente comprueba asimismo archivos, inventario y procedencia.</p>
+                    </article>
+                    <article>
+                        <h3>Firma CMS / PKCS#7</h3>
+                        <p>La firma separada del manifiesto vincula sus bytes a una clave de firma. La evaluación X.509 distingue validez matemática, certificado, cadena de confianza, huella del firmante autorizado y evidencia de revocación mediante CRL u OCSP conforme al perfil.</p>
+                    </article>
+                    <article>
+                        <h3>RFC 3161</h3>
+                        <p>Un sello validado vincula la huella del manifiesto de cierre a un instante atestiguado por la TSA. Se verifican el token, la huella (<code class="ivb-term">messageImprint</code>), la política declarada, la firma y la cadena del certificado (incluida su habilitación para sellado de tiempo), además de la solicitud, el estado de la respuesta, el <code class="ivb-term">nonce</code> si se incluyó y la revocación conforme al perfil.</p>
+                    </article>
+                    <article>
+                        <h3>OpenTimestamps y Bitcoin Core</h3>
+                        <p>El verificador temporal puede examinar la vinculación de una prueba OTS con la raíz Merkle y, cuando hay atestaciones Bitcoin, contrastarlas con un nodo configurado. Una prueba vinculada o pendiente todavía no acredita una confirmación blockchain.</p>
+                    </article>
+                    <article>
+                        <h3>Verificación independiente</h3>
+                        <p>Un tercero puede comprobar un expediente trasladado mediante los archivos, manifiestos y pruebas. Las anclas de confianza, políticas y referencias autorizadas deben proceder de un canal independiente de la evidencia que se verifica.</p>
+                    </article>
+                </div>
+                <div class="ivb-note">
+                    <p>El resultado de integridad, la validez de una firma y la existencia del manifiesto en un determinado momento no demuestran por sí solos que una afirmación registrada sea verdadera, quién creó el contenido remoto o el instante exacto en que se produjo. Su interpretación exige contexto y una metodología de custodia adecuada.</p>
+                </div>
+            </section>
+            <section id="ejemplo" aria-labelledby="ivb-example-title">
+                <h2 id="ivb-example-title">Expediente de laboratorio IV-0001</h2>
+                <p>Ejemplo sintético con archivos reales de ensayo generados por IV Browser e Ingesta Beta 3 el 19 de diciembre de 2026. Procede de CP15.4 y se examinó posteriormente en CP15.6. Los datos se eligieron para comprobar el formato, la preservación y la cadena criptográfica, sin utilizar información de un caso real.</p>
+                <div class="ivb-stats">
+                    <div>
+                        <strong>4</strong><span>Artefactos nativos</span>
+                    </div>
+                    <div>
+                        <strong>11</strong><span>Elementos inventariados</span>
+                    </div>
+                    <div>
+                        <strong>18</strong><span>Eventos de custodia</span>
+                    </div>
+                    <div>
+                        <strong>12/12</strong><span>Pruebas Merkle</span>
+                    </div>
+                </div>
+                <h3>Contenido del inventario y procedencia</h3>
+                <p>La captura identifica un registro y cuatro archivos nativos. El expediente incorpora además su manifiesto, firma de laboratorio, PNG sellado, PDF, informe de conversión y dos registros de ejecución.</p>
+                <div class="ivb-table-scroll" role="region" aria-label="Inventario del expediente de laboratorio" tabindex="0">
+                    <table class="ivb-data">
+                        <thead>
+                            <tr>
+                                <th scope="col">Elemento</th>
+                                <th scope="col">Función</th>
+                                <th scope="col">Bytes</th>
+                                <th scope="col">Huella SHA-256 (inicio)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>EVIDENCE_CAP-0001.txt</code></td>
+                                <td>Original</td>
+                                <td>681</td>
+                                <td><code title="482decabdfc9b24811669de2a0ddd6984d8c7eb198cb8edc55a1877e9b242c8d">482decabdfc9b248…</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>CAP-0001.meta.json</code></td>
+                                <td>Original</td>
+                                <td>973</td>
+                                <td><code title="1a37ee358ef6c319c773c1607d8973a87684d0530f2d77935b7bfd18e40d9a02">1a37ee358ef6c319…</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>CAP-0001.mhtml</code></td>
+                                <td>Original</td>
+                                <td>15</td>
+                                <td><code title="31fdf86e954252ebbe5c7f104b50e723fa5deda69fb9d2e848344b6a9fd6e769">31fdf86e954252eb…</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>originals/…/CAP-0001_full.png</code></td>
+                                <td>Original</td>
+                                <td>77</td>
+                                <td><code title="aad7e07df19405741966136c58080e04330099f2f41042a1f57a7209b2e899c5">aad7e07df1940574…</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>manifest.json</code></td>
+                                <td>Manifiesto</td>
+                                <td>1.326</td>
+                                <td><code title="cfcf238057bb278d896b4dee619989530c474dd2b724015d5fe7bc0b0be8e42c">cfcf238057bb278d…</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>manifest.json.p7s</code></td>
+                                <td>Firma CMS (sintética)</td>
+                                <td>2.178</td>
+                                <td><code title="3ad44ee7fc0935cc8717f158bc32f966006ca5f8bebf91104d7d5844d80873ee">3ad44ee7fc0935cc…</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>sealed/…/CAP-0001_full.png</code></td>
+                                <td>PNG con metadatos embebidos</td>
+                                <td>1.232</td>
+                                <td><code title="60ed48c868e0707bd54755c9144f365c85b461394ce1e12b1a92f7b6e7cae084">60ed48c868e0707b…</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>CAP-0001_full.pdf</code></td>
+                                <td>PDF derivado</td>
+                                <td>1.710</td>
+                                <td><code title="1b0fca9e0eae2ab28fb121da713e011411d7216525b752afa7135c3b8a1d82fa">1b0fca9e0eae2ab2…</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>CAP-0001_full.png.conversion.json</code></td>
+                                <td>Informe de conversión</td>
+                                <td>683</td>
+                                <td><code title="d7878aa0cb5b7920b6d8192b11948e56ec289d2d98f5636d792cfb799a5796b7">d7878aa0cb5b7920…</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>ingesta_custody_log.jsonl</code></td>
+                                <td>Cadena de custodia</td>
+                                <td>18.401</td>
+                                <td><code title="ee151595ab069c9ce557219a6b12c57ccf1e5e85458c9edd0ef201e2b9e2f8d5">ee151595ab069c9c…</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>ingesta_watcher.log</code></td>
+                                <td>Bitácora de Ingesta</td>
+                                <td>169</td>
+                                <td><code title="8c27b0386a9bca28a4b25ea82c796c87b0c971f9357859690182e531d308c433">8c27b0386a9bca28…</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="ivb-note">Las 11 huellas del inventario coinciden con los bytes de los archivos del paquete de laboratorio. Se han recalculado también las 18 huellas de custodia y las 12 rutas de inclusión, incluida la hoja del manifiesto de cierre. Las huellas abreviadas de la tabla son para lectura; la prueba inferior utiliza los 64 dígitos completos.</p>
+                <div class="ivb-split">
+                    <div>
+                        <h3>Original y derivado</h3>
+                        <p>El PNG nativo mide 77 bytes en este ensayo sintético. Su copia con metadatos embebidos mide 1.232 bytes y posee otra huella; ambos se conservan en ubicaciones distintas. El PDF de 1.710 bytes se relaciona con el PNG mediante un informe de conversión que registra las dos huellas.</p>
+                        <h3>Raíz del expediente</h3>
+                        <p>Los 11 elementos y el manifiesto de cierre forman 12 hojas del árbol. El cálculo de inclusión que se muestra utiliza la huella registrada de un artefacto MHTML del expediente, preprocesada como hoja y combinada con sus hermanos.</p>
+                    </div>
+                    <div class="ivb-proof" id="ivb-proof">
+                        <h3>Comprobar una prueba Merkle</h3>
+                        <p>Artefacto: MHTML de IV-0001-CAP-0001</p>
+                        <span>SHA-256 del archivo</span>
+                        <code id="ivb-leaf-digest">31fdf86e954252ebbe5c7f104b50e723fa5deda69fb9d2e848344b6a9fd6e769</code>
+                        <span>Raíz Merkle registrada</span>
+                        <code id="ivb-expected-root">5456b5a97f75a66d105fea43be3aa69eac1a806b6376f5a1d8d323bd91d877f3</code>
+                        <p>Reconstruye la raíz con los hashes del expediente o simula una huella distinta. El cálculo se realiza localmente en el navegador.</p>
+                        <div class="ivb-controls">
+                            <button type="button" data-proof-check disabled>Verificar inclusión</button>
+                            <button type="button" data-proof-alter disabled>Simular alteración</button>
+                        </div>
+                        <output id="ivb-proof-result" aria-live="polite">Prueba preparada. Requiere HTTPS o localhost y JavaScript.</output>
+                        <details>
+                            <summary>Ver la ruta de inclusión</summary>
+                            <ol>
+                                <li>Izquierda: <code>d880c472247eb688ae3c31b7190e9e94ba63ac2d9019f06be3a302ce407b506e</code>
+                                </li>
+                                <li>Izquierda: <code>d6e86e42216e6634847154df6081414055b75ec511d3f8f0ce94d34cb8e57205</code>
+                                </li>
+                                <li>Izquierda: <code>d0e392ed779741ea0d3118b322593a2962c66545772e7ea236f2a4cbed275124</code>
+                                </li>
+                                <li>Derecha: <code>2bc0009d638d59dff40663d05fe561949ca0ef446f5888cf4ecec3ea802cf18a</code>
+                                </li>
+                            </ol>
+                            <p>Se emplean SHA-256, prefijo 0x00 para la hoja y 0x01 para los nodos internos. La posición indica dónde concatenar cada hermano.</p>
+                        </details>
+                        <noscript>
+                            <p>La demostración requiere JavaScript.</p>
+                        </noscript>
+                    </div>
+                </div>
+                <p class="ivb-note">La demostración comprueba una inclusión respecto de una raíz proporcionada. La autenticación de esa raíz, la comprobación física de los archivos y la validación del cierre corresponden al expediente completo y a su política de confianza.</p>
+            </section>
+            <section id="validacion" aria-labelledby="ivb-verification-title">
+                <h2 id="ivb-verification-title">Estado técnico de la Beta 3</h2>
+                <p>Resultados documentados durante el desarrollo. Los ensayos locales, sintéticos y de interoperabilidad se identifican por separado.</p>
+                <div class="ivb-table-scroll" role="region" aria-label="Resultados de validación técnica" tabindex="0">
+                    <table class="ivb-data">
+                        <thead>
+                            <tr>
+                                <th scope="col">Ensayo</th>
+                                <th scope="col">Resultado documentado</th>
+                                <th scope="col">Alcance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>CP13 · adquisición e Ingesta</td>
+                                <td>8 capturas, 4 modalidades; 8/8 escenarios de recuperación; 61/61 pruebas Merkle de la serie final</td>
+                                <td>Capturas gráficas sobre páginas locales controladas, Linux X11 con Chromium. Sin pruebas de apagado físico.</td>
+                            </tr>
+                            <tr>
+                                <td>CP14 · criptografía</td>
+                                <td>200/200 pruebas y 73/73 escenarios de matriz criptográfica</td>
+                                <td>Certificados, firmas, revocación y autoridad de tiempo sintéticos de laboratorio.</td>
+                            </tr>
+                            <tr>
+                                <td>CP15.3 · integración temporal</td>
+                                <td>216/216 pruebas de regresión</td>
+                                <td>Casos locales y sintéticos, portabilidad, respuesta de TSA y RPC de Bitcoin simulado.</td>
+                            </tr>
+                            <tr>
+                                <td>CP15.4 → CP15.6 · interoperabilidad</td>
+                                <td><code>RFC3161: VALID</code> · <code>INTEROP_ACCEPTED</code> · <code>INDETERMINATE</code> (combinado)</td>
+                                <td>Respuesta de una TSA real en un expediente de laboratorio con firmante sintético. El perfil estricto inicial rechazó el orden de certificados no DER; el perfil de interoperabilidad registró la codificación y aceptó la validación RFC 3161. OTS vinculada con cuatro ramas pendientes, sin atestación Bitcoin confirmada para esta prueba.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3>Entorno y límites</h3>
+                <p>El entorno de adquisición gráfica ensayado es Linux X11 con Chromium compatible. La portabilidad del expediente permite verificarlo en una instalación independiente; eso no equivale a validar todos los sistemas operativos, navegadores, condiciones de red ni modalidades de almacenamiento. El estado de la Beta 3 no supone una certificación normativa ni una declaración de admisibilidad jurídica, conformidad eIDAS o cualificación de firma o TSA.</p>
+                <h3>Documentación y código</h3>
+                <p>La documentación del proyecto recoge arquitectura, adquisición, configuración, formatos, Ingesta, firma y validación temporal. Consulta el repositorio para conocer las instrucciones de cada versión disponible y sus dependencias.</p>
+                <p><a href="https://github.com/IceVeritas/GigaVeritas-Digital-Data-Suite" target="_blank" rel="noopener noreferrer">GigaVeritas Digital Data Suite · GitHub ↗</a></p>
+                <p class="ivb-refnote">Referencia de la descripción: informes de desarrollo CP13, CP14 y CP15.3, auditoría previa de publicación y resultados conservados CP15.4 y CP15.6, fechados el 18 y 19 de diciembre de 2026.</p>
+            </section>
+        </main>
+        <footer class="ivb-foot">
+            <div class="ivb-shell">
+                <span>IceVeritas · OSINT y evidencia digital</span><a href="index.html">← Volver a la página principal</a>
+            </div>
+        </footer>
+    </body>
+</html>
