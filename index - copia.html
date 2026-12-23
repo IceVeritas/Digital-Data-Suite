@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>IceVeritas | Herramientas OSINT y Evidencia digital</title>
+        <meta name="description" content="Herramientas OSINT de código abierto e IV Browser, software de escritorio para la captura web controlada, la trazabilidad y la preservación de registros digitales.">
+        <meta name="author" content="IceVeritas">
+        <meta name="robots" content="index, follow">
+        <meta charset="utf-8">
+        <link rel="icon" type="image/x-icon" href="assets/icons/iv_browser.ico">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#0B1030">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="IceVeritas | Herramientas OSINT y Evidencia digital">
+        <meta name="twitter:description" content="Preservar los hechos hoy para que hablen mañana">
+        <meta name="twitter:image" content="https://icedux.com/assets/img/iv-index-iceveritas-og.png">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="es_ES">
+        <meta property="og:site_name" content="IceVeritas">
+        <meta property="og:title" content="IceVeritas | Herramientas OSINT y Evidencia digital">
+        <meta property="og:description" content="Preservar los hechos hoy para que hablen mañana">
+        <meta property="og:url" content="https://icedux.com/">
+        <meta property="og:image" content="https://icedux.com/assets/img/iv-index-iceveritas-og.png"> 
+        <meta property="og:image:width" content="1200"> 
+        <meta property="og:image:height" content="675">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:alt" content="IceVeritas — Herramientas OSINT y evidencia digital">
+        <link rel="canonical" href="https://icedux.com/">
+        <link href="assets/css/bootstrap.css" rel="stylesheet">
+        <link href="assets/css/iceveritas.css" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+        <link rel="manifest" href="site.webmanifest">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* IV Browser */
+#iv-browser {
+    --iv-ink: #0c1433;
+    --iv-tone: #006a72;
+    --iv-line: #cedae1;
+    --iv-mono: "JetBrains Mono", Consolas, monospace;
+    font: 1rem/1.65 "Inter", system-ui, sans-serif;
+    color: var(--iv-ink);
+    background: #f8fafc;
+    padding-block: clamp(1.75rem,4vw,4rem);
+    scroll-margin-top: 1rem;
+}
+#iv-browser * {box-sizing: border-box}
+#iv-browser .ivb-wrap {width: min(91%, 1140px); margin-inline: auto}
+#iv-browser .ivb-intro {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: clamp(2rem,6vw,5.25rem);
+    align-items: center;
+}
+#iv-browser h2, #iv-browser h3, #iv-browser h4, #iv-browser p {margin: 0; color: inherit; text-align: left}
+#iv-browser h2 {
+    display: flex;
+    align-items: center;
+    gap: .34em;
+    font: 700 clamp(1.8rem,4.2vw,3.55rem)/1.16 var(--iv-mono);
+    letter-spacing: -.055em;
+}
+#iv-browser h2 img {width: 1.24em; height: 1.24em; background: var(--iv-ink); border-radius: .18em; padding: .08em}
+#iv-browser .ivb-lead {font-size: clamp(1.15rem,1.8vw,1.43rem); line-height: 1.45; margin: 1.5rem 0 .85rem; font-weight: 600; text-wrap: pretty}
+#iv-browser .ivb-summary, #iv-browser .ivb-flow p {color: #3a4b60; text-wrap: pretty}
+#iv-browser .ivb-links {display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.55rem}
+#iv-browser a {font: 600 .92rem/1.5 var(--iv-mono); color: var(--iv-tone); text-underline-offset: .3em}
+#iv-browser .ivb-git {display: inline-block; padding: .78rem 1.15rem; background: var(--iv-ink); color: #a0f4fc; border-radius: .32rem; text-decoration: none}
+#iv-browser .ivb-git:hover {background: #18395a}
+#iv-browser :focus-visible {outline: 3px solid #1088b1; outline-offset: 4px}
+#iv-browser .ivb-lab {
+    background: #0c1534;
+    color: #f4fbff;
+    border-radius: .65rem;
+    padding: clamp(1.2rem,2.4vw,2rem);
+    box-shadow: 0 14px 28px -17px #09153066;
+    font: .9rem/1.5 var(--iv-mono);
+    min-width: 0;
+}
+#iv-browser .ivb-lab h3 {font: 600 1.05rem/1.4 var(--iv-mono)}
+#iv-browser .ivb-lab p {font: .94rem/1.5 "Inter", system-ui, sans-serif; color: #c8d6e8; margin: .45rem 0 1rem}
+#iv-browser .ivb-lab input {
+    display: block;
+    border: 1px solid #47617a;
+    border-radius: .3rem;
+    width: 100%;
+    padding: .65rem .75rem;
+    color: white;
+    background: #182746;
+    font: 1rem/1.45 "Inter", system-ui, sans-serif;
+}
+#iv-browser .ivb-graph {height: 3.5rem; margin: 1.4rem 0 .7rem; display: flex; align-items: end; gap: 2px; color: #8bf0ff}
+#iv-browser .ivb-graph span {flex: 1; background: currentColor}
+#iv-browser .ivb-hash {display: block; font: 500 clamp(.79rem,1.32vw,.98rem)/1.5 var(--iv-mono); letter-spacing: .03em; overflow-wrap: anywhere; color: #a1f2fc}
+#iv-browser .ivb-hash span {display: block}
+#iv-browser .ivb-lab[data-changed] :is(.ivb-hash,.ivb-graph,.ivb-state) {color: #ffcd8b}
+#iv-browser .ivb-tools {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; border-top: 1px solid #33425f; margin-top: 1rem; padding-top: 1rem}
+#iv-browser .ivb-state {color: #a1f2fc; font-size: .82rem}
+#iv-browser .ivb-lab button {background: transparent; color: white; font: 500 .85rem/1.5 var(--iv-mono); border-radius: .25rem; padding: .5rem .85rem; border: 1px solid #8296b2; cursor: pointer}
+#iv-browser .ivb-lab button:hover {background: #25395b}
+#iv-browser .ivb-work {margin-top: clamp(3rem,5vw,5rem); scroll-margin-top: 2rem}
+#iv-browser .iv-doc {font: 600 clamp(1.14rem,2.5vw,1.95rem)/1.5 var(--iv-mono); color: var(--iv-ink); letter-spacing: -.04em; text-wrap: balance}
+#iv-browser .ivb-flow {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; margin-top: 1.5rem}
+#iv-browser .ivb-flow section {border-top: 2px solid #9eced4; padding-top: 1.1rem}
+#iv-browser h4 {font: 600 1.12rem/1.5 var(--iv-mono); color: var(--iv-tone); margin-bottom: .45rem}
+#iv-browser details {margin-top: 2rem; border-block: 1px solid var(--iv-line); padding: 1rem 0}
+#iv-browser summary {display: list-item; cursor: pointer; font-weight: 600; color: var(--iv-ink)}
+#iv-browser details p {margin: .7rem 0 .25rem; max-width: 80ch}
+@media (max-width: 900px) {
+    #iv-browser .ivb-intro, #iv-browser .ivb-flow {grid-template-columns: minmax(0,1fr); gap: 1.5rem}
+    #iv-browser .ivb-wrap {max-width: 660px}
+    #iv-browser .ivb-hash {font-size: clamp(.72rem,3.1vw,.97rem)}
+    #iv-browser .ivb-graph {gap: 1px}
+}
+</style>
+    </head>
+    <body>
+        <header class="hero-header py-5 border-bottom border-primary border-4">
+            <div class="container font-monospace">
+                <a href="https://icedux.com" class="align-items-center d-inline-flex gap-2 my-1 text-decoration-none"> <span class="ice-veritas-logo px-4"> <img src="assets/img/logo/iceveritas_isotipo_transparente_92_92.png" alt="" width="46" height="46" class="flex-shrink-0">
+                    IceVeritas OSINT y Software </span> </a>
+                <p class="iv-motto small mt-3 mb-2">
+                Datos verificables frente a afirmaciones </p>
+                <h1 class="display-5 iv-title pb-2 text-uppercase">
+                HERRAMIENTAS OSINT Y EVIDENCIA DIGITAL </h1>
+                <p class="font-monospace iv-subtitle mb-4">
+                PRESERVAR LOS HECHOS HOY PARA QUE HABLEN MAÑANA</h2>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="/iv-browser.html" class="btn btn-outline-primary">
+                    Conocer IV Browser </a>
+                    <a href="https://github.com/IceVeritas/GigaVeritas-Digital-Data-Suite" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    Repositorio en GitHub ↗ </a>
+                </div>
+            </div>
+        </header>
+<main id="iv-browser" aria-labelledby="ivb-title">
+<div class="ivb-wrap">
+<div class="ivb-intro">
+<section aria-labelledby="ivb-title">
+<h2 id="ivb-title"><img src="assets/img/logo/iceveritas_isotipo_transparente_92_92.png" width="64" height="64" alt="">IV Browser</h2>
+<p class="ivb-lead">Captura una página web y conserva un registro que puedas verificar después.</p>
+<p class="ivb-summary">IV Browser es una aplicación de escritorio que reúne la captura, la URL de origen y los datos de la sesión en un expediente digital. Si la página cambia o desaparece, puedes comprobar si los archivos que guardaste siguen intactos.</p>
+<div class="ivb-links">
+<a class="ivb-git" href="https://github.com/IceVeritas/GigaVeritas-Digital-Data-Suite" target="_blank" rel="noopener noreferrer">Ver en GitHub <span aria-hidden="true">↗</span></a>
+<a href="#ivb-proceso">Cómo funciona <span aria-hidden="true">↓</span></a>
+</div>
+</section>
+<section class="ivb-lab" aria-labelledby="ivb-demo">
+<h3 id="ivb-demo">Prueba de integridad · SHA-256</h3>
+<p id="ivb-hint">Cambia una cifra del texto de ejemplo y observa cómo cambia su huella digital.</p>
+<input id="ivb-text" type="text" aria-label="Texto de ejemplo" aria-describedby="ivb-hint" value="El plazo vence el 15 de mayo." maxlength="160" autocomplete="off" spellcheck="false" readonly>
+<div class="ivb-graph" aria-hidden="true" hidden></div>
+<code class="ivb-hash" aria-label="Huella SHA-256"><span>f6e441f6404d17ffe8f0ec2611257d1b</span><span>836ad752a0221e6cea45a446fb2cf381</span></code>
+<div class="ivb-tools">
+<span class="ivb-state" role="status">Huella original</span>
+<button type="button" hidden>Cambiar cifra</button>
+</div>
+<noscript>Activa JavaScript para modificar el ejemplo.</noscript>
+</section>
+</div>
+<section class="ivb-work" id="ivb-proceso" aria-labelledby="ivb-steps">
+<h3 class="iv-doc mb-4 " id="ivb-steps">Documentar → Registrar → Preservar</h3>
+<div class="ivb-flow">
+<section>
+<h4>Captura web</h4>
+<p>Guarda el contenido que estás examinando junto con la dirección de la página y la fecha de captura.</p>
+</section>
+<section>
+<h4>Registro de archivos</h4>
+<p>IV Browser calcula la huella SHA-256 de cada archivo y la anota en un manifiesto que permite identificarlo dentro del expediente.</p>
+</section>
+<section>
+<h4>Verificación posterior</h4>
+<p>Vuelve a calcular las huellas y compáralas con las del manifiesto original para detectar qué archivos han cambiado.</p>
+</section>
+</div>
+<details>
+<summary>¿Qué demuestra una huella digital?</summary>
+<p>Si la huella de un archivo coincide con la que conservaste en un registro fiable, tienes evidencia de que su contenido se mantiene intacto. Esa coincidencia por sí sola no acredita quién publicó la página, cuándo lo hizo ni si lo publicado era cierto.</p>
+<p>En el ejemplo, el navegador calcula la huella del texto en tu equipo. Cada barra representa un dígito hexadecimal de la huella, en el mismo orden.</p>
+</details>
+</section>
+</div>
+<script>
+(() => {
+    const lab = document.querySelector('#iv-browser .ivb-lab');
+    const field = lab.querySelector('input');
+    const original = field.defaultValue;
+    const hint = lab.querySelector('#ivb-hint');
+    const button = lab.querySelector('button');
+    const graph = lab.querySelector('.ivb-graph');
+    const state = lab.querySelector('.ivb-state');
+    const rows = lab.querySelectorAll('.ivb-hash span');
+    const reference = rows[0].textContent + rows[1].textContent;
+    let revision = 0;
+
+    function display(digest) {
+        rows[0].textContent = digest.slice(0, 32);
+        rows[1].textContent = digest.slice(32);
+        graph.replaceChildren(...Array.from(digest, digit => {
+            const bar = document.createElement('span');
+            bar.style.height = (10 + 6 * parseInt(digit, 16)) + '%';
+            return bar;
+        }));
+        graph.hidden = false;
+        const changed = digest !== reference;
+        lab.toggleAttribute('data-changed', changed);
+        state.textContent = changed ? 'Huella distinta' : 'Huella original';
+        button.textContent = changed ? 'Restaurar' : 'Cambiar cifra';
+    }
+
+    function fallback() {
+        field.value = original;
+        field.readOnly = true;
+        button.hidden = true;
+        hint.textContent = 'Huella del texto de ejemplo. Para editarlo, abre la página mediante HTTPS o localhost en un navegador compatible.';
+        display(reference);
+    }
+
+    async function update() {
+        const current = ++revision;
+        const bytes = new TextEncoder().encode(field.value);
+        try {
+            const result = await crypto.subtle.digest('SHA-256', bytes);
+            if (current !== revision) return;
+            display(Array.from(new Uint8Array(result), b => b.toString(16).padStart(2, '0')).join(''));
+        } catch {
+            if (current === revision) fallback();
+        }
+    }
+
+    if (!window.crypto?.subtle || !window.TextEncoder) return fallback();
+    field.value = original;
+    field.readOnly = false;
+    button.hidden = false;
+    field.addEventListener('input', update);
+    button.addEventListener('click', () => {
+        field.value = field.value === original ? original.replace('15', '16') : original;
+        update();
+    });
+    update();
+})();
+</script>
+</main>
+<footer class="bg-dark text-white-50 py-4">
+<div class="container d-flex flex-wrap justify-content-between align-items-center gap-3 font-monospace small">
+<span>IceVeritas · OSINT y evidencia digital</span>
+<a class="link-light" href="https://github.com/IceVeritas/GigaVeritas-Digital-Data-Suite" target="_blank" rel="noopener noreferrer">GigaVeritas Digital Data Suite ↗</a>
+</div>
+</footer>
+</body>
+</html>
