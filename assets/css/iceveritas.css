@@ -1,52 +1,39 @@
-
 /* ==========================================================
    ICEVERITAS — DESIGN SYSTEM
    GigaVeritas Digital Evidence Framework
    ========================================================== */
 
 :root {
-   
-
     /* 01. PALETA CROMÁTICA PRINCIPAL */
-
-    --iv-background:       #0B1030;
+    --iv-background:       #F4F6FA;
     --iv-accent:           #8DF9FC;
     --iv-surface:          #151D3B;
-    --iv-text:             #E8EDF5;
-    --iv-text-muted:       #94A3B8;
-
+    --iv-text:             #ffffff;
+    --iv-text-muted:       #d3d7de;
 
     /* 02. COLORES COMPLEMENTARIOS */
-
     --iv-border:           #293451;
     --iv-surface-hover:    #1D2848;
     --iv-accent-hover:     #B5FCFE;
     --iv-accent-muted:     rgba(141, 249, 252, 0.10);
     --iv-transparent:      transparent;
 
-
     /* 03. ESTADOS DE VERIFICACIÓN */
-
     --iv-success:          #4ADE80;
     --iv-warning:          #FBBF24;
     --iv-error:            #F87171;
     --iv-info:             #60A5FA;
     --iv-neutral:          #94A3B8;
 
-
     /* 04. TIPOGRAFÍA */
-
     --iv-font-primary:     'Inter', system-ui, sans-serif;
     --iv-font-mono:        'JetBrains Mono', monospace;
-
     --iv-font-weight-normal:    400;
     --iv-font-weight-medium:    500;
     --iv-font-weight-semibold:  600;
     --iv-font-weight-bold:      700;
 
-
     /* 05. TAMAÑOS TIPOGRÁFICOS */
-
     --iv-font-xs:          0.75rem;
     --iv-font-sm:          0.875rem;
     --iv-font-base:        1rem;
@@ -59,18 +46,14 @@
     --iv-line-height:      1.6;
     --iv-line-height-title: 1.2;
 
-
     /* 06. IDENTIDAD INSTITUCIONAL */
-
     --iv-motto-font:       var(--iv-font-mono);
     --iv-motto-color:      var(--iv-accent);
     --iv-motto-weight:     500;
     --iv-motto-spacing:    0.12em;
     --iv-motto-transform:  uppercase;
 
-
     /* 07. ESPACIADO */
-
     --iv-space-xs:         0.25rem;
     --iv-space-sm:         0.5rem;
     --iv-space-md:         1rem;
@@ -79,87 +62,462 @@
     --iv-space-2xl:        3rem;
     --iv-space-3xl:        4rem;
 
-
     /* 08. BORDES */
-
     --iv-border-width:     1px;
     --iv-radius-sm:        4px;
     --iv-radius-md:        6px;
     --iv-radius-lg:        8px;
 
-
     /* 09. DIMENSIONES */
-
     --iv-container-width:  1280px;
     --iv-content-width:    960px;
     --iv-header-height:    80px;
     --iv-logo-size:        48px;
 
-
     /* 10. TRANSICIONES */
-
     --iv-transition-fast:  150ms ease;
     --iv-transition-base:  250ms ease;
-   /* 11. INTEGRACIÓN CON BOOTSTRAP */
 
---bs-body-bg: var(--iv-background);
---bs-body-color: var(--iv-text);
---bs-body-font-family: var(--iv-font-primary);
---bs-body-line-height: var(--iv-line-height);
+    /* 11. INTEGRACIÓN CON BOOTSTRAP */
+    --bs-body-bg:          var(--iv-background);
+    --bs-body-bg-rgb:      11, 16, 48;
+    --bs-body-color:       var(--iv-text);
+    --bs-body-color-rgb:   232, 237, 245;
+    --bs-body-font-family: var(--iv-font-primary);
+    --bs-body-line-height: var(--iv-line-height);
 
---bs-font-sans-serif: var(--iv-font-primary);
---bs-font-monospace: var(--iv-font-mono);
+    --bs-font-sans-serif:  var(--iv-font-primary);
+    --bs-font-monospace:   var(--iv-font-mono);
 
---bs-primary: var(--iv-accent);
---bs-primary-rgb: 141, 249, 252;
+    --bs-primary:          var(--iv-accent);
+    --bs-primary-rgb:      141, 249, 252;
 
---bs-secondary-color: var(--iv-text-muted);
---bs-secondary-bg: var(--iv-surface);
+    --bs-secondary-color:  var(--iv-text-muted);
+    --bs-secondary-bg:     var(--iv-surface);
 
---bs-border-color: var(--iv-border);
+    --bs-success:          var(--iv-success);
+    --bs-success-rgb:      74, 222, 128;
+    --bs-warning:          var(--iv-warning);
+    --bs-warning-rgb:      251, 191, 36;
+    --bs-danger:           var(--iv-error);
+    --bs-danger-rgb:       248, 113, 113;
+    --bs-info:             var(--iv-info);
+    --bs-info-rgb:         96, 165, 250;
 
---bs-link-color: var(--iv-accent);
---bs-link-color-rgb: 141, 249, 252;
+    --bs-dark-rgb:         21, 29, 59; /* #151D3B para que footer.bg-dark use --iv-surface */
 
---bs-link-hover-color: var(--iv-accent-hover);
---bs-link-hover-color-rgb: 181, 252, 254;
+    --bs-border-color:             var(--iv-border);
+    --bs-border-color-translucent: var(--iv-border);
 
+    --bs-link-color:           var(--iv-accent);
+    --bs-link-color-rgb:       141, 249, 252;
+    --bs-link-hover-color:     var(--iv-accent-hover);
+    --bs-link-hover-color-rgb: 181, 252, 254;
 }
+
+/* ICEVERITAS — IDENTIDAD Y HEADER */
 
 .iv-motto {
     font-family: var(--iv-motto-font);
     font-weight: var(--iv-motto-weight);
     color: var(--iv-motto-color);
-   
     letter-spacing: var(--iv-motto-spacing);
     text-transform: var(--iv-motto-transform);
 }
-/* ICEVERITAS — HEADER */
 
+.hero-header,
 .iv-header {
-    background-color: var(--iv-background);
-    border-bottom: 1px solid var(--iv-border);
+    position: relative;
+    background: #0b1030;
+    color: #fff;
+    border-bottom: var(--iv-border-width) solid var(--iv-border);
 }
 
-ice-veritas-logo {
-  position: absolute;
-  top: 30px;
-  left: 34px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-  line-height: 1.35;
-  color: #d7e5eb;
-  background: rgba(255, 255, 255, 0.05);
-  padding: 8px 12px;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  text-decoration: none;
-  max-width: 48%;
-  box-sizing: border-box;
-}
+.hero-header h1,
 .iv-header h1 {
     color: var(--iv-text);
     font-weight: var(--iv-font-weight-medium);
+    line-height: var(--iv-line-height-title);
+}
+.iv-doc {
+    font-family: var(--iv-font-mono) !important;
+    font-weight: 300;
+    text-transform: none;
+    letter-spacing: 0.12em;
+}
+.iv-subtitle {
+    font-family: var(--iv-font-mono) !important;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 1.25rem;
+}
+.iv-title {
+    font-family: var(--iv-font-mono) !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.hero-header .lead {
+    color: var(--iv-text-muted);
+}
+
+.ice-veritas-logo {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: var(--iv-space-md);
+    font-family: var(--iv-font-mono);
+    font-size: var(--iv-font-sm);
+    line-height: 1.35;
+    color: var(--iv-text);
+    background: var(--iv-accent-muted);
+    padding: 8px 12px;
+    border-radius: var(--iv-radius-sm);
+    border: var(--iv-border-width) solid var(--iv-border);
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: border-color var(--iv-transition-fast), background-color var(--iv-transition-fast);
+}
+
+.ice-veritas-logo:hover {
+    border-color: var(--iv-accent);
+}
+
+/* 12. COMPONENTES BOOTSTRAP ADAPTADOS A LA PALETA */
+
+.section-title {
+    color: var(--iv-surface);
+}
+
+.section-title {
+    border-left: 4px solid #5f6062;
+    padding-left: .75rem;
+}
+.btn-primary {
+    --bs-btn-color: var(--iv-background);
+    --bs-btn-bg: var(--iv-accent);
+    --bs-btn-border-color: var(--iv-accent);
+    --bs-btn-hover-color: var(--iv-background);
+    --bs-btn-hover-bg: var(--iv-accent-hover);
+    --bs-btn-hover-border-color: var(--iv-accent-hover);
+    --bs-btn-active-color: var(--iv-background);
+    --bs-btn-active-bg: var(--iv-accent-hover);
+    --bs-btn-active-border-color: var(--iv-accent-hover);
+}
+
+.btn-secondary {
+    --bs-btn-color: var(--iv-text);
+    --bs-btn-bg: var(--iv-surface-hover);
+    --bs-btn-border-color: var(--iv-border);
+    --bs-btn-hover-color: var(--iv-surface-hover);
+    --bs-btn-hover-bg: var(--iv-accent);
+    --bs-btn-hover-border-color: var(--iv-accent);
+    --bs-btn-active-color: var(--iv-background);
+    --bs-btn-active-bg: var(--iv-accent-hover);
+    --bs-btn-active-border-color: var(--iv-accent-hover);
+}
+
+.btn-secondary.text-white:hover,
+.btn-secondary.text-white:focus-visible {
+    color: var(--iv-background) !important;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--iv-accent);
+    --bs-btn-border-color: var(--iv-accent);
+    --bs-btn-hover-color: var(--iv-surface-hover);
+    --bs-btn-hover-bg: var(--iv-accent);
+    --bs-btn-hover-border-color: var(--iv-accent);
+    --bs-btn-active-color: var(--iv-background);
+    --bs-btn-active-bg: var(--iv-accent-hover);
+    --bs-btn-active-border-color: var(--iv-accent-hover);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--iv-text-muted);
+    --bs-btn-border-color: var(--iv-border);
+    --bs-btn-hover-color: var(--iv-text);
+    --bs-btn-hover-bg: var(--iv-surface-hover);
+    --bs-btn-hover-border-color: var(--iv-accent);
+    --bs-btn-active-color: var(--iv-background);
+    --bs-btn-active-bg: var(--iv-accent);
+    --bs-btn-active-border-color: var(--iv-accent);
+}
+
+/* Tablas */
+
+.table {
+    --bs-table-color: var(--iv-text);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--iv-border);
+    --bs-table-hover-color: var(--iv-text);
+    --bs-table-hover-bg: var(--iv-surface-hover);
+}
+
+.table-dark {
+    --bs-table-color: var(--iv-accent);
+    --bs-table-bg: var(--iv-background);
+    --bs-table-border-color: var(--iv-border);
+}
+.font-monospace {
+  font-family: "JetBrains Mono", monospace !important;
+}
+/* Separadores y footer */
+
+hr {
+    border-color: var(--iv-border);
+    opacity: 1;
+}
+
+footer {
+    border-top: var(--iv-border-width) solid var(--iv-border);
+}
+/* ==========================================================
+   13. REGLAS RESPONSIVE — TABLETS, IPAD Y CELULARES
+   (Añadir al final de iceveritas.css)
+   ========================================================== */
+
+/* Salvaguardas generales para evitar desbordamiento horizontal y zoom automático en iOS */
+html {
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+.iv-motto,
+.iv-doc,
+.iv-subtitle,
+.iv-title,
+.font-monospace {
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Tablets en horizontal e iPad Air / Pro (< 1200px) */
+@media (max-width: 1199.98px) {
+    :root {
+        --iv-space-3xl: 3.25rem;
+        --iv-space-2xl: 2.5rem;
+        --iv-header-height: 74px;
+    }
+}
+
+/* iPad y tablets en vertical (768px – 991px) */
+@media (max-width: 991.98px) {
+    :root {
+        --iv-font-4xl: 2.125rem;
+        --iv-font-3xl: 1.75rem;
+        --iv-font-2xl: 1.375rem;
+
+        --iv-space-3xl: 3rem;
+        --iv-space-2xl: 2.25rem;
+
+        --iv-header-height: 72px;
+        --iv-logo-size: 42px;
+        --iv-motto-spacing: 0.09em;
+    }
+
+    .hero-header h1,
+    .iv-header h1 {
+        font-size: clamp(1.65rem, 4vw, 2.25rem);
+    }
+
+    .hero-header .lead {
+        font-size: 1.05rem;
+    }
+
+    .iv-subtitle {
+        font-size: 1.125rem;
+        letter-spacing: 0.03em;
+    }
+
+    .iv-doc {
+        letter-spacing: 0.08em;
+    }
+
+    .ice-veritas-logo {
+        padding: 7px 10px;
+        gap: 8px;
+        font-size: 0.8125rem;
+    }
+
+    .table {
+        font-size: var(--iv-font-sm);
+    }
+}
+
+/* Tablets pequeñas y celulares en horizontal (576px – 767px) */
+@media (max-width: 767.98px) {
+    :root {
+        --iv-font-4xl: 1.875rem;
+        --iv-font-3xl: 1.5rem;
+        --iv-font-2xl: 1.25rem;
+        --iv-font-xl: 1.125rem;
+
+        --iv-space-3xl: 2.5rem;
+        --iv-space-2xl: 1.75rem;
+        --iv-space-xl: 1.5rem;
+
+        --iv-header-height: 64px;
+        --iv-logo-size: 38px;
+        --iv-motto-spacing: 0.07em;
+    }
+
+    .iv-title {
+        letter-spacing: 0.025em;
+    }
+
+    .iv-subtitle {
+        font-size: 1.05rem;
+        letter-spacing: 0.025em;
+    }
+
+    .iv-doc {
+        letter-spacing: 0.06em;
+    }
+
+    .section-title {
+        border-left-width: 3px;
+        padding-left: 0.625rem;
+    }
+
+    .table {
+        font-size: var(--iv-font-xs);
+    }
+
+    .table > :not(caption) > * > * {
+        padding: 0.5rem 0.625rem;
+    }
+
+    footer {
+        font-size: var(--iv-font-sm);
+    }
+}
+
+/* Celulares en vertical (< 576px) */
+@media (max-width: 575.98px) {
+    :root {
+        --iv-font-4xl: 1.625rem;
+        --iv-font-3xl: 1.375rem;
+        --iv-font-2xl: 1.1875rem;
+        --iv-font-xl: 1.0625rem;
+
+        --iv-line-height: 1.55;
+        --iv-line-height-title: 1.25;
+
+        --iv-space-3xl: 2rem;
+        --iv-space-2xl: 1.5rem;
+        --iv-space-xl: 1.25rem;
+        --iv-space-lg: 1.125rem;
+
+        --iv-header-height: 56px;
+        --iv-logo-size: 32px;
+        --iv-motto-spacing: 0.05em;
+    }
+
+    .hero-header h1,
+    .iv-header h1 {
+        font-size: clamp(1.375rem, 6vw, 1.75rem);
+    }
+
+    .hero-header .lead {
+        font-size: var(--iv-font-base);
+        line-height: 1.5;
+    }
+
+    .iv-motto {
+        font-size: var(--iv-font-xs);
+        letter-spacing: var(--iv-motto-spacing);
+        line-height: 1.45;
+    }
+
+    .iv-title {
+        font-size: var(--iv-font-lg);
+        letter-spacing: 0.02em;
+        line-height: 1.25;
+    }
+
+    .iv-subtitle {
+        font-size: 0.90rem;
+        letter-spacing: 0.02em;
+        line-height: 1.30;
+    }
+
+    .iv-doc {
+        font-size: var(--iv-font-sm);
+        letter-spacing: 0.04em;
+    }
+
+    .ice-veritas-logo {
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 6px 10px;
+        margin-bottom: var(--iv-space-sm);
+        font-size: var(--iv-font-xs);
+    }
+
+    .table > :not(caption) > * > * {
+        padding: 0.45rem 0.5rem;
+    }
+
+    hr {
+        margin-block: var(--iv-space-lg);
+    }
+}
+
+/* Celulares muy estrechos (<= 380px, ej. iPhone SE / Android compactos) */
+@media (max-width: 380px) {
+    :root {
+        --iv-motto-spacing: 0.03em;
+    }
+
+    .iv-doc {
+        font-size: var(--iv-font-xs);
+        letter-spacing: 0.02em;
+    }
+
+    .iv-subtitle {
+        font-size: 0.875rem;
+    }
+
+    .ice-veritas-logo {
+        font-size: 0.7rem;
+        padding: 6px 8px;
+    }
+}
+
+/* Dispositivos táctiles (celulares, iPads y tablets en cualquier orientación) */
+@media (hover: none) and (pointer: coarse) {
+    .ice-veritas-logo {
+        min-height: 44px;
+        -webkit-tap-highlight-color: rgba(141, 249, 252, 0.15);
+    }
+
+    .ice-veritas-logo:active {
+        border-color: var(--iv-accent);
+    }
+
+    .btn-primary:not(.btn-sm),
+    .btn-secondary:not(.btn-sm),
+    .btn-outline-primary:not(.btn-sm),
+    .btn-outline-secondary:not(.btn-sm) {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
 }

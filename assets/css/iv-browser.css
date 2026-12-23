@@ -1,0 +1,343 @@
+/* IV Browser */
+#iv-browser {
+    --iv-ink: #0c1433;
+    --iv-tone: #006a72;
+    --iv-line: #cedae1;
+    --iv-mono: "JetBrains Mono", Consolas, monospace;
+    font: 1rem/1.65 "Inter", system-ui, sans-serif;
+    color: var(--iv-ink);
+    background: #f8fafc;
+    padding-block: clamp(1.75rem,4vw,4rem);
+    scroll-margin-top: 1rem;
+}
+#iv-browser * {box-sizing: border-box}
+#iv-browser .ivb-wrap {width: min(91%, 1140px); margin-inline: auto}
+#iv-browser .ivb-intro {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: clamp(2rem,6vw,5.25rem);
+    align-items: center;
+}
+#iv-browser h2, #iv-browser h3, #iv-browser h4, #iv-browser p {margin: 0; color: inherit; text-align: left}
+#iv-browser h2 {
+    display: flex;
+    align-items: center;
+    gap: .34em;
+    font: 700 clamp(1.8rem,4.2vw,3.55rem)/1.16 var(--iv-mono);
+    letter-spacing: -.055em;
+}
+#iv-browser h2 img {width: 1.24em; height: 1.24em; background: var(--iv-ink); border-radius: .18em; padding: .08em}
+#iv-browser .ivb-lead {font-size: clamp(1.15rem,1.8vw,1.43rem); line-height: 1.45; margin: 1.5rem 0 .85rem; font-weight: 600; text-wrap: pretty}
+#iv-browser .ivb-summary, #iv-browser .ivb-flow p {color: #3a4b60; text-wrap: pretty}
+#iv-browser .ivb-links {display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.55rem}
+#iv-browser a {font: 600 .92rem/1.5 var(--iv-mono); color: var(--iv-tone); text-underline-offset: .3em}
+#iv-browser .ivb-git {display: inline-block; padding: .78rem 1.15rem; background: var(--iv-ink); color: #a0f4fc; border-radius: .32rem; text-decoration: none}
+#iv-browser .ivb-git:hover {background: #18395a}
+#iv-browser :focus-visible {outline: 3px solid #1088b1; outline-offset: 4px}
+#iv-browser .ivb-lab {
+    background: #0c1534;
+    color: #f4fbff;
+    border-radius: .65rem;
+    padding: clamp(1.2rem,2.4vw,2rem);
+    box-shadow: 0 14px 28px -17px #09153066;
+    font: .9rem/1.5 var(--iv-mono);
+    min-width: 0;
+}
+#iv-browser .ivb-lab h3 {font: 600 1.05rem/1.4 var(--iv-mono)}
+#iv-browser .ivb-lab p {font: .94rem/1.5 "Inter", system-ui, sans-serif; color: #c8d6e8; margin: .45rem 0 1rem}
+#iv-browser .ivb-lab input {
+    display: block;
+    border: 1px solid #47617a;
+    border-radius: .3rem;
+    width: 100%;
+    padding: .65rem .75rem;
+    color: white;
+    background: #182746;
+    font: 1rem/1.45 "Inter", system-ui, sans-serif;
+}
+#iv-browser .ivb-graph {height: 3.5rem; margin: 1.4rem 0 .7rem; display: flex; align-items: end; gap: 2px; color: #8bf0ff}
+#iv-browser .ivb-graph span {flex: 1; background: currentColor}
+#iv-browser .ivb-hash {display: block; font: 500 clamp(.79rem,1.32vw,.98rem)/1.5 var(--iv-mono); letter-spacing: .03em; overflow-wrap: anywhere; color: #a1f2fc}
+#iv-browser .ivb-hash span {display: block}
+#iv-browser .ivb-lab[data-changed] :is(.ivb-hash,.ivb-graph,.ivb-state) {color: #ffcd8b}
+#iv-browser .ivb-tools {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; border-top: 1px solid #33425f; margin-top: 1rem; padding-top: 1rem}
+#iv-browser .ivb-state {color: #a1f2fc; font-size: .82rem}
+#iv-browser .ivb-lab button {background: transparent; color: white; font: 500 .85rem/1.5 var(--iv-mono); border-radius: .25rem; padding: .5rem .85rem; border: 1px solid #8296b2; cursor: pointer}
+#iv-browser .ivb-lab button:hover {background: #25395b}
+#iv-browser .ivb-work {margin-top: clamp(3rem,5vw,5rem); scroll-margin-top: 2rem}
+#iv-browser .iv-doc {font: 600 clamp(1.14rem,2.5vw,1.95rem)/1.5 var(--iv-mono); color: var(--iv-ink); letter-spacing: -.04em; text-wrap: balance}
+#iv-browser .ivb-flow {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; margin-top: 1.5rem}
+#iv-browser .ivb-flow section {border-top: 2px solid #9eced4; padding-top: 1.1rem}
+#iv-browser h4 {font: 600 1.12rem/1.5 var(--iv-mono); color: var(--iv-tone); margin-bottom: .45rem}
+#iv-browser details {margin-top: 2rem; border-block: 1px solid var(--iv-line); padding: 1rem 0}
+#iv-browser summary {display: list-item; cursor: pointer; font-weight: 600; color: var(--iv-ink)}
+#iv-browser details p {margin: .7rem 0 .25rem; max-width: 80ch}
+@media (max-width: 900px) {
+    #iv-browser .ivb-intro, #iv-browser .ivb-flow {grid-template-columns: minmax(0,1fr); gap: 1.5rem}
+    #iv-browser .ivb-wrap {max-width: 660px}
+    #iv-browser .ivb-hash {font-size: clamp(.72rem,3.1vw,.97rem)}
+    #iv-browser .ivb-graph {gap: 1px}
+}
+
+/* Portada y documentación de IV Browser */
+#iv-browser .ivb-identity {font: 500 .81rem/1.6 var(--iv-mono); color:#526579; margin:.8rem 0 0}
+#iv-browser .ivb-summary + .ivb-summary {margin-top:.75rem}
+#iv-browser .ivb-doc-link {margin-top:1.75rem}
+#iv-browser .ivb-flow section {display:flex;flex-direction:column;align-items:flex-start}
+#iv-browser .ivb-flow a {margin-top:.6rem}
+#iv-browser .ivb-lab [hidden] {display:none!important}
+.ivb-page {background:#f8fafc;color:#101a36}
+.ivb-page .ivb-top,.ivb-page .ivb-content,.ivb-page .ivb-foot {--ink:#0c1534;--teal:#08656d;--line:#cbd8e1;--mono:"JetBrains Mono",Consolas,monospace;font-family:Inter,system-ui,sans-serif}
+.ivb-page .ivb-shell {width:min(92%,1140px);margin-inline:auto}
+.ivb-page .ivb-top {background:#0b1030;color:#f5fbff;border-bottom:4px solid #99eff8;padding:1.2rem 0 3.2rem}
+.ivb-page .ivb-nav {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:1.35rem;border-bottom:1px solid #36425b}
+.ivb-page .ivb-brand {display:inline-flex;align-items:center;gap:.8rem;color:#fff;text-decoration:none;font:600 .94rem/1.4 var(--mono)}
+.ivb-page .ivb-brand img {width:40px;height:40px;object-fit:contain}
+.ivb-page .ivb-top a:not(.ivb-brand) {color:#a1edf8;text-underline-offset:.25em}
+.ivb-page .ivb-hero {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(1.6rem,6vw,5rem);align-items:end;padding-top:2.5rem}
+.ivb-page .ivb-hero h1 {font:700 clamp(2.4rem,5vw,4.2rem)/1.07 var(--mono);letter-spacing:-.06em;margin:0 0 .9rem;color:#fff}
+.ivb-page .ivb-hero-sub {color:#a1edf8;font:500 clamp(1.15rem,2.1vw,1.55rem)/1.4 var(--mono);margin-bottom:1.2rem}
+.ivb-page .ivb-hero p {color:#d7e3ed;line-height:1.7;max-width:62ch}
+.ivb-page .ivb-edition {font:.85rem/1.5 var(--mono)!important;color:#a1edf8!important;letter-spacing:.015em}
+.ivb-page .ivb-hero-summary {border-left:2px solid #77dce8;padding-left:1.3rem;margin:0}
+.ivb-page .ivb-hero-summary dt {color:#98ebf6;font:600 .85rem/1.4 var(--mono);margin-top:.85rem}
+.ivb-page .ivb-hero-summary dd {color:#eef5ff;margin:.3rem 0 .8rem;font-size:.98rem}
+.ivb-page .ivb-content {padding:2.2rem 0 4rem;font-size:1rem;line-height:1.65;color:#23364a}
+.ivb-page .ivb-content p {margin:0 0 1rem}
+.ivb-page .ivb-toc {display:flex;flex-wrap:wrap;gap:.65rem 1.35rem;align-items:center;padding:0 0 1.1rem;border-bottom:1px solid var(--line);font:500 .9rem/1.5 var(--mono)}
+.ivb-page .ivb-toc a,.ivb-page .ivb-content a {color:var(--teal);text-underline-offset:.25em}
+.ivb-page .ivb-content section[id] {padding-block:clamp(2rem,4vw,3.8rem);border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.ivb-page .ivb-content h2 {font:700 clamp(1.45rem,3vw,2.2rem)/1.25 var(--mono);letter-spacing:-.045em;color:var(--ink);margin:0 0 1.15rem}
+.ivb-page .ivb-content h3 {font:600 clamp(1.05rem,2vw,1.35rem)/1.45 var(--mono);color:var(--ink);margin:1rem 0 .55rem}
+.ivb-page .ivb-content h4 {font:600 1rem/1.5 var(--mono);color:var(--teal);margin:.1rem 0 .5rem}
+.ivb-page .ivb-split {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,3vw,2.8rem);align-items:start}
+.ivb-page .ivb-modes,.ivb-page .ivb-crypto {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:.5rem;overflow:hidden;margin-top:1.3rem}
+.ivb-page .ivb-modes article,.ivb-page .ivb-crypto article {min-width:0;background:#fff;padding:1.25rem}
+.ivb-page .ivb-modes p,.ivb-page .ivb-crypto p {margin:0}
+.ivb-page .ivb-note {background:#edf4f7;border-left:3px solid #68b7c1;padding:1rem 1.2rem;margin:1.25rem 0;color:#263e51}
+.ivb-page .ivb-note p:last-child {margin:0}
+.ivb-page .ivb-caution {background:#fff7e9;border-color:#bc8b35}
+.ivb-page .ivb-tree,.ivb-page .ivb-proof {background:var(--ink);color:#e6f4ff;border-radius:.65rem;padding:clamp(1rem,2.6vw,1.8rem);min-width:0}
+.ivb-page .ivb-tree h3,.ivb-page .ivb-proof h3 {color:#b4f1fb;margin:0 0 1rem}
+.ivb-page .ivb-tree pre,.ivb-page .ivb-code {font:500 .87rem/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;display:block;margin:0;color:#a5edf6}
+.ivb-page .ivb-tree small {display:block;margin-top:1.1rem;color:#c6d6e7;line-height:1.6}
+.ivb-page .ivb-timeline {list-style:none;padding:0;margin:0}
+.ivb-page .ivb-timeline li {border-left:2px solid #77c4cd;padding:0 0 1.2rem 1.15rem;position:relative}
+.ivb-page .ivb-timeline li::before {content:"";position:absolute;left:-.36rem;top:.35rem;width:.6rem;height:.6rem;background:#067580;border-radius:50%}
+.ivb-page .ivb-timeline strong {display:block;color:var(--ink);font:600 1rem/1.5 var(--mono)}
+.ivb-page .ivb-table-scroll {overflow:auto;width:100%;margin:1rem 0 1.5rem;border:1px solid var(--line);border-radius:.4rem;background:white}
+.ivb-page .ivb-data {border-collapse:collapse;width:100%;font-size:.92rem;text-align:left;min-width:620px}
+.ivb-page .ivb-data th {font:600 .85rem/1.4 var(--mono);background:#e8f0f3;color:var(--ink)}
+.ivb-page .ivb-data td,.ivb-page .ivb-data th {padding:.85rem 1rem;border-bottom:1px solid #dce5eb;vertical-align:top}
+.ivb-page .ivb-data tr:last-child td {border-bottom:0}
+.ivb-page .ivb-data code {font:500 .82rem/1.5 var(--mono);color:var(--teal);overflow-wrap:anywhere}
+.ivb-page .ivb-figure {margin:0;border:1px solid var(--line);border-radius:.5rem;overflow:hidden;background:white}
+.ivb-page .ivb-figure img {width:100%;height:auto;display:block;background:var(--ink)}
+.ivb-page .ivb-figure figcaption {padding:.75rem 1rem;font-size:.85rem;line-height:1.55}
+.ivb-page .ivb-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin:1.3rem 0}
+.ivb-page .ivb-stats div {border-top:2px solid #87cbd1;padding-top:.7rem}
+.ivb-page .ivb-stats strong {display:block;font:700 clamp(1.2rem,3vw,2.1rem)/1.1 var(--mono);color:var(--ink);margin:.2rem 0}
+.ivb-page .ivb-stats span {display:block;font-size:.85rem;color:#3f5064}
+.ivb-page .ivb-proof p {color:#d4e4f2;margin-bottom:.6rem}
+.ivb-page .ivb-proof code {display:block;color:#a3f0fa;font:500 .85rem/1.5 var(--mono);overflow-wrap:anywhere;word-break:break-all;margin:.4rem 0 1rem}
+.ivb-page .ivb-proof .ivb-controls {display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.ivb-page .ivb-proof button {font:600 .84rem/1.5 var(--mono);cursor:pointer;padding:.65rem .85rem;color:var(--ink);background:#9eeafa;border:1px solid #9eeafa;border-radius:.3rem}
+.ivb-page .ivb-proof button[data-proof-alter] {color:#ffdcac;background:transparent;border-color:#a98c65}
+.ivb-page .ivb-proof button:hover {filter:brightness(.91)}
+.ivb-page .ivb-proof button:disabled {opacity:.55;cursor:not-allowed}
+.ivb-page .ivb-proof output {display:block;border-top:1px solid #405470;margin-top:1rem;padding-top:1rem;color:#a3f0fa;font:500 .9rem/1.5 var(--mono);overflow-wrap:anywhere}
+.ivb-page .ivb-proof output[data-state="bad"] {color:#ffcd8b}
+.ivb-page .ivb-proof details {margin-top:1rem;font-size:.86rem}
+.ivb-page .ivb-proof summary {cursor:pointer;color:#c5d5e7}
+.ivb-page .ivb-proof ol {padding-left:1.4rem}
+.ivb-page .ivb-proof li code {display:inline}
+.ivb-page .ivb-commands {background:#e8f0f3;color:var(--ink);font:500 .88rem/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border-radius:.35rem}
+.ivb-page .ivb-foot {background:#0b1030;color:#c0cfe4;padding:1.5rem 0;font:500 .88rem/1.6 var(--mono)}
+.ivb-page .ivb-foot a {color:#9eeafa;text-underline-offset:.25em}
+.ivb-page .ivb-foot .ivb-shell {display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.ivb-page :focus-visible {outline:3px solid #1e99b1;outline-offset:3px}
+.ivb-page [hidden] {display:none!important}
+/* ==========================================================
+   RESPONSIVE — TABLETS, IPAD Y CELULARES (IV Browser)
+   (Sustituye el bloque @media(max-width:760px) y va al final)
+   ========================================================== */
+
+/* Evita que las líneas ├── │ └── se rompan al envolver */
+.ivb-page .ivb-tree pre {
+    white-space: pre;
+    overflow-x: auto;
+    overflow-wrap: normal;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    padding-bottom: 0.35rem;
+}
+
+.ivb-page .ivb-table-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+
+/* iPad y tablets en vertical (768px – 991px) */
+@media (max-width: 991.98px) {
+    .ivb-page .ivb-hero,
+    .ivb-page .ivb-split {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 1.75rem;
+    }
+
+    .ivb-page .ivb-hero {
+        padding-top: 2rem;
+    }
+
+    .ivb-page .ivb-hero-summary {
+        border-left: 0;
+        border-top: 2px solid #77dce8;
+        padding-left: 0;
+        padding-top: 1rem;
+    }
+
+    .ivb-page .ivb-top {
+        padding-bottom: 2.25rem;
+    }
+}
+
+/* Tablets pequeñas y celulares en horizontal (576px – 767px) */
+@media (max-width: 767.98px) {
+    .ivb-page .ivb-crypto,
+    .ivb-page .ivb-modes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ivb-page .ivb-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ivb-page .ivb-top {
+        padding-bottom: 2rem;
+    }
+
+    .ivb-page .ivb-content {
+        padding-top: 1.75rem;
+    }
+
+    .ivb-page .ivb-toc {
+        gap: 0.5rem 1.1rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Celulares en vertical (< 576px) */
+@media (max-width: 575.98px) {
+    .ivb-page .ivb-shell,
+    #iv-browser .ivb-wrap {
+        width: min(94%, 1140px);
+    }
+
+    .ivb-page .ivb-nav {
+        padding-bottom: 1rem;
+        gap: 0.5rem 1rem;
+    }
+
+    .ivb-page .ivb-hero h1 {
+        font-size: clamp(2rem, 9vw, 2.75rem);
+    }
+
+    .ivb-page .ivb-hero-sub {
+        font-size: 1.05rem;
+    }
+
+    .ivb-page .ivb-modes article,
+    .ivb-page .ivb-crypto article {
+        padding: 1rem;
+    }
+
+    .ivb-page .ivb-tree pre {
+        font-size: 0.78rem;
+        line-height: 1.55;
+    }
+
+    .ivb-page .ivb-data {
+        min-width: 540px;
+        font-size: 0.84rem;
+    }
+
+    .ivb-page .ivb-data td,
+    .ivb-page .ivb-data th {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .ivb-page .ivb-proof code {
+        font-size: 0.76rem;
+    }
+
+    .ivb-page .ivb-proof .ivb-controls {
+        flex-direction: column;
+    }
+
+    .ivb-page .ivb-proof button {
+        width: 100%;
+    }
+
+    .ivb-page .ivb-foot .ivb-shell {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* Celulares muy estrechos (<= 380px, ej. iPhone SE) */
+@media (max-width: 380px) {
+    .ivb-page .ivb-tree pre {
+        font-size: 0.72rem;
+    }
+
+    .ivb-page .ivb-proof code {
+        font-size: 0.71rem;
+    }
+
+    .ivb-page .ivb-stats {
+        gap: 0.75rem;
+    }
+}
+/* Términos técnicos y nombres de campo en línea */
+.ivb-page code.ivb-term {
+    font: 500 0.88em/1.4 var(--mono);
+    color: var(--teal);
+    background: #edf4f7;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    padding: 0.06em 0.35em;
+    overflow-wrap: break-word;
+}
+.ivb-page code.ivb-term {
+    display: inline;
+    font: 500 0.86em/1 var(--mono);
+    color: var(--teal);
+    background: #edf4f7;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    padding: 0.05em 0.3em;
+    white-space: nowrap;
+}
+/* Dispositivos táctiles (celulares, iPads y tablets) */
+@media (hover: none) and (pointer: coarse) {
+    .ivb-page .ivb-nav a,
+    .ivb-page .ivb-toc a,
+    .ivb-page .ivb-proof button,
+    #iv-browser .ivb-git,
+    #iv-browser .ivb-lab button {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* <summary> mantiene display: list-item para conservar la flecha desplegable */
+    .ivb-page .ivb-proof summary,
+    #iv-browser summary {
+        padding-block: 0.65rem;
+    }
+}
+
+.ivb-page .ivb-context {margin-top:1.75rem}
+.ivb-page .ivb-refnote {font-size:.87rem;color:#536579}
