@@ -1,0 +1,10 @@
+"""IceVeritas Browser product identity. Keep imports independent of the GUI."""
+
+NAME = "IV Browser"
+FULL_NAME = "IceVeritas Browser"
+DESCRIPTION = "Forensic Web Acquisition Browser"
+ORGANIZATION = "IceVeritas"
+FRAMEWORK = "GigaVeritas Digital Evidence Framework"
+__version__ = "1.4.0b3"
+PROGRAM_VERSION = f"{NAME} {__version__.replace('b', ' Beta ')} (Linux X11)"
+INGESTA_NAME = f"{NAME} Ingesta"
