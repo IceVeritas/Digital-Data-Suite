@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Copyright (C) 2026 Atanas Atanasov (IceVeritas)
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Create a hash inventory, Merkle bundle and RFC 3161 receipt for one run."""
 from __future__ import annotations
 
