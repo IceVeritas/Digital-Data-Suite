@@ -1,9 +1,7 @@
 # Copyright (C) 2026 Atanas Atanasov (IceVeritas)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """IV Browser. Preservación independiente, sellado de copias y cierre verificable."""
-"""Strict RFC 3161 request and validation helpers for Web_Audit."""
 from __future__ import annotations
-
 import asyncio
 import hashlib
 import os
@@ -11,7 +9,6 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
-
 from asn1crypto import cms, tsp
 from pyhanko.keys import load_certs_from_pemder
 from pyhanko.pdf_utils.reader import PdfFileReader
