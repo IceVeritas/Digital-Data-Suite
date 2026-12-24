@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=66.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iv-browser"
+authors = [{name = "IceVeritas"}]
+version = "1.4.0b3"
+description = "Forensic Web Acquisition Browser"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+suite = [
+    "pyHanko==0.38.0; python_version < '3.11'",
+    "pyHanko==0.38.2; python_version >= '3.11'",
+    "requests==2.34.2",
+]
+
+[project.scripts]
+giga = "giga.cli:main"
+iv-verify-temporal = "iv_browser.temporal:main"
+
+[tool.setuptools]
+py-modules = ["forensic_core", "_blockchain_anchor", "bitcoin_rpc", "ingesta", "merkle_tree", "rfc3161_validation", "run_manifest"]
+packages = ["giga", "iv_browser", "gv_browser", "modulos"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+iv_browser = ["config.json"]
