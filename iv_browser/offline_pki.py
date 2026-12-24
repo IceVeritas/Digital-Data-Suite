@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Atanas Atanasov (IceVeritas)
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Offline PKIX and revocation checks for the IV Browser strict profile."""
 import asyncio
 import hashlib
