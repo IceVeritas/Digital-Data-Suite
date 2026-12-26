@@ -26,3 +26,4 @@ tmp_*
 old_*
 !old_*/
 _pginfo
+pinegrow.json
