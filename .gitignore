@@ -19,3 +19,9 @@ Thumbs.db
 
 # Local runtime / evidence artifacts
 *.log
+/tmp_*
+/old_*
+tmp_*
+!tmp_*/
+old_*
+!old_*/
