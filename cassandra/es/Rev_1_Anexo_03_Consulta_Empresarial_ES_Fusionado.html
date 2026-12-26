@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anexo 03 · Consulta empresarial sobre seguridad vial | Project Cassandra — IceVeritas</title>
+  <meta name="description" content="Análisis exploratorio de mecanismos de interlocución ciudadana y registro cronológico consolidado de 56 consultas iniciales (agosto – diciembre de 2026). Ref. CP02 · UTC.">
+  <meta name="author" content="IceVeritas">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0B1030">
+  <link rel="icon" href="../../assets/icons/iv_browser.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16x16.png">
+  <link href="../../assets/css/bootstrap.css" rel="stylesheet">
+  <link href="../../assets/css/iceveritas.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Estilos acotados a Project Cassandra: reutilizan las variables de assets/css/iceveritas.css */
+    body.cassandra-page {
+      --cs-navy: #0b1030;
+      --cs-navy-2: #12294a;
+      --cs-ink: #101c38;
+      --cs-teal: #006a72;
+      --cs-teal-line: #007b84;
+      --cs-cyan: var(--iv-accent, #8df9fc);
+      --cs-cyan-soft: #a0f4fc;
+      --cs-alert: #9a3412;
+      --cs-alert-bg: #fff7ed;
+      --cs-alert-border: #fdba74;
+      --cs-warn-bar: #d97706;
+      --cs-hum-bg: #e6f4f5;
+      --cs-hum-border: #0d9488;
+      --cs-auto-bg: #e0f2fe;
+      --cs-auto-border: #0284c7;
+      --cs-text: #334155;
+      --cs-muted: #526174;
+      --cs-line: #d5dfe6;
+      --cs-bg: #f8fafc;
+      --cs-band: #e8f1f5;
+      --cs-card-tint: #edf4f6;
+      --cs-mono: var(--iv-font-mono, 'JetBrains Mono', Consolas, monospace);
+      --cs-sans: var(--iv-font-primary, 'Inter', system-ui, sans-serif);
+      margin: 0;
+      color: var(--cs-ink);
+      background: var(--cs-bg);
+      font: 1rem/1.65 var(--cs-sans);
+      text-align: left;
+    }
+    .cassandra-page * { box-sizing: border-box; }
+    .cassandra-page h1, .cassandra-page h2, .cassandra-page h3, .cassandra-page h4, .cassandra-page p { text-align: left; margin: 0; color: inherit; }
+    .cassandra-page p + p { margin-top: .85rem; }
+    .cassandra-page .cs-skip { position: absolute; left: -9999px; top: 0; background: var(--cs-cyan); color: var(--cs-navy); padding: .6rem 1rem; font: 600 .88rem/1.4 var(--cs-mono); z-index: 1000; }
+    .cassandra-page .cs-skip:focus { left: 1rem; top: 1rem; }
+    .cassandra-page .cs-wrap { width: min(calc(100% - 2.5rem), 1140px); margin-inline: auto; }
+    /* Tablas dentro del fondo claro */
+    .cassandra-page main .table {
+      --bs-table-color: var(--cs-ink);
+      --bs-table-bg: transparent;
+      --bs-table-border-color: var(--cs-line);
+      --bs-table-hover-color: var(--cs-ink);
+      --bs-table-hover-bg: #eef4f7;
+      --bs-table-striped-color: var(--cs-ink);
+      --bs-table-striped-bg: #f1f5f9;
+      color: var(--cs-ink);
+      font-size: .92rem;
+      margin-bottom: 0;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cassandra-page main .table th,
+    .cassandra-page main .table td { padding: .6rem .75rem; border-bottom: 1px solid var(--cs-line); }
+    .cassandra-page main .table thead th {
+      background: var(--cs-navy);
+      color: #f8fafc;
+      border-bottom: 2px solid var(--cs-cyan);
+      font: 600 .8rem/1.35 var(--cs-mono);
+      letter-spacing: .02em;
+      vertical-align: middle;
+      white-space: nowrap;
+      text-align: left;
+    }
+    .cassandra-page main .table tbody td { vertical-align: middle; color: var(--cs-text); }
+    .cassandra-page main .table tbody tr:hover { background: #eef4f7; }
+    .cassandra-page main .table tfoot td { background: #e2ecf0; color: var(--cs-ink); font-weight: 600; border-top: 2px solid var(--cs-navy); }
+    .cassandra-page .table-responsive { overflow-x: auto; border: 1px solid var(--cs-line); border-radius: 6px; background: #fff; }
+    .cassandra-page .font-monospace { font-family: var(--cs-mono); }
+    .cassandra-page .text-end { text-align: right !important; }
+    .cassandra-page .fw-semibold { font-weight: 600; }
+    /* Marcas de respuesta en tabla de 56 registros */
+    .cassandra-page tr.row-hum { background: var(--cs-hum-bg) !important; box-shadow: inset 4px 0 0 var(--cs-hum-border); }
+    .cassandra-page tr.row-auto { background: var(--cs-auto-bg) !important; box-shadow: inset 4px 0 0 var(--cs-auto-border); }
+    .cassandra-page .cs-badge {
+      display: inline-block;
+      font: 600 .72rem/1.2 var(--cs-mono);
+      padding: .2rem .45rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .cassandra-page .cs-badge-hum { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+    .cassandra-page .cs-badge-auto { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    /* Cabecera hero */
+    .cassandra-page .cs-header { color: #eef5ff; background: linear-gradient(125deg, var(--cs-navy) 35%, var(--cs-navy-2) 100%); border-bottom: 4px solid #2692b4; padding: 1.5rem 0 clamp(2.4rem, 5vw, 4rem); }
+    .cassandra-page .cs-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem 1.5rem; flex-wrap: wrap; margin-bottom: clamp(1.75rem, 3.8vw, 3rem); }
+    .cassandra-page .cs-top-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .cassandra-page .cs-brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; margin-bottom: 0; color: #e4edf7; font: 600 .95rem/1.2 var(--cs-mono); }
+    .cassandra-page .cs-brand img { width: 42px; height: 42px; object-fit: contain; display: block; }
+    .cassandra-page .cs-home { color: #c8d6e8; font: 500 .84rem/1.5 var(--cs-mono); text-decoration: none; }
+    .cassandra-page .cs-lang-pill { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .6rem; border: 1px solid #425a78; border-radius: 4px; font: 600 .76rem/1.4 var(--cs-mono); color: var(--cs-cyan-soft); background: rgba(141, 249, 252, 0.08); }
+    .cassandra-page .cs-kicker { font: 500 .8rem/1.5 var(--cs-mono); letter-spacing: .09em; color: var(--cs-cyan-soft); margin-bottom: .5rem; text-transform: uppercase; }
+    .cassandra-page .cs-header h1 { font: 600 clamp(2rem, 4.8vw, 3.25rem)/1.12 var(--cs-mono); letter-spacing: -.04em; color: #fff; margin: 0 0 .9rem; text-wrap: balance; }
+    .cassandra-page .iv-subtitle-sm { font: 500 clamp(1.05rem, 1.9vw, 1.32rem)/1.4 var(--cs-sans); color: #e2eef9; max-width: 820px; }
+    .cassandra-page .cs-intro { max-width: 820px; color: #c5d3e6; font-size: .98rem; margin-top: 1.1rem; }
+    .cassandra-page .cs-nav { display: flex; flex-wrap: wrap; gap: .6rem .75rem; margin-top: 1.7rem; align-items: center; }
+    .cassandra-page .cs-btn { display: inline-block; text-decoration: none; color: var(--cs-navy); background: var(--cs-cyan-soft); border: 1px solid var(--cs-cyan-soft); padding: .58rem .92rem; border-radius: 4px; font: 600 .82rem/1.4 var(--cs-mono); }
+    .cassandra-page .cs-btn:hover { background: #fff; border-color: #fff; color: var(--cs-navy); text-decoration: none; }
+    .cassandra-page .cs-btn-secondary { background: transparent; color: #e3edf6; border-color: #7c95af; }
+    .cassandra-page .cs-btn-secondary:hover { background: #233b58; border-color: #c3d6e8; color: #fff; }
+    .cassandra-page .cs-hero-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2.1rem; padding-top: 1.45rem; border-top: 1px solid rgba(141, 249, 252, 0.25); }
+    .cassandra-page .cs-hero-kpi strong { display: block; font: 700 clamp(1.45rem, 2.8vw, 2.05rem)/1.12 var(--cs-mono); color: #fff; letter-spacing: -.04em; }
+    .cassandra-page .cs-hero-kpi.cs-hero-kpi-alert strong { color: #fde68a; }
+    .cassandra-page .cs-hero-kpi span { display: block; font-size: .82rem; color: #c5d3e6; margin-top: .25rem; line-height: 1.4; }
+    /* Secciones */
+    .cassandra-page .cs-section { padding-block: clamp(2.1rem, 4vw, 3.3rem); scroll-margin-top: 1rem; }
+    .cassandra-page .cs-section + .cs-section { border-top: 1px solid var(--cs-line); }
+    .cassandra-page h2 { font: 700 clamp(1.4rem, 2.6vw, 1.9rem)/1.25 var(--cs-mono); letter-spacing: -.03em; color: var(--cs-ink); margin-bottom: .85rem; }
+    .cassandra-page .cs-section-tag { display: inline-block; font: 600 .75rem/1.3 var(--cs-mono); text-transform: uppercase; letter-spacing: .07em; color: var(--cs-teal); margin-bottom: .45rem; }
+    .cassandra-page .cs-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .cassandra-page .cs-card { background: #fff; border: 1px solid var(--cs-line); border-top: 3px solid var(--cs-teal-line); border-radius: 6px; padding: clamp(1.2rem, 2.3vw, 1.75rem); min-width: 0; }
+    .cassandra-page .cs-card-label { display: inline-block; font: 600 .74rem/1.2 var(--cs-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cs-teal); background: #e6f4f5; border: 1px solid #b8dcdf; border-radius: 4px; padding: .25rem .5rem; margin-bottom: .65rem; }
+    .cassandra-page .cs-card p { color: var(--cs-text); }
+    .cassandra-page .cs-elements-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin-top: 1.25rem; margin-bottom: 1.25rem; }
+    .cassandra-page .cs-element { background: #fff; border: 1px solid var(--cs-line); border-left: 3px solid var(--cs-navy); border-radius: 4px; padding: .9rem 1rem; }
+    .cassandra-page .cs-element strong { display: block; font: 700 .75rem/1.3 var(--cs-mono); color: var(--cs-teal); letter-spacing: .06em; margin-bottom: .25rem; }
+    .cassandra-page .cs-element span { font-size: .92rem; color: var(--cs-text); line-height: 1.45; }
+    .cassandra-page .cs-caution { background: var(--cs-alert-bg); border: 1px solid var(--cs-alert-border); border-left: 4px solid var(--cs-warn-bar); border-radius: 4px; padding: 1rem 1.2rem; margin-top: 1rem; margin-bottom: 1.25rem; font-size: .92rem; color: #431407; }
+    .cassandra-page .cs-caution strong { color: var(--cs-alert); }
+    .cassandra-page .cs-quote-box { background: var(--cs-card-tint); border-left: 4px solid var(--cs-navy); border-radius: 0 6px 6px 0; padding: 1.1rem 1.4rem; margin-top: 1.25rem; font-style: italic; color: var(--cs-ink); font-size: 1.02rem; }
+    .cassandra-page .cs-note { font-size: .85rem; color: var(--cs-muted); line-height: 1.55; margin-top: .75rem; }
+    .cassandra-page .cs-legend-inline { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: .85rem; font-size: .86rem; color: var(--cs-text); align-items: center; }
+    .cassandra-page .cs-swatch-inline { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+    .cassandra-page .cs-bar-cell { width: 110px; min-width: 72px; }
+    .cassandra-page .cs-mini-bar { display: block; height: 8px; border-radius: 2px; background: var(--cs-teal-line); }
+    .cassandra-page .cs-footer { background: var(--cs-navy); color: #c5d3e6; padding: 1.5rem 0; font: 500 .82rem/1.65 var(--cs-mono); border-top: 1px solid var(--iv-border, #293451); }
+    .cassandra-page .cs-footer .cs-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .cassandra-page .cs-footer a { color: #e4edf7; text-decoration: none; }
+    .cassandra-page a:focus-visible { outline: 3px solid #1baacc; outline-offset: 3px; }
+    .cassandra-page a:hover { text-decoration: underline; text-underline-offset: .2em; }
+    @media (max-width: 991.98px) {
+      .cassandra-page .cs-hero-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cassandra-page .cs-elements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 767.98px) {
+      .cassandra-page .cs-columns { grid-template-columns: 1fr; }
+      .cassandra-page .cs-wrap { width: min(calc(100% - 2rem), 680px); }
+      .cassandra-page .cs-elements-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .cassandra-page .cs-brand img { width: 34px; height: 34px; }
+      .cassandra-page .cs-bar-cell { display: none; }
+    }
+  </style>
+</head>
+<body class="cassandra-page">
+  <a class="cs-skip" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="hero-header cs-header">
+    <div class="cs-wrap">
+      <div class="cs-top">
+        <a href="https://icedux.com/" class="ice-veritas-logo cs-brand">
+          <img src="../../assets/img/logo/iceveritas_isotipo_transparente_92_92.png" alt="IceVeritas" width="42" height="42" class="flex-shrink-0">
+          <span>IceVeritas OSINT &amp; Research</span>
+        </a>
+        <div class="cs-top-actions">
+          <span class="cs-lang-pill" aria-label="Idioma actual: Español">ES</span>
+          <a href="index.html#consulta" class="cs-home">← Volver a Project Cassandra</a>
+        </div>
+      </div>
+
+      <p class="cs-kicker">ANEXO 03 · REF. CP02 · HORA UTC</p>
+      <h1>Consulta empresarial sobre los canales de comunicación en materia de seguridad vial</h1>
+      <p class="iv-subtitle-sm">Análisis exploratorio de mecanismos de interlocución ciudadana y registro cronológico consolidado de consultas iniciales (agosto – diciembre de 2026)</p>
+      <p class="cs-intro">
+        <strong>Síntesis y alcance documental:</strong> El presente anexo recoge los resultados de una consulta exploratoria internacional sobre la disposición de las empresas de transporte a recibir información ciudadana potencialmente relevante para la seguridad vial. Comprende 56 comunicaciones remitidas a empresas de transporte y logística de 20 países entre el 12 de agosto y el 21 de diciembre de 2026, así como el análisis de las respuestas recibidas de Hegelmann, Nijman/Zeetank y Primafrio y de la derivación automática facilitada por Acotral. La documentación aportada permite examinar la conveniencia de establecer mecanismos comunes de interlocución entre ciudadanos y empresas como instrumento complementario de prevención en materia de seguridad vial.
+      </p>
+
+      <nav class="cs-nav" aria-label="Índice del Anexo 03">
+        <a class="cs-btn" href="#sec-7">Registro cronológico (n = 56) ↓</a>
+        <a class="cs-btn cs-btn-secondary" href="#sec-1">1–2. Origen y metodología</a>
+        <a class="cs-btn cs-btn-secondary" href="#sec-3">3. Resultados</a>
+        <a class="cs-btn cs-btn-secondary" href="#sec-5">5. Marco europeo</a>
+        <a class="cs-btn cs-btn-secondary" href="#sec-8">8. Resumen descriptivo</a>
+      </nav>
+
+      <div class="cs-hero-strip" aria-label="Indicadores clave del Anexo 03">
+        <div class="cs-hero-kpi">
+          <strong>56</strong>
+          <span>Consultas iniciales<br>12/08/2026 – 21/12/2026</span>
+        </div>
+        <div class="cs-hero-kpi">
+          <strong>20</strong>
+          <span>Países de referencia*<br>Referencia operativa revisada</span>
+        </div>
+        <div class="cs-hero-kpi cs-hero-kpi-alert">
+          <strong>3 + 1</strong>
+          <span>Respuestas identificadas<br>3 humanas · 1 automática</span>
+        </div>
+        <div class="cs-hero-kpi">
+          <strong>Q001–Q057</strong>
+          <span>Rango referencia CP02**<br>56 códigos únicos asignados</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="cs-wrap" id="contenido">
+    <!-- 1. ORIGEN Y EVOLUCIÓN -->
+    <section class="cs-section" id="sec-1" aria-labelledby="sec-1-titulo">
+      <span class="cs-section-tag">Sección 1</span>
+      <h2 id="sec-1-titulo">1. Origen y evolución de la consulta</h2>
+      <p>El origen de esta investigación se encuentra en una experiencia personal relacionada con la seguridad vial y en la posterior iniciativa de trasladar a una empresa transportista información sobre el comportamiento observado de un conductor.</p>
+      <p>La primera comunicación se dirigió a <strong>ORVIPAL TRANS, S.L.</strong>, el 12 de agosto de 2026.</p>
+      <p>Esta experiencia dio lugar a una cuestión de alcance más amplio: ¿qué mecanismos tienen a su disposición los ciudadanos para comunicar a las empresas de transporte información potencialmente relevante para la seguridad vial?</p>
+      <p>A partir de esta cuestión, la iniciativa adquirió una dimensión exploratoria internacional, ampliándose progresivamente hasta alcanzar 56 consultas empresariales.</p>
+      <p>El propósito era examinar las posibilidades de interlocución entre ciudadanos y empresas transportistas, como fundamento práctico para valorar la conveniencia de establecer mecanismos comunes de comunicación preventiva en el ámbito europeo.</p>
+    </section>
+
+    <!-- 2. DISEÑO Y METODOLOGÍA -->
+    <section class="cs-section" id="sec-2" aria-labelledby="sec-2-titulo">
+      <span class="cs-section-tag">Sección 2</span>
+      <h2 id="sec-2-titulo">2. Diseño y metodología</h2>
+      <p>Entre el 12 de agosto y el 21 de diciembre de 2026 se realizaron 56 consultas directas a empresas de transporte y logística, tanto de Estados miembros de la Unión Europea como de terceros países.</p>
+      <p>La selección de las empresas tuvo carácter exploratorio e internacional, sin pretender constituir una muestra estadísticamente representativa del conjunto del sector.</p>
+      <p>Las comunicaciones no tenían por objeto formular una reclamación comercial, solicitar una indemnización ni evaluar la calidad de los servicios prestados por cada empresa. Su finalidad era identificar la posibilidad de trasladar información que pudiera resultar relevante para la seguridad vial.</p>
+      <p>El interés de la consulta residía en observar si existía disposición a establecer una comunicación antes de conocer íntegramente las circunstancias de un eventual incidente.</p>
+      <p>Las comunicaciones se formularon de manera individualizada, con variaciones en su redacción y en la contextualización de las preguntas. Por tanto, no constituyen un cuestionario estandarizado ni acreditan la existencia de incidentes individuales relacionados con cada una de las empresas destinatarias.</p>
+      <p>La correspondencia se conservó en su formato electrónico original EML, permitiendo preservar el contenido de los mensajes, sus cabeceras, fechas e identificadores. Posteriormente, se realizó una conciliación documental para identificar duplicados y distinguir las consultas iniciales de las respuestas recibidas.</p>
+      <p>Las 56 consultas se presentan mediante un registro cronológico que identifica las empresas destinatarias, sus países de referencia y las fechas de envío.</p>
+    </section>
+
+    <!-- 3. RESULTADOS DE LA CONSULTA -->
+    <section class="cs-section" id="sec-3" aria-labelledby="sec-3-titulo">
+      <span class="cs-section-tag">Sección 3</span>
+      <h2 id="sec-3-titulo">3. Resultados de la consulta</h2>
+      <p>En el conjunto de correos electrónicos exportados en formato EML consolidado <strong>se identifican tres respuestas humanas y una derivación automática.</strong></p>
+      <p>En realidad las respuestas recibidas de Hegelmann, Nijman/Zeetank y Primafrio presentan un interés particular, <strong>al mostrar distintas posibilidades de interlocución entre un ciudadano y las estructuras internas de una empresa transportista.</strong></p>
+      <p>Hegelmann y Nijman/Zeetank solicitaron información adicional y manifestaron expresamente su disposición a examinarla en el marco de una posible investigación interna.</p>
+      <p>Primafrio, a través de un responsable de conductores, manifestó su disponibilidad para prestar ayuda y conocer el motivo de la comunicación.</p>
+      <p><strong>Las tres respuestas humanas se produjeron durante el día siguiente al envío de las respectivas consultas.</strong></p>
+      <p>Por otra parte, Acotral proporcionó, mediante una respuesta automática, instrucciones para redirigir comunicaciones que no encajaran en sus categorías ordinarias de contacto.</p>
+      <p>Los fragmentos relevantes de estas respuestas se reproducen en el presente anexo, acompañados de sus fechas y, cuando procede, de su traducción al castellano.</p>
+
+      <h3 style="font:600 1.05rem/1.4 var(--cs-mono);color:var(--cs-ink);margin:1.6rem 0 .65rem;">Cuadro 1. Respuestas identificadas en la exportación consolidada (cruce con el registro CP02)</h3>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Entidad</th>
+              <th scope="col">Ref.</th>
+              <th scope="col">País ref.</th>
+              <th scope="col">Envío inicial (UTC)*</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Síntesis del intercambio señalado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-hum">
+              <td><strong>Hegelmann</strong></td>
+              <td class="font-monospace fw-semibold">Q033</td>
+              <td>Alemania</td>
+              <td class="font-monospace">14/12/2026 18:34:23</td>
+              <td><span class="cs-badge cs-badge-hum">Humana</span></td>
+              <td>Solicitó información adicional y manifestó disposición a examinarla en el marco de una posible investigación interna.</td>
+            </tr>
+            <tr class="row-hum">
+              <td><strong>Nijman/Zeetank</strong></td>
+              <td class="font-monospace fw-semibold">Q041</td>
+              <td>Países Bajos</td>
+              <td class="font-monospace">14/12/2026 19:34:01</td>
+              <td><span class="cs-badge cs-badge-hum">Humana</span></td>
+              <td>Solicitó información adicional y manifestó disposición a examinarla en el marco de una posible investigación interna.</td>
+            </tr>
+            <tr class="row-hum">
+              <td><strong>Primafrio</strong></td>
+              <td class="font-monospace fw-semibold">Q005</td>
+              <td>España</td>
+              <td class="font-monospace">27/09/2026 08:35:28</td>
+              <td><span class="cs-badge cs-badge-hum">Humana</span></td>
+              <td>A través de un responsable de conductores, ofreció disponibilidad para prestar ayuda y conocer el motivo.</td>
+            </tr>
+            <tr class="row-auto">
+              <td><strong>Acotral</strong></td>
+              <td class="font-monospace fw-semibold">Q028</td>
+              <td>España</td>
+              <td class="font-monospace">06/12/2026 17:12:47</td>
+              <td><span class="cs-badge cs-badge-auto">Automática</span></td>
+              <td>Proporcionó instrucciones para redirigir comunicaciones fuera de sus categorías ordinarias de contacto.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cs-note">*Las fechas y horas mostradas corresponden al envío inicial en UTC según el registro CP02 (sección 7). Las tres respuestas humanas se produjeron durante el día siguiente al envío de las respectivas consultas.</p>
+    </section>
+
+    <!-- 4. RELEVANCIA PREVENTIVA -->
+    <section class="cs-section" id="sec-4" aria-labelledby="sec-4-titulo">
+      <span class="cs-section-tag">Sección 4</span>
+      <h2 id="sec-4-titulo">4. Relevancia preventiva de la comunicación ciudadana</h2>
+      <p>El interés de establecer un canal de comunicación no depende necesariamente de que la información recibida permita confirmar una infracción.</p>
+      <p>Una comunicación ciudadana puede constituir un indicio que, sometido a comprobación por parte de la empresa o de las autoridades competentes, contribuya a identificar circunstancias susceptibles de afectar a la seguridad vial.</p>
+      <p>La recepción de información no implica aceptar automáticamente su contenido como verdadero, ni justifica adoptar medidas contra un conductor sin las correspondientes comprobaciones y garantías.</p>
+      <p><strong>El valor preventivo reside precisamente en la posibilidad de recibir, valorar y, cuando resulte justificado, investigar dicha información.</strong></p>
+
+      <div class="cs-columns" style="margin-top:1.35rem;">
+        <article class="cs-card">
+          <span class="cs-card-label">Garantía frente a automatismos</span>
+          <p>La recepción de una comunicación no equivale a confirmar una infracción ni autoriza medidas sin comprobaciones y garantías previas.</p>
+        </article>
+        <article class="cs-card">
+          <span class="cs-card-label">Valor preventivo de la recepción</span>
+          <p>Disponer de un cauce permite recibir indicios, valorarlos y, cuando resulte justificado, investigarlos antes de que un riesgo derive en daño.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. MARCO EUROPEO COMÚN -->
+    <section class="cs-section" id="sec-5" aria-labelledby="sec-5-titulo">
+      <span class="cs-section-tag">Sección 5</span>
+      <h2 id="sec-5-titulo">5. Consideraciones sobre un marco europeo común</h2>
+      <p>La existencia de mecanismos empresariales internos de comunicación, investigación y cumplimiento constituye un precedente funcional que merece ser considerado.</p>
+      <p>Sin embargo, desde la perspectiva del ciudadano, la utilidad de estos mecanismos depende también de que sean localizables, accesibles y comprensibles para personas ajenas a la organización empresarial.</p>
+      <p>Un posible marco europeo común podría contemplar:</p>
+
+      <div class="cs-elements-grid">
+        <div class="cs-element">
+          <strong>ELEMENTO 01</strong>
+          <span>Un canal de comunicación claramente identificable en la página web de la empresa.</span>
+        </div>
+        <div class="cs-element">
+          <strong>ELEMENTO 02</strong>
+          <span>La posibilidad de comunicar información sin necesidad de mantener una relación laboral o contractual con ella.</span>
+        </div>
+        <div class="cs-element">
+          <strong>ELEMENTO 03</strong>
+          <span>Instrucciones sobre el procedimiento y la información necesaria.</span>
+        </div>
+        <div class="cs-element">
+          <strong>ELEMENTO 04</strong>
+          <span>Un acuse de recepción.</span>
+        </div>
+        <div class="cs-element">
+          <strong>ELEMENTO 05</strong>
+          <span>La derivación de la comunicación al departamento competente.</span>
+        </div>
+        <div class="cs-element">
+          <strong>ELEMENTO 06</strong>
+          <span>Garantías de confidencialidad, protección de datos y prevención de comunicaciones maliciosas.</span>
+        </div>
+      </div>
+
+      <p>Estos mecanismos podrían inspirarse funcionalmente en determinados elementos de los canales de información ya existentes en el ámbito empresarial, sin trasladar automáticamente su régimen jurídico al ciudadano.</p>
+      <p>No sustituirían a los cuerpos de seguridad ni a los servicios de emergencia, sino que constituirían una herramienta complementaria de prevención.</p>
+    </section>
+
+    <!-- 6. CONCLUSIONES -->
+    <section class="cs-section" id="sec-6" aria-labelledby="sec-6-titulo">
+      <span class="cs-section-tag">Sección 6</span>
+      <h2 id="sec-6-titulo">6. Conclusiones</h2>
+      <p>Las respuestas documentadas muestran que la comunicación directa entre ciudadanos y determinadas empresas transportistas puede abrir una vía para la recepción y eventual investigación de información relacionada con la seguridad vial.</p>
+      <p>La consulta no pretende acreditar incumplimientos por parte de las empresas que no respondieron, ni permite determinar por sí sola la existencia o inexistencia de sus procedimientos internos.</p>
+      <p>Su finalidad es aportar una experiencia práctica al debate sobre la conveniencia de establecer mecanismos comunes de comunicación ciudadana en el sector del transporte profesional por carretera.</p>
+      <p>La cuestión de fondo es si el ciudadano debe continuar dependiendo de su propia capacidad para localizar al interlocutor adecuado dentro de una empresa o si resulta conveniente establecer unos requisitos comunes que faciliten esa comunicación.</p>
+
+      <blockquote class="cs-quote-box">
+        La información potencialmente relevante para la seguridad vial debería poder llegar a quienes tienen capacidad para valorarla, antes de que un riesgo se materialice en un accidente.
+      </blockquote>
+      <p class="cs-note"><strong>Anexo de datos:</strong> A continuación se incorpora el registro cronológico íntegro de las 56 consultas iniciales y su resumen descriptivo, procedentes de la exportación revisada (referencia CP02, hora UTC).</p>
+    </section>
+
+    <!-- 7. REGISTRO CRONOLÓGICO DE CONSULTAS INICIALES (n = 56) -->
+    <section class="cs-section" id="sec-7" aria-labelledby="sec-7-titulo">
+      <span class="cs-section-tag">Sección 7 · n = 56</span>
+      <h2 id="sec-7-titulo">7. Registro cronológico de consultas iniciales (n = 56)</h2>
+      <div class="cs-caution" role="note">
+        <strong>Criterio de ordenación y referencia:</strong> Orden por instante de envío según la cabecera Date, convertido a UTC. El país es la referencia operativa de la carpeta revisada, una vez unificadas las copias. Para DSV se usa Dinamarca, donde está el EML recuperado. Esta columna no certifica el domicilio social.
+      </div>
+
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col" class="text-end">N.º</th>
+              <th scope="col">Empresa destinataria</th>
+              <th scope="col">País de referencia*</th>
+              <th scope="col">Fecha de envío (UTC)</th>
+              <th scope="col">Ref. CP02**</th>
+              <th scope="col">Respuesta citada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="text-end font-monospace">1</td><td>ORVIPAL TRANS, S.L.</td><td>España</td><td class="font-monospace">12/08/2026 11:02:25</td><td class="font-monospace fw-semibold">Q001</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">2</td><td>J. Carrión</td><td>España</td><td class="font-monospace">16/08/2026 12:19:37</td><td class="font-monospace fw-semibold">Q002</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">3</td><td>Transportes Cabrera</td><td>España</td><td class="font-monospace">19/08/2026 07:14:27</td><td class="font-monospace fw-semibold">Q003</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">4</td><td>Hermanos Aznar</td><td>España</td><td class="font-monospace">18/09/2026 09:21:10</td><td class="font-monospace fw-semibold">Q004</td><td>—</td></tr>
+            <tr class="row-hum"><td class="text-end font-monospace">5</td><td><strong>Primafrio</strong></td><td>España</td><td class="font-monospace">27/09/2026 08:35:28</td><td class="font-monospace fw-semibold">Q005</td><td><span class="cs-badge cs-badge-hum">Humana</span></td></tr>
+            <tr><td class="text-end font-monospace">6</td><td>Groupe Jacky Perrenot</td><td>Francia</td><td class="font-monospace">27/09/2026 09:36:06</td><td class="font-monospace fw-semibold">Q006</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">7</td><td>DB Schenker</td><td>Alemania</td><td class="font-monospace">27/09/2026 09:43:19</td><td class="font-monospace fw-semibold">Q007</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">8</td><td>Grupo Mazo</td><td>España</td><td class="font-monospace">06/12/2026 12:59:04</td><td class="font-monospace fw-semibold">Q008</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">9</td><td>Autransa</td><td>España</td><td class="font-monospace">06/12/2026 13:03:02</td><td class="font-monospace fw-semibold">Q009</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">10</td><td>Terratrans</td><td>Alemania</td><td class="font-monospace">06/12/2026 13:16:50</td><td class="font-monospace fw-semibold">Q010</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">11</td><td>Witt Trucking</td><td>Alemania</td><td class="font-monospace">06/12/2026 13:19:53</td><td class="font-monospace fw-semibold">Q011</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">12</td><td>AGLS Trans</td><td>Francia</td><td class="font-monospace">06/12/2026 13:23:58</td><td class="font-monospace fw-semibold">Q012</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">13</td><td>MRTI</td><td>Francia</td><td class="font-monospace">06/12/2026 13:25:36</td><td class="font-monospace fw-semibold">Q013</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">14</td><td>Express Euroscan</td><td>Rumanía</td><td class="font-monospace">06/12/2026 13:27:25</td><td class="font-monospace fw-semibold">Q014</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">15</td><td>Sama Trasporti</td><td>Italia</td><td class="font-monospace">06/12/2026 13:31:07</td><td class="font-monospace fw-semibold">Q015</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">16</td><td>Bleiras Logistics</td><td>Lituania</td><td class="font-monospace">06/12/2026 14:20:45</td><td class="font-monospace fw-semibold">Q016</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">17</td><td>SGL GmbH</td><td>Alemania</td><td class="font-monospace">06/12/2026 14:26:21</td><td class="font-monospace fw-semibold">Q017</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">18</td><td>Finėjas UAB</td><td>Lituania</td><td class="font-monospace">06/12/2026 14:29:50</td><td class="font-monospace fw-semibold">Q018</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">19</td><td>Longs of Leeds</td><td>Reino Unido</td><td class="font-monospace">06/12/2026 14:33:30</td><td class="font-monospace fw-semibold">Q019</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">20</td><td>Girteka Group</td><td>Lituania</td><td class="font-monospace">06/12/2026 15:25:33</td><td class="font-monospace fw-semibold">Q020</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">21</td><td>DSV</td><td>Dinamarca</td><td class="font-monospace">06/12/2026 15:27:19</td><td class="font-monospace fw-semibold">Q024</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">22</td><td>Raben Group</td><td>Países Bajos</td><td class="font-monospace">06/12/2026 15:38:33</td><td class="font-monospace fw-semibold">Q021</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">23</td><td>Dachser</td><td>Alemania</td><td class="font-monospace">06/12/2026 15:41:37</td><td class="font-monospace fw-semibold">Q022</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">24</td><td>Kuehne+Nagel</td><td>Suiza</td><td class="font-monospace">06/12/2026 15:48:50</td><td class="font-monospace fw-semibold">Q023</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">25</td><td>XPO Logistics Europe</td><td>Francia</td><td class="font-monospace">06/12/2026 15:51:36</td><td class="font-monospace fw-semibold">Q025</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">26</td><td>Omega Pilzno</td><td>Polonia</td><td class="font-monospace">06/12/2026 17:06:23</td><td class="font-monospace fw-semibold">Q026</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">27</td><td>Ziegler Group</td><td>Bélgica</td><td class="font-monospace">06/12/2026 17:09:41</td><td class="font-monospace fw-semibold">Q027</td><td>—</td></tr>
+            <tr class="row-auto"><td class="text-end font-monospace">28</td><td><strong>Acotral</strong></td><td>España</td><td class="font-monospace">06/12/2026 17:12:47</td><td class="font-monospace fw-semibold">Q028</td><td><span class="cs-badge cs-badge-auto">Automática</span></td></tr>
+            <tr><td class="text-end font-monospace">29</td><td>Gartner KG</td><td>Austria</td><td class="font-monospace">06/12/2026 17:45:22</td><td class="font-monospace fw-semibold">Q029</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">30</td><td>Fercam</td><td>Italia</td><td class="font-monospace">06/12/2026 17:49:25</td><td class="font-monospace fw-semibold">Q030</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">31</td><td>DHL</td><td>Alemania</td><td class="font-monospace">14/12/2026 18:26:10</td><td class="font-monospace fw-semibold">Q031</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">32</td><td>Geodis</td><td>Francia</td><td class="font-monospace">14/12/2026 18:29:58</td><td class="font-monospace fw-semibold">Q032</td><td>—</td></tr>
+            <tr class="row-hum"><td class="text-end font-monospace">33</td><td><strong>Hegelmann</strong></td><td>Alemania</td><td class="font-monospace">14/12/2026 18:34:23</td><td class="font-monospace fw-semibold">Q033</td><td><span class="cs-badge cs-badge-hum">Humana</span></td></tr>
+            <tr><td class="text-end font-monospace">34</td><td>STEF</td><td>Francia</td><td class="font-monospace">14/12/2026 18:40:00</td><td class="font-monospace fw-semibold">Q034</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">35</td><td>Waberer’s International</td><td>Hungría</td><td class="font-monospace">14/12/2026 18:46:43</td><td class="font-monospace fw-semibold">Q035</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">36</td><td>DFDS Logistics</td><td>Dinamarca</td><td class="font-monospace">14/12/2026 18:49:48</td><td class="font-monospace fw-semibold">Q036</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">37</td><td>Gebrüder Weiss</td><td>Austria</td><td class="font-monospace">14/12/2026 18:55:31</td><td class="font-monospace fw-semibold">Q037</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">38</td><td>Jost Group</td><td>Bélgica</td><td class="font-monospace">14/12/2026 19:04:16</td><td class="font-monospace fw-semibold">Q038</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">39</td><td>Arcese</td><td>Italia</td><td class="font-monospace">14/12/2026 19:08:07</td><td class="font-monospace fw-semibold">Q039</td><td>—</td></tr>
+            <tr class="row-hum"><td class="text-end font-monospace">40</td><td><strong>Nijman/Zeetank</strong></td><td>Países Bajos</td><td class="font-monospace">14/12/2026 19:34:01</td><td class="font-monospace fw-semibold">Q041</td><td><span class="cs-badge cs-badge-hum">Humana</span></td></tr>
+            <tr><td class="text-end font-monospace">41</td><td>PIMK</td><td>Bulgaria</td><td class="font-monospace">14/12/2026 19:48:32</td><td class="font-monospace fw-semibold">Q042</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">42</td><td>LKW Walter</td><td>Austria</td><td class="font-monospace">21/12/2026 00:24:53</td><td class="font-monospace fw-semibold">Q043</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">43</td><td>CEVA Logistics</td><td>Francia</td><td class="font-monospace">21/12/2026 00:30:06</td><td class="font-monospace fw-semibold">Q044</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">44</td><td>Grupo Sesé</td><td>España</td><td class="font-monospace">21/12/2026 00:46:08</td><td class="font-monospace fw-semibold">Q045</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">45</td><td>Rhenus Logistics</td><td>Alemania</td><td class="font-monospace">21/12/2026 01:49:00</td><td class="font-monospace fw-semibold">Q046</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">46</td><td>H.Essers</td><td>Bélgica</td><td class="font-monospace">21/12/2026 01:52:10</td><td class="font-monospace fw-semibold">Q047</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">47</td><td>Duvenbeck</td><td>Alemania</td><td class="font-monospace">21/12/2026 01:56:27</td><td class="font-monospace fw-semibold">Q048</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">48</td><td>Transtira</td><td>Lituania</td><td class="font-monospace">21/12/2026 02:01:13</td><td class="font-monospace fw-semibold">Q049</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">49</td><td>Kreiss</td><td>Letonia</td><td class="font-monospace">21/12/2026 02:04:16</td><td class="font-monospace fw-semibold">Q050</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">50</td><td>Discordia</td><td>Bulgaria</td><td class="font-monospace">21/12/2026 02:11:43</td><td class="font-monospace fw-semibold">Q051</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">51</td><td>Torello</td><td>Italia</td><td class="font-monospace">21/12/2026 02:16:25</td><td class="font-monospace fw-semibold">Q052</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">52</td><td>Epo-Trans</td><td>Polonia</td><td class="font-monospace">21/12/2026 02:22:29</td><td class="font-monospace fw-semibold">Q053</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">53</td><td>Mars Logistics</td><td>Turquía</td><td class="font-monospace">21/12/2026 03:50:03</td><td class="font-monospace fw-semibold">Q054</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">54</td><td>Milšped</td><td>Serbia</td><td class="font-monospace">21/12/2026 03:53:31</td><td class="font-monospace fw-semibold">Q055</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">55</td><td>Intereuropa d.d.</td><td>Eslovenia</td><td class="font-monospace">21/12/2026 04:05:11</td><td class="font-monospace fw-semibold">Q056</td><td>—</td></tr>
+            <tr><td class="text-end font-monospace">56</td><td>C.S.CARGO</td><td>Chequia</td><td class="font-monospace">21/12/2026 04:07:48</td><td class="font-monospace fw-semibold">Q057</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cs-legend-inline">
+        <span><span class="cs-swatch-inline" style="background:var(--cs-hum-border);"></span>Respuesta humana citada en sec. 3 (Q005, Q033, Q041)</span>
+        <span><span class="cs-swatch-inline" style="background:var(--cs-auto-border);"></span>Derivación automática citada en sec. 3 (Q028)</span>
+      </div>
+      <p class="cs-note"><strong>Archivo complementario:</strong> El CSV (<code>Consultas_Iniciales.csv</code>) incluye la ruta relativa de cada EML.</p>
+      <p class="cs-note"><strong>*País de referencia:</strong> Etiqueta operativa asignada tras unificar copias en la carpeta revisada (p. ej., DSV bajo Dinamarca según el EML recuperado). No acredita ni certifica el domicilio social de la empresa.</p>
+      <p class="cs-note"><strong>**Numeración CP02:</strong> La serie abarca de Q001 a Q057 con 56 registros; el identificador Q040 no figura en esta tabla. La referencia Q024 (DSV) ocupa la fila 21 porque precede cronológicamente (06/12/2026 15:27:19 UTC) a Q021–Q023.</p>
+    </section>
+
+    <!-- 8. RESUMEN DESCRIPTIVO -->
+    <section class="cs-section" id="sec-8" aria-labelledby="sec-8-titulo">
+      <span class="cs-section-tag">Sección 8</span>
+      <h2 id="sec-8-titulo">8. Resumen descriptivo de la exportación revisada</h2>
+      <p style="margin-bottom:1.25rem;color:var(--cs-muted);font-size:.94rem;"><em>Recuentos estrictamente descriptivos calculados a partir de las 56 filas de la sección 7. No implican representatividad sectorial, no sustituyen los anexos metodológicos de CP02 y no certifican el domicilio social de los destinatarios.</em></p>
+
+      <div class="cs-columns">
+        <div>
+          <h3 style="font:600 .98rem/1.4 var(--cs-mono);color:var(--cs-ink);margin-bottom:.65rem;">Distribución por país de referencia operativo</h3>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">País de referencia</th>
+                  <th scope="col" class="text-end">Consultas</th>
+                  <th scope="col" class="text-end">% s/56</th>
+                  <th scope="col" class="cs-bar-cell">Proporción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Alemania</td><td class="text-end fw-semibold font-monospace">9</td><td class="text-end font-monospace">16,1 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:100.0%"></span></td></tr>
+                <tr><td>España</td><td class="text-end fw-semibold font-monospace">9</td><td class="text-end font-monospace">16,1 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:100.0%"></span></td></tr>
+                <tr><td>Francia</td><td class="text-end fw-semibold font-monospace">7</td><td class="text-end font-monospace">12,5 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:77.8%"></span></td></tr>
+                <tr><td>Italia</td><td class="text-end fw-semibold font-monospace">4</td><td class="text-end font-monospace">7,1 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:44.4%"></span></td></tr>
+                <tr><td>Lituania</td><td class="text-end fw-semibold font-monospace">4</td><td class="text-end font-monospace">7,1 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:44.4%"></span></td></tr>
+                <tr><td>Austria</td><td class="text-end font-monospace">3</td><td class="text-end font-monospace">5,4 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:33.3%"></span></td></tr>
+                <tr><td>Bélgica</td><td class="text-end font-monospace">3</td><td class="text-end font-monospace">5,4 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:33.3%"></span></td></tr>
+                <tr><td>Bulgaria</td><td class="text-end font-monospace">2</td><td class="text-end font-monospace">3,6 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:22.2%"></span></td></tr>
+                <tr><td>Dinamarca</td><td class="text-end font-monospace">2</td><td class="text-end font-monospace">3,6 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:22.2%"></span></td></tr>
+                <tr><td>Países Bajos</td><td class="text-end font-monospace">2</td><td class="text-end font-monospace">3,6 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:22.2%"></span></td></tr>
+                <tr><td>Polonia</td><td class="text-end font-monospace">2</td><td class="text-end font-monospace">3,6 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:22.2%"></span></td></tr>
+                <tr><td>Chequia</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:11.1%"></span></td></tr>
+                <tr><td>Eslovenia</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:11.1%"></span></td></tr>
+                <tr><td>Hungría</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:11.1%"></span></td></tr>
+                <tr><td>Letonia</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:11.1%"></span></td></tr>
+                <tr><td>Reino Unido</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:11.1%"></span></td></tr>
+                <tr><td>Rumanía</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:11.1%"></span></td></tr>
+                <tr><td>Serbia</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:11.1%"></span></td></tr>
+                <tr><td>Suiza</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:11.1%"></span></td></tr>
+                <tr><td>Turquía</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:11.1%"></span></td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td>Total (20 países)</td><td class="text-end font-monospace">56</td><td class="text-end font-monospace">100,0 %</td><td class="cs-bar-cell"></td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+          <div>
+            <h3 style="font:600 .98rem/1.4 var(--cs-mono);color:var(--cs-ink);margin-bottom:.65rem;">Distribución por fecha de envío (UTC)</h3>
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Fecha (UTC)</th>
+                    <th scope="col" class="text-end">Consultas</th>
+                    <th scope="col" class="text-end">% s/56</th>
+                    <th scope="col" class="cs-bar-cell">Proporción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="font-monospace">12/08/2026</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:4.3%"></span></td></tr>
+                  <tr><td class="font-monospace">16/08/2026</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:4.3%"></span></td></tr>
+                  <tr><td class="font-monospace">19/08/2026</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:4.3%"></span></td></tr>
+                  <tr><td class="font-monospace">18/09/2026</td><td class="text-end font-monospace">1</td><td class="text-end font-monospace">1,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:4.3%"></span></td></tr>
+                  <tr><td class="font-monospace">27/09/2026</td><td class="text-end font-monospace">3</td><td class="text-end font-monospace">5,4 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:13.0%"></span></td></tr>
+                  <tr><td class="font-monospace">06/12/2026</td><td class="text-end fw-semibold font-monospace">23</td><td class="text-end font-monospace">41,1 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:100.0%"></span></td></tr>
+                  <tr><td class="font-monospace">14/12/2026</td><td class="text-end fw-semibold font-monospace">11</td><td class="text-end font-monospace">19,6 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:47.8%"></span></td></tr>
+                  <tr><td class="font-monospace">21/12/2026</td><td class="text-end fw-semibold font-monospace">15</td><td class="text-end font-monospace">26,8 %</td><td class="cs-bar-cell"><span class="cs-mini-bar" style="width:65.2%"></span></td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><td>Total (8 fechas)</td><td class="text-end font-monospace">56</td><td class="text-end font-monospace">100,0 %</td><td class="cs-bar-cell"></td></tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font:600 .98rem/1.4 var(--cs-mono);color:var(--cs-ink);margin-bottom:.65rem;">Control de consistencia documental</h3>
+            <div class="table-responsive">
+              <table class="table">
+                <tbody>
+                  <tr><td><strong>Total de registros</strong></td><td class="font-monospace">56 consultas (n.º 1 a 56)</td></tr>
+                  <tr><td><strong>Primer envío (UTC)</strong></td><td class="font-monospace">12/08/2026 11:02:25 · Q001</td></tr>
+                  <tr><td><strong>Último envío (UTC)</strong></td><td class="font-monospace">21/12/2026 04:07:48 · Q057</td></tr>
+                  <tr><td><strong>Bloque ago.–sep. 2026</strong></td><td class="font-monospace">7 consultas (12,5 %)</td></tr>
+                  <tr><td><strong>Bloque dic. 2026</strong></td><td class="font-monospace">49 consultas (87,5 %)</td></tr>
+                  <tr><td><strong>Referencia ausente en serie</strong></td><td class="font-monospace">Q040</td></tr>
+                  <tr><td><strong>Salto de ordenación CP02</strong></td><td class="font-monospace">Q024 en fila 21 (antes Q021–Q023)</td></tr>
+                  <tr><td><strong>Respuestas citadas (sec. 3)</strong></td><td class="font-monospace">3 humanas + 1 automática</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cs-footer">
+    <div class="cs-wrap">
+      <span>IceVeritas · Project Cassandra</span>
+      <span>Datos verificables frente a afirmaciones</span>
+      <a href="mailto:contact@icedux.com?subject=Project%20Cassandra">contact@icedux.com</a>
+      <a href="https://icedux.com/">← IceDux</a>
+    </div>
+  </footer>
+</body>
+</html>
