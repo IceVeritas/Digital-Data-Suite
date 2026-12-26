@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Приложение 03 · Консултация с предприятията относно пътната безопасност (BG)</title>
+  <style>
+  :root {
+    --navy: #142b45;
+    --navy-dark: #0B1030;
+    --accent: #0077b6;
+    --human: #0f766e;
+    --human-bg: #f0fdfa;
+    --auto: #b45309;
+    --auto-bg: #fffbeb;
+    --border: #d8e1eb;
+    --bg-soft: #f4f7fa;
+    --text: #1e293b;
+    --muted: #526277;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    background: #eef2f6;
+  }
+  .page {
+    max-width: 980px;
+    margin: 24px auto;
+    background: #ffffff;
+    padding: 36px 42px;
+    border-radius: 6px;
+    box-shadow: 0 4px 18px rgba(20,43,69,0.08);
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  h1 {
+    font-size: 26px;
+    color: var(--navy-dark);
+    margin: 0 0 8px 0;
+    line-height: 1.25;
+  }
+  .subtitle {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--muted);
+    margin: 0 0 20px 0;
+  }
+  .synthesis {
+    background: var(--bg-soft);
+    border-left: 4px solid var(--navy);
+    padding: 14px 18px;
+    font-size: 13.5px;
+    margin-bottom: 22px;
+    border-radius: 0 4px 4px 0;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--navy);
+    border-radius: 4px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .kpi-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy-dark);
+    line-height: 1.2;
+  }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 4px;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .index-bar {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    border-radius: 4px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 17px;
+    color: var(--navy);
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 5px;
+    margin: 28px 0 12px 0;
+  }
+  p {
+    font-size: 13.8px;
+    margin: 0 0 10px 0;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 16px 0;
+    font-size: 12.5px;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid var(--navy);
+  }
+  td {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  tr.row-human { background: var(--human-bg) !important; }
+  tr.row-human td:first-child { border-left: 4px solid var(--human); font-weight: 700; }
+  tr.row-auto { background: var(--auto-bg) !important; }
+  tr.row-auto td:first-child { border-left: 4px solid var(--auto); font-weight: 700; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0 18px 0;
+  }
+  .info-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 15px;
+    font-size: 13px;
+  }
+  .info-box strong {
+    display: block;
+    color: var(--navy);
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .elements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 14px 0 18px 0;
+  }
+  .quote-box {
+    background: var(--navy-dark);
+    color: #f8fafc;
+    padding: 16px 22px;
+    border-radius: 4px;
+    font-style: italic;
+    font-size: 14.5px;
+    text-align: center;
+    margin: 20px 0;
+  }
+  .note-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .dot-human { background: var(--human); }
+  .dot-auto { background: var(--auto); }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .footer-bar {
+    margin-top: 28px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .badge-human {
+    display: inline-block;
+    background: var(--human);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .badge-auto {
+    display: inline-block;
+    background: var(--auto);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; margin: 0; max-width: 100%; padding: 20px; }
+    h2 { page-break-after: avoid; }
+    table { page-break-inside: auto; }
+    tr { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <span>ПРИЛОЖЕНИЕ 03 · КОНСУЛТАЦИЯ С ПРЕДПРИЯТИЯТА ОТНОСНО ПЪТНАТА БЕЗОПАСНОСТ</span>
+    <span>РЕФ. CP02 · UTC</span>
+  </div>
+
+  <h1>Консултация с предприятията относно каналите за комуникация в областта на пътната безопасност</h1>
+  <p class="subtitle">Проучвателен анализ на механизмите за граждански диалог и консолидиран хронологичен регистър на първоначалните запитвания (август – декември 2026 г.)</p>
+
+  <div class="synthesis">
+    <strong>Резюме и документален обхват:</strong> Настоящото приложение представя резултатите от международна проучвателна консултация относно готовността на транспортните предприятия да получават гражданска информация, потенциално значима за пътната безопасност. То обхваща 56 съобщения, изпратени до транспортни и логистични предприятия от 20 държави между 12 август и 21 декември 2026 г., както и анализа на получените отговори от Hegelmann, Nijman/Zeetank и Primafrio и на автоматичното пренасочване, предоставено от Acotral. Представената документация позволява да се разгледа целесъобразността от въвеждане на общи механизми за диалог между граждани и предприятия като допълващ инструмент за превенция в областта на пътната безопасност.
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-value">56</div>
+      <div class="kpi-label">Първоначални запитвания</div>
+      <div class="kpi-sub">12.08.2026 – 21.12.2026</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">20</div>
+      <div class="kpi-label">Референтни държави*</div>
+      <div class="kpi-sub">Преразгледана оперативна референция</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">3 + 1</div>
+      <div class="kpi-label">Идентифицирани отговори</div>
+      <div class="kpi-sub">3 човешки · 1 автоматичен</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">Q001–Q057</div>
+      <div class="kpi-label">Референтен обхват CP02**</div>
+      <div class="kpi-sub">56 уникални кода</div>
+    </div>
+  </div>
+
+  <div class="index-bar">
+    <strong>СЪДЪРЖАНИЕ:</strong> Стр. 1: Раздели 1–2 · Стр. 2: Раздели 3–4 · Стр. 3: Раздели 5–6 · Стр. 4–5: Хронологичен регистър (n = 56) · Стр. 6: Описателно обобщение
+  </div>
+
+  <h2>1. Произход и развитие на консултацията</h2>
+  <p>Началото на това проучване е свързано с личен опит в областта на пътната безопасност и последващата инициатива да се предаде на транспортно предприятие информация относно наблюдавано поведение на водач.</p>
+  <p>Първото съобщение е адресирано до ORVIPAL TRANS, S.L. на 12 август 2026 г.</p>
+  <p>Този опит повдигна по-широк въпрос: с какви механизми разполагат гражданите, за да съобщават на транспортните предприятия информация, която потенциално е от значение за пътната безопасност?</p>
+  <p>Въз основа на този въпрос инициативата придоби международно проучвателно измерение, като постепенно се разшири до 56 запитвания към предприятия.</p>
+  <p>Целта беше да се проучат възможностите за диалог между граждани и транспортни предприятия като практическа основа за оценка на целесъобразността от въвеждане на общи механизми за превантивна комуникация на европейско равнище.</p>
+
+  <h2>2. Дизайн и методология</h2>
+  <p>Между 12 август и 21 декември 2026 г. бяха изпратени 56 директни запитвания до транспортни и логистични предприятия както в държави членки на Европейския съюз, така и в трети държави.</p>
+  <p>Подборът на предприятията имаше проучвателен и международен характер, без да претендира да представлява статистически представителна извадка на целия сектор.</p>
+  <p>Съобщенията нямаха за цел да подават търговска рекламация, да искат обезщетение или да оценяват качеството на услугите, предоставяни от всяко предприятие. Тяхната цел беше да установят възможността за предаване на информация, която би могла да бъде от значение за пътната безопасност.</p>
+  <p>Интересът на консултацията беше да се проследи дали съществува готовност за установяване на комуникация преди да са напълно известни обстоятелствата около евентуален инцидент.</p>
+  <p>Съобщенията бяха формулирани индивидуално, с вариации в текста и контекстуализацията на въпросите. Следователно те не представляват стандартизиран въпросник и не удостоверяват наличието на конкретни инциденти, свързани с всяко от адресатните предприятия.</p>
+  <p>Кореспонденцията беше запазена в оригиналния си електронен формат EML, което позволи съхраняването на съдържанието на съобщенията, техните заглавни части (headers), дати и идентификатори. Впоследствие беше извършено документално съпоставяне за идентифициране на дубликати и разграничаване на първоначалните запитвания от получените отговори.</p>
+  <p>56-те запитвания са представени чрез хронологичен регистър, който идентифицира адресатните предприятия, техните референтни държави и датите на изпращане.</p>
+
+  <h2>3. Резултати от консултацията</h2>
+  <p>В съвкупността от електронни писма, експортирани в консолидиран формат EML, <strong>се идентифицират три човешки отговора и едно автоматично пренасочване.</strong></p>
+  <p>Всъщност получените отговори от Hegelmann, Nijman/Zeetank и Primafrio представляват особен интерес, <strong>тъй като показват различни възможности за диалог между гражданин и вътрешните структури на транспортно предприятие.</strong></p>
+  <p>Hegelmann и Nijman/Zeetank поискаха допълнителна информация и изрично заявиха готовността си да я разгледат в рамките на евентуално вътрешно разследване.</p>
+  <p>Primafrio, чрез отговорник за водачите, заяви своята готовност да окаже съдействие и да научи причината за съобщението.</p>
+  <p><strong>И трите човешки отговора бяха получени на следващия ден след изпращането на съответните запитвания.</strong></p>
+  <p>От друга страна, Acotral предостави чрез автоматичен отговор инструкции за пренасочване на съобщения, които не попадат в обичайните категории за контакт.</p>
+  <p>Съответните откъси от тези отговори са възпроизведени в настоящото приложение, придружени от техните дати и, когато е уместно, от превод.</p>
+
+  <p style="margin-top:12px;"><strong>Таблица 1. Идентифицирани отговори в консолидирания експорт (кръстосана справка с регистър CP02)</strong></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Предприятие</th>
+        <th>Реф.</th>
+        <th>Реф. държава</th>
+        <th>Първоначално изпращане (UTC)*</th>
+        <th>Тип</th>
+        <th>Резюме на отбелязания обмен</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-human">
+        <td><strong>Hegelmann</strong></td>
+        <td><strong>Q033</strong></td>
+        <td>Германия</td>
+        <td>14/12/2026 18:34:23</td>
+        <td><span class="badge-human">Човешки</span></td>
+        <td>Поиска допълнителна информация и заяви готовност да я разгледа в рамките на евентуално вътрешно разследване.</td>
+      </tr>
+      <tr class="row-human">
+        <td><strong>Nijman/Zeetank</strong></td>
+        <td><strong>Q041</strong></td>
+        <td>Нидерландия</td>
+        <td>14/12/2026 19:34:01</td>
+        <td><span class="badge-human">Човешки</span></td>
+        <td>Поиска допълнителна информация и заяви готовност да я разгледа в рамките на евентуално вътрешно разследване.</td>
+      </tr>
+      <tr class="row-human">
+        <td><strong>Primafrio</strong></td>
+        <td><strong>Q005</strong></td>
+        <td>Испания</td>
+        <td>27/09/2026 08:35:28</td>
+        <td><span class="badge-human">Човешки</span></td>
+        <td>Чрез отговорник за водачите предложи съдействие и готовност да научи причината за съобщението.</td>
+      </tr>
+      <tr class="row-auto">
+        <td><strong>Acotral</strong></td>
+        <td><strong>Q028</strong></td>
+        <td>Испания</td>
+        <td>06/12/2026 17:12:47</td>
+        <td><span class="badge-auto">Автоматичен</span></td>
+        <td>Предостави инструкции за пренасочване на съобщения извън обичайните категории за контакт.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:11.5px; color:var(--muted);"><em>*Посочените дати и часове съответстват на първоначалното изпращане в UTC съгласно регистър CP02 (раздел 7). Трите човешки отговора са получени на следващия ден след изпращането на съответните запитвания.</em></p>
+
+  <h2>4. Превантивно значение на гражданската комуникация</h2>
+  <p>Значението на установяването на комуникационен канал не зависи непременно от това дали получената информация позволява да се потвърди нарушение.</p>
+  <p>Едно гражданско съобщение може да представлява индикация, която след проверка от страна на предприятието или компетентните органи да допринесе за идентифициране на обстоятелства, способни да засегнат пътната безопасност.</p>
+  <p>Получаването на информация не означава автоматично приемане на съдържанието ѝ за вярно, нито оправдава предприемането на мерки срещу водач без съответните проверки и гаранции.</p>
+  <p><strong>Превантивната стойност се крие именно във възможността такава информация да бъде получена, оценена и, когато е обосновано, разследвана.</strong></p>
+
+  <div class="two-col">
+    <div class="info-box">
+      <strong>Гаранция срещу автоматизъм</strong>
+      Получаването на съобщение не е равносилно на потвърждаване на нарушение и не разрешава налагането на мерки без предварителни проверки и гаранции.
+    </div>
+    <div class="info-box">
+      <strong>Превантивна стойност на получаването</strong>
+      Наличието на канал позволява да се получават сигнали, да се оценяват и, когато е обосновано, да се разследват, преди рискът да доведе до щета.
+    </div>
+  </div>
+
+  <h2>5. Съображения относно обща европейска рамка</h2>
+  <p>Съществуването на вътрешни корпоративни механизми за комуникация, разследване и съответствие представлява функционален прецедент, който заслужава внимание.</p>
+  <p>От гледна точка на гражданина обаче полезността на тези механизми зависи и от това те да бъдат лесни за откриване, достъпни и разбираеми за лица извън организацията.</p>
+  <p>Една възможна обща европейска рамка би могла да включва:</p>
+
+  <div class="elements-grid">
+    <div class="info-box"><strong>Елемент 01</strong>Ясно видим канал за комуникация на уебсайта на предприятието.</div>
+    <div class="info-box"><strong>Елемент 02</strong>Възможност за подаване на информация без необходимост от трудово или договорно правоотношение с него.</div>
+    <div class="info-box"><strong>Елемент 03</strong>Инструкции относно процедурата и необходимата информация.</div>
+    <div class="info-box"><strong>Елемент 04</strong>Потвърждение за получаване.</div>
+    <div class="info-box"><strong>Елемент 05</strong>Пренасочване на съобщението към компетентния отдел.</div>
+    <div class="info-box"><strong>Елемент 06</strong>Гаранции за поверителност, защита на данните и предотвратяване на злонамерени сигнали.</div>
+  </div>
+
+  <p>Тези механизми биха могли да се вдъхновят функционално от определени елементи на вече съществуващите корпоративни канали за сигнали, без автоматично да прехвърлят правния им режим върху гражданина.</p>
+  <p>Те не биха заменили органите на реда или службите за спешна помощ, а биха представлявали допълващ инструмент за превенция.</p>
+
+  <h2>6. Заключения</h2>
+  <p>Документираните отговори показват, че пряката комуникация между гражданите и определени транспортни предприятия може да отвори път за получаване и евентуално разследване на информация, свързана с пътната безопасност.</p>
+  <p>Консултацията не цели да докаже нарушения от страна на предприятията, които не са отговорили, нито позволява сама по себе си да се установи наличието или липсата на техни вътрешни процедури.</p>
+  <p>Нейната цел е да предостави практически опит за дебата относно целесъобразността от въвеждане на общи механизми за гражданска комуникация в сектора на професионалния автомобилен транспорт.</p>
+  <p>Основният въпрос е дали гражданинът трябва да продължи да разчита на собствената си способност да открие подходящото лице за контакт в дадено предприятие или е целесъобразно да се установят общи изисквания, които да улеснят тази комуникация.</p>
+
+  <div class="quote-box">
+    „Информацията, потенциално значима за пътната безопасност, следва да може да достига до онези, които имат капацитета да я оценят, преди рискът да се превърне в произшествие.“
+  </div>
+
+  <p style="font-size:12.5px; color:var(--muted);"><strong>Приложение с данни:</strong> <em>По-долу е включен пълният хронологичен регистър на 56-те първоначални запитвания (раздел 7) и тяхното описателно обобщение (раздел 8), извлечени от преразгледания експорт (референция CP02, час UTC).</em></p>
+
+  <h2>7. Хронологичен регистър на първоначалните запитвания (n = 56)</h2>
+  <div class="note-box">
+    <strong>Критерий за подреждане и референция:</strong> Подреждане по момент на изпращане съгласно заглавната част <code>Date</code>, преобразувано в UTC. Държавата е оперативната референция от преразгледаната папка след обединяване на копията. За DSV се използва Дания, където е възстановеният EML файл. Тази колона не удостоверява седалището по регистрация.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%;">№</th>
+        <th style="width:36%;">Адресатно предприятие</th>
+        <th style="width:20%;">Референтна държава</th>
+        <th style="width:24%;">Дата на изпращане (UTC)</th>
+        <th style="width:14%;">Реф. CP02</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1</strong></td><td>ORVIPAL TRANS, S.L.</td><td>Испания</td><td>12/08/2026 11:02:25</td><td><strong>Q001</strong></td></tr>
+<tr><td><strong>2</strong></td><td>J. Carrión</td><td>Испания</td><td>16/08/2026 12:19:37</td><td><strong>Q002</strong></td></tr>
+<tr><td><strong>3</strong></td><td>Transportes Cabrera</td><td>Испания</td><td>19/08/2026 07:14:27</td><td><strong>Q003</strong></td></tr>
+<tr><td><strong>4</strong></td><td>Hermanos Aznar</td><td>Испания</td><td>18/09/2026 09:21:10</td><td><strong>Q004</strong></td></tr>
+<tr class="row-human"><td><strong>5</strong></td><td>Primafrio</td><td>Испания</td><td>27/09/2026 08:35:28</td><td><strong>Q005</strong></td></tr>
+<tr><td><strong>6</strong></td><td>Groupe Jacky Perrenot</td><td>Франция</td><td>27/09/2026 09:36:06</td><td><strong>Q006</strong></td></tr>
+<tr><td><strong>7</strong></td><td>DB Schenker</td><td>Германия</td><td>27/09/2026 09:43:19</td><td><strong>Q007</strong></td></tr>
+<tr><td><strong>8</strong></td><td>Grupo Mazo</td><td>Испания</td><td>06/12/2026 12:59:04</td><td><strong>Q008</strong></td></tr>
+<tr><td><strong>9</strong></td><td>Autransa</td><td>Испания</td><td>06/12/2026 13:03:02</td><td><strong>Q009</strong></td></tr>
+<tr><td><strong>10</strong></td><td>Terratrans</td><td>Германия</td><td>06/12/2026 13:16:50</td><td><strong>Q010</strong></td></tr>
+<tr><td><strong>11</strong></td><td>Witt Trucking</td><td>Германия</td><td>06/12/2026 13:19:53</td><td><strong>Q011</strong></td></tr>
+<tr><td><strong>12</strong></td><td>AGLS Trans</td><td>Франция</td><td>06/12/2026 13:23:58</td><td><strong>Q012</strong></td></tr>
+<tr><td><strong>13</strong></td><td>MRTI</td><td>Франция</td><td>06/12/2026 13:25:36</td><td><strong>Q013</strong></td></tr>
+<tr><td><strong>14</strong></td><td>Express Euroscan</td><td>Румъния</td><td>06/12/2026 13:27:25</td><td><strong>Q014</strong></td></tr>
+<tr><td><strong>15</strong></td><td>Sama Trasporti</td><td>Италия</td><td>06/12/2026 13:31:07</td><td><strong>Q015</strong></td></tr>
+<tr><td><strong>16</strong></td><td>Bleiras Logistics</td><td>Литва</td><td>06/12/2026 14:20:45</td><td><strong>Q016</strong></td></tr>
+<tr><td><strong>17</strong></td><td>SGL GmbH</td><td>Германия</td><td>06/12/2026 14:26:21</td><td><strong>Q017</strong></td></tr>
+<tr><td><strong>18</strong></td><td>Finėjas UAB</td><td>Литва</td><td>06/12/2026 14:29:50</td><td><strong>Q018</strong></td></tr>
+<tr><td><strong>19</strong></td><td>Longs of Leeds</td><td>Обединено кралство</td><td>06/12/2026 14:33:30</td><td><strong>Q019</strong></td></tr>
+<tr><td><strong>20</strong></td><td>Girteka Group</td><td>Литва</td><td>06/12/2026 15:25:33</td><td><strong>Q020</strong></td></tr>
+<tr><td><strong>21</strong></td><td>DSV</td><td>Дания</td><td>06/12/2026 15:27:19</td><td><strong>Q024</strong></td></tr>
+<tr><td><strong>22</strong></td><td>Raben Group</td><td>Нидерландия</td><td>06/12/2026 15:38:33</td><td><strong>Q021</strong></td></tr>
+<tr><td><strong>23</strong></td><td>Dachser</td><td>Германия</td><td>06/12/2026 15:41:37</td><td><strong>Q022</strong></td></tr>
+<tr><td><strong>24</strong></td><td>Kuehne+Nagel</td><td>Швейцария</td><td>06/12/2026 15:48:50</td><td><strong>Q023</strong></td></tr>
+<tr><td><strong>25</strong></td><td>XPO Logistics Europe</td><td>Франция</td><td>06/12/2026 15:51:36</td><td><strong>Q025</strong></td></tr>
+<tr><td><strong>26</strong></td><td>Omega Pilzno</td><td>Полша</td><td>06/12/2026 17:06:23</td><td><strong>Q026</strong></td></tr>
+<tr><td><strong>27</strong></td><td>Ziegler Group</td><td>Белгия</td><td>06/12/2026 17:09:41</td><td><strong>Q027</strong></td></tr>
+<tr class="row-auto"><td><strong>28</strong></td><td>Acotral</td><td>Испания</td><td>06/12/2026 17:12:47</td><td><strong>Q028</strong></td></tr>
+<tr><td><strong>29</strong></td><td>Gartner KG</td><td>Австрия</td><td>06/12/2026 17:45:22</td><td><strong>Q029</strong></td></tr>
+<tr><td><strong>30</strong></td><td>Fercam</td><td>Италия</td><td>06/12/2026 17:49:25</td><td><strong>Q030</strong></td></tr>
+<tr><td><strong>31</strong></td><td>DHL</td><td>Германия</td><td>14/12/2026 18:26:10</td><td><strong>Q031</strong></td></tr>
+<tr><td><strong>32</strong></td><td>Geodis</td><td>Франция</td><td>14/12/2026 18:29:58</td><td><strong>Q032</strong></td></tr>
+<tr class="row-human"><td><strong>33</strong></td><td>Hegelmann</td><td>Германия</td><td>14/12/2026 18:34:23</td><td><strong>Q033</strong></td></tr>
+<tr><td><strong>34</strong></td><td>STEF</td><td>Франция</td><td>14/12/2026 18:40:00</td><td><strong>Q034</strong></td></tr>
+<tr><td><strong>35</strong></td><td>Waberer’s International</td><td>Унгария</td><td>14/12/2026 18:46:43</td><td><strong>Q035</strong></td></tr>
+<tr><td><strong>36</strong></td><td>DFDS Logistics</td><td>Дания</td><td>14/12/2026 18:49:48</td><td><strong>Q036</strong></td></tr>
+<tr><td><strong>37</strong></td><td>Gebrüder Weiss</td><td>Австрия</td><td>14/12/2026 18:55:31</td><td><strong>Q037</strong></td></tr>
+<tr><td><strong>38</strong></td><td>Jost Group</td><td>Белгия</td><td>14/12/2026 19:04:16</td><td><strong>Q038</strong></td></tr>
+<tr><td><strong>39</strong></td><td>Arcese</td><td>Италия</td><td>14/12/2026 19:08:07</td><td><strong>Q039</strong></td></tr>
+<tr class="row-human"><td><strong>40</strong></td><td>Nijman/Zeetank</td><td>Нидерландия</td><td>14/12/2026 19:34:01</td><td><strong>Q041</strong></td></tr>
+<tr><td><strong>41</strong></td><td>PIMK</td><td>България</td><td>14/12/2026 19:48:32</td><td><strong>Q042</strong></td></tr>
+<tr><td><strong>42</strong></td><td>LKW Walter</td><td>Австрия</td><td>21/12/2026 00:24:53</td><td><strong>Q043</strong></td></tr>
+<tr><td><strong>43</strong></td><td>CEVA Logistics</td><td>Франция</td><td>21/12/2026 00:30:06</td><td><strong>Q044</strong></td></tr>
+<tr><td><strong>44</strong></td><td>Grupo Sesé</td><td>Испания</td><td>21/12/2026 00:46:08</td><td><strong>Q045</strong></td></tr>
+<tr><td><strong>45</strong></td><td>Rhenus Logistics</td><td>Германия</td><td>21/12/2026 01:49:00</td><td><strong>Q046</strong></td></tr>
+<tr><td><strong>46</strong></td><td>H.Essers</td><td>Белгия</td><td>21/12/2026 01:52:10</td><td><strong>Q047</strong></td></tr>
+<tr><td><strong>47</strong></td><td>Duvenbeck</td><td>Германия</td><td>21/12/2026 01:56:27</td><td><strong>Q048</strong></td></tr>
+<tr><td><strong>48</strong></td><td>Transtira</td><td>Литва</td><td>21/12/2026 02:01:13</td><td><strong>Q049</strong></td></tr>
+<tr><td><strong>49</strong></td><td>Kreiss</td><td>Латвия</td><td>21/12/2026 02:04:16</td><td><strong>Q050</strong></td></tr>
+<tr><td><strong>50</strong></td><td>Discordia</td><td>България</td><td>21/12/2026 02:11:43</td><td><strong>Q051</strong></td></tr>
+<tr><td><strong>51</strong></td><td>Torello</td><td>Италия</td><td>21/12/2026 02:16:25</td><td><strong>Q052</strong></td></tr>
+<tr><td><strong>52</strong></td><td>Epo-Trans</td><td>Полша</td><td>21/12/2026 02:22:29</td><td><strong>Q053</strong></td></tr>
+<tr><td><strong>53</strong></td><td>Mars Logistics</td><td>Турция</td><td>21/12/2026 03:50:03</td><td><strong>Q054</strong></td></tr>
+<tr><td><strong>54</strong></td><td>Milšped</td><td>Сърбия</td><td>21/12/2026 03:53:31</td><td><strong>Q055</strong></td></tr>
+<tr><td><strong>55</strong></td><td>Intereuropa d.d.</td><td>Словения</td><td>21/12/2026 04:05:11</td><td><strong>Q056</strong></td></tr>
+<tr><td><strong>56</strong></td><td>C.S.CARGO</td><td>Чехия</td><td>21/12/2026 04:07:48</td><td><strong>Q057</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>Означения в левия край на таблицата:</strong>
+    <span class="legend-dot dot-human"></span> Човешки отговор, цитиран в раздел 3 (Q005, Q033, Q041) &nbsp;&nbsp;
+    <span class="legend-dot dot-auto"></span> Автоматично пренасочване, цитирано в раздел 3 (Q028)<br>
+    <strong>Допълнителен файл:</strong> CSV файлът (<code>Consultas_Iniciales.csv</code>) включва относителния път на всеки EML файл.<br>
+    <strong>*Референтна държава:</strong> Оперативен етикет, зададен след обединяване на копията в преразгледаната папка (напр. DSV под Дания съгласно възстановения EML). Не удостоверява и не сертифицира седалището по регистрация на предприятието.<br>
+    <strong>**Номерация CP02:</strong> Серията обхваща от Q001 до Q057 с 56 записа; идентификаторът Q040 не фигурира в тази таблица. Референцията Q024 (DSV) заема ред 21, тъй като хронологично предхожда (06/12/2026 15:27:19 UTC) Q021–Q023.
+  </div>
+
+  <h2>8. Описателно обобщение на преразгледания експорт</h2>
+  <p style="font-size:12.5px; font-style:italic; color:var(--muted);">Строго описателни преброявания, изчислени въз основа на 56-те реда от раздел 7. Не предполагат секторна представителност, не заместват методологичните приложения към CP02 и не удостоверяват седалището по регистрация на получателите.</p>
+
+  <div class="summary-grid">
+    <div>
+      <table>
+        <thead>
+          <tr><th colspan="3">Разпределение по оперативна референтна държава</th></tr>
+          <tr><th>Референтна държава</th><th>Запитвания</th><th>% от 56</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Германия</td><td><strong>9</strong></td><td>16,1 %</td></tr>
+<tr><td>Испания</td><td><strong>9</strong></td><td>16,1 %</td></tr>
+<tr><td>Франция</td><td><strong>7</strong></td><td>12,5 %</td></tr>
+<tr><td>Италия</td><td><strong>4</strong></td><td>7,1 %</td></tr>
+<tr><td>Литва</td><td><strong>4</strong></td><td>7,1 %</td></tr>
+<tr><td>Австрия</td><td>3</td><td>5,4 %</td></tr>
+<tr><td>Белгия</td><td>3</td><td>5,4 %</td></tr>
+<tr><td>България</td><td>2</td><td>3,6 %</td></tr>
+<tr><td>Дания</td><td>2</td><td>3,6 %</td></tr>
+<tr><td>Нидерландия</td><td>2</td><td>3,6 %</td></tr>
+<tr><td>Полша</td><td>2</td><td>3,6 %</td></tr>
+<tr><td>Чехия</td><td>1</td><td>1,8 %</td></tr>
+<tr><td>Словения</td><td>1</td><td>1,8 %</td></tr>
+<tr><td>Унгария</td><td>1</td><td>1,8 %</td></tr>
+<tr><td>Латвия</td><td>1</td><td>1,8 %</td></tr>
+<tr><td>Обединено кралство</td><td>1</td><td>1,8 %</td></tr>
+<tr><td>Румъния</td><td>1</td><td>1,8 %</td></tr>
+<tr><td>Сърбия</td><td>1</td><td>1,8 %</td></tr>
+<tr><td>Швейцария</td><td>1</td><td>1,8 %</td></tr>
+<tr><td>Турция</td><td>1</td><td>1,8 %</td></tr>
+          <tr style="background:#eef2f6; font-weight:700;"><td>Общо (20 държави)</td><td>56</td><td>100,0 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <table>
+        <thead>
+          <tr><th colspan="3">Разпределение по дата на изпращане (UTC)</th></tr>
+          <tr><th>Дата (UTC)</th><th>Запитвания</th><th>% от 56</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>12/08/2026</td><td>1</td><td>1,8 %</td></tr>
+<tr><td>16/08/2026</td><td>1</td><td>1,8 %</td></tr>
+<tr><td>19/08/2026</td><td>1</td><td>1,8 %</td></tr>
+<tr><td>18/09/2026</td><td>1</td><td>1,8 %</td></tr>
+<tr><td>27/09/2026</td><td>3</td><td>5,4 %</td></tr>
+<tr><td>06/12/2026</td><td><strong>23</strong></td><td>41,1 %</td></tr>
+<tr><td>14/12/2026</td><td><strong>11</strong></td><td>19,6 %</td></tr>
+<tr><td>21/12/2026</td><td><strong>15</strong></td><td>26,8 %</td></tr>
+          <tr style="background:#eef2f6; font-weight:700;"><td>Общо (8 дати)</td><td>56</td><td>100,0 %</td></tr>
+        </tbody>
+      </table>
+
+      <table>
+        <thead>
+          <tr><th colspan="2">Контрол за документална съгласуваност</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Общ брой записи</strong></td><td>56 запитвания (№ 1 до 56)</td></tr>
+          <tr><td><strong>Първо изпращане (UTC)</strong></td><td>12/08/2026 11:02:25 · Q001</td></tr>
+          <tr><td><strong>Последно изпращане (UTC)</strong></td><td>21/12/2026 04:07:48 · Q057</td></tr>
+          <tr><td><strong>Блок авг.–септ. 2026</strong></td><td>7 запитвания (12,5 %)</td></tr>
+          <tr><td><strong>Блок дек. 2026</strong></td><td>49 запитвания (87,5 %)</td></tr>
+          <tr><td><strong>Липсваща референция в серията</strong></td><td>Q040</td></tr>
+          <tr><td><strong>Отместване в подредбата CP02</strong></td><td>Q024 на ред 21 (преди Q021–Q023)</td></tr>
+          <tr><td><strong>Цитирани отговори (раздел 3)</strong></td><td>3 човешки + 1 автоматичен</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <span><strong>Проследимост и защита на документи</strong></span>
+    <span>РЕФ. CP02 · ПРИЛОЖЕНИЕ 03 (BG) · UTC</span>
+  </div>
+</div>
+</body>
+</html>
