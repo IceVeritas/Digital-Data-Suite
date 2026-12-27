@@ -97,8 +97,8 @@
       padding: .6rem .9rem;
       margin-bottom: 1.2rem;
       border-radius: 4px;
-      background: #142b45;
-      color: #fff;
+      background: #eceff1;
+      color: var(--cs-navy);
       font: 600 .78rem/1.45 var(--cs-mono);
       letter-spacing: .05em;
     }
