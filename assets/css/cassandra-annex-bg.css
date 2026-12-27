@@ -32,15 +32,16 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--navy);
-    color: #fff;
-    padding: 10px 18px;
+    background: #eceff1;
+    color: var(--navy-dark);
+    padding: .6rem .9rem;
     border-radius: 4px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: .05em;
     text-transform: uppercase;
-    margin-bottom: 22px;
+    margin-bottom: 1.2rem;
   }
   h1 {
     font-size: 26px;
