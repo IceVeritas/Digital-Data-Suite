@@ -1,0 +1,134 @@
+/* Identidad y enlaces de contacto de las páginas públicas de IceVeritas. */
+.iv-site-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+
+.iv-site-bar .ice-veritas-logo {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.iv-contact-brand img {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.iv-contact-icons {
+  display: flex;
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+}
+
+.iv-site-bar > .iv-contact-icons,
+.iv-site-bar .cs-top-actions > .iv-contact-icons {
+  margin-inline-start: auto;
+}
+
+.iv-site-bar .iv-contact-icons a.iv-contact-link {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  color: #e6edf7;
+  text-decoration: none;
+}
+
+.iv-contact-icons svg {
+  display: block;
+  inline-size: 20px;
+  block-size: 20px;
+  fill: currentColor;
+}
+
+.iv-annex-header,
+.iv-site-footer {
+  color: #d3deec;
+  background: #0b1030;
+}
+
+.iv-annex-header {
+  padding-block: .75rem;
+  border-bottom: 2px solid #2692b4;
+}
+
+.iv-annex-header .iv-contact-brand {
+  color: #f4fbff;
+}
+
+.iv-site-footer {
+  padding-block: 1.15rem;
+  border-top: 1px solid #293451;
+  font: 500 .9rem/1.5 "JetBrains Mono", Consolas, monospace;
+}
+
+.iv-site-footer-inner {
+  width: min(calc(100% - 2rem), 1140px);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.iv-site-identity {
+  color: #eef5ff;
+}
+
+.iv-site-motto {
+  margin-inline-start: 1rem;
+}
+
+.iv-site-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .15rem 1.15rem;
+  margin-block-start: .35rem;
+}
+
+.iv-site-footer .iv-site-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  color: #e6edf7;
+  text-underline-offset: .25em;
+}
+
+.iv-site-bar .iv-contact-icons a.iv-contact-link:is(:hover, :focus-visible),
+.iv-site-footer .iv-site-links a:is(:hover, :focus-visible) {
+  color: #8df9fc;
+}
+
+.iv-contact-icons a:focus-visible,
+.iv-site-links a:focus-visible {
+  outline: 2px solid #8df9fc;
+  outline-offset: -2px;
+}
+
+.iv-projects > .iv-projects-title {
+  margin-inline: auto;
+}
+
+.iv-gobernanza .ivb-hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 575px) {
+  .iv-site-motto {
+    display: block;
+    margin-inline-start: 0;
+  }
+
+  .iv-site-footer .iv-site-links a {
+    min-block-size: 44px;
+  }
+}
+
+@media print {
+  .iv-annex-header,
+  .iv-annex-footer,
+  .iv-contact-icons {
+    display: none;
+  }
+}

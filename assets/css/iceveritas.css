@@ -1424,3 +1424,62 @@ body.cassandra-page {
     display: none;
   }
 }
+
+/* Cassandra: el ancho intrínseco de las tablas no debe ensanchar la cuadrícula. */
+@media (max-width: 991.98px) {
+  body.cassandra-page .cs-evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767.98px) {
+  body.cassandra-page .cs-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.cassandra-page .cs-card li {
+    overflow-wrap: anywhere;
+  }
+}
+
+.cassandra-page .table-responsive {
+  overscroll-behavior-x: contain;
+}
+
+
+/* Portada IceVeritas: proyectos trasladados al bloque de investigación. */
+#iv-browser .iv-projects {
+  margin-block-start: clamp(2.5rem, 5vw, 4.5rem);
+  background-color: #eef2f5;
+  border-block-start: 1px solid #d5dfe6;
+  padding-block: clamp(2rem, 4vw, 3.75rem);
+}
+
+#iv-browser .iv-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4vw, 4rem);
+}
+
+#iv-browser .iv-projects h2 {
+  display: block;
+  font: 600 clamp(1.2rem, 2.4vw, 1.8rem)/1.3 var(--iv-mono);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+#iv-browser .iv-projects article {
+  min-inline-size: 0;
+  scroll-margin-block-start: 1rem;
+}
+
+@media (max-width: 900px) {
+  #iv-browser .iv-projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #iv-browser .iv-projects article + article {
+    border-block-start: 1px solid #c8d3dd;
+    padding-block-start: 1.75rem;
+  }
+}
