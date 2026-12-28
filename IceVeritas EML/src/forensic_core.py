@@ -1,7 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""IceVeritas Forensic Core — Utilidades compartidas, validación y parsers objetivos."""
+"""
+IceVeritas Core — Digital Evidence Preservation.
+
+Shared forensic utilities for file integrity, secure filesystem
+operations, evidence preservation and audit traceability.
+
+Copyright (c) 2026 Atanas Atanasov — IceVeritas
+https://icedux.com
+"""
 
 from __future__ import annotations
 
@@ -21,7 +29,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Iterator
 
-VERSION_CORE = "IceVeritas-Core 2.5.0"
+__version__ = "2.5.0"
+VERSION_CORE = f"IceVeritas-Core {__version__}"
 
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".heic", ".heif", ".gif"}
 VIDEO_EXT = {".mp4", ".mkv", ".avi", ".mov"}
