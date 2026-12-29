@@ -787,7 +787,7 @@ body.cassandra-page {
 }
 
 .cassandra-page .cs-btn-secondary:hover {
-  background: #233b58;
+  background: #12294a;
   border-color: #c3d6e8;
   color: #fff;
 }
@@ -1245,6 +1245,41 @@ body.cassandra-page {
   color: var(--cs-teal);
   font-weight: 600;
   text-underline-offset: .22em;
+}
+
+/* Índice documental de la petición */
+.cs-documents :is(p, h3, .cs-status-list) {
+  max-width: 78ch;
+  overflow-wrap: anywhere;
+}
+
+.cs-documents article {
+  margin-top: 1.65rem;
+}
+
+.cs-documents article + article {
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--cs-line);
+}
+
+.cs-documents article h3 {
+  margin-bottom: .75rem;
+  font: 700 1.2rem/1.4 var(--cs-mono);
+}
+
+.cs-documents .cs-btn {
+  border-color: var(--cs-navy);
+}
+
+.cs-documents .cs-btn:hover {
+  background: var(--cs-navy);
+  color: white;
+  border-color: var(--cs-navy);
+}
+
+.cs-documents a:focus-visible {
+  outline: 3px solid var(--cs-navy);
+  outline-offset: 4px;
 }
 
 /* Garantías */
