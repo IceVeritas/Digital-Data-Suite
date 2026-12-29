@@ -6,7 +6,7 @@ GigaVeritas Digital Evidence Framework — Módulo Merkle Tree (V1.0.1)
 ================================================================================
 Proyecto      : GigaVeritas-Digital-Data-Suite (IceVeritas)
 Módulo        : merkle_tree.py (Merkle Tree Builder & Verifier V1.0.1)
-Autor         : Atanas Bozhidarov Atanasov (IceVeritas / IceDux.art)
+Autor         : Atanas Atanasov (IceVeritas / icedux.com)
 Repositorio   : https://github.com/IceVeritas/GigaVeritas-Digital-Data-Suite
 Referencia    : ISO/IEC 27037:2012 · RFC 6962 (Domain-Separated Merkle Trees)
 Compatibilidad: Python 3.7+ (Biblioteca estándar; multiplataforma Windows / Linux)
@@ -47,7 +47,7 @@ from modulos import ingesta_manifest as portable
 # ==============================================================================
 PROJECT_NAME = "GigaVeritas-Digital-Data-Suite"
 BRAND_NAME = "IceVeritas"
-AUTHOR_NAME = "Atanas Bozhidarov Atanasov"
+AUTHOR_NAME = "Atanas Atanasov"
 PROGRAM_VERSION = "Merkle Tree V1.0.1"
 SCHEMA_VERSION = "iceveritas.merkle_tree.v1"
 
