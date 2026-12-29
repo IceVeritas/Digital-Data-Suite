@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>IceVeritas · Árbol de Merkle · Detallado</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#0B1030;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1160px,96%);margin:24px auto}header,section{padding:clamp(16px,3vw,34px);border-radius:14px;background:white;margin-bottom:16px}
+header{background:#0B1030;color:white}header small{color:#A0F4FC;font-weight:700;letter-spacing:.13em}
+h1{font-size:clamp(24px,4vw,36px);margin:14px 0 4px}h2{font-size:20px;margin:0 0 14px}
+p{margin:8px 0}code{font:13px/1.55 Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+.root{display:block;color:#A0F4FC;font-size:clamp(15px,2vw,20px);padding-top:6px}
+.meta{border-top:1px solid #435071;margin-top:22px;padding-top:16px}
+.stats,.checks,.tools{display:flex;flex-wrap:wrap;gap:12px}.stats div,.checks div{flex:1 1 124px;background:#edf5fa;padding:14px;border-radius:8px}
+.stats strong{display:block;font-size:26px}.checks div{flex-basis:185px}.checks b{display:block}
+.ok{color:#006452}.off{color:#68541d}table{width:100%;border-collapse:collapse;table-layout:fixed}
+td,th{text-align:left;padding:12px 8px;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid #dce4ef}
+th{background:#e8f3fa}th:first-child{width:18%}summary{cursor:pointer;font-weight:600;color:#17466d;padding:8px 0}
+details{margin:6px 0}button,input,select{font:inherit;border:1px solid #acbfd2;padding:7px;border-radius:6px;background:white;color:#0B1030}
+button{cursor:pointer;background:#0B1030;color:#A0F4FC}button.copy{font-size:12px;padding:3px 7px;margin:3px}
+.tools{margin-bottom:14px}input{flex:1;min-width:120px}.tools[hidden]{display:none}
+.path{background:#f3f7fb;padding:8px}footer{padding:4px 16px 24px;color:#40536a}
+@media(max-width:700px){thead{display:none}tr,td{display:block}td{border:0;padding:5px}tr{border-bottom:1px solid #acbfd2;padding:10px 0}td:before{display:block;content:attr(data-label);font-weight:bold}}
+@media print{body,main{background:white;margin:0;width:100%}header,section{padding:8px}header,.root,header small{background:white;color:black}
+.tools,button{display:none!important}tr,.path,.stats{break-inside:avoid}code{font-size:9pt}h2,summary{break-after:avoid}
+details::details-content{content-visibility:visible;display:block}}
+</style></head>
+<body><main><header><small>ICEVERITAS &nbsp; / &nbsp; EML-03B &nbsp; / &nbsp; DETALLADO</small>
+<h1>Árbol de Merkle</h1>Lote · 20261228T201020Z_7d9c627b &nbsp; / &nbsp; <code>iceveritas.eml_merkle_public.v1</code>
+<div class="meta">Raíz Merkle · SHA-256<code class="root">e0e62a1daece21dbaec64b899ede40cc374040ec2fd98de92f468dae01487234</code></div></header>
+<section><div class="stats">
+<div><strong>11</strong>Hojas</div>
+<div><strong>10</strong>Evidencias</div>
+<div><strong>9</strong>Huellas únicas</div>
+<div><strong>1</strong>Copias adicionales</div>
+<div><strong>4</strong>Profundidad</div>
+</div><p>Los recuentos de huellas y copias excluyen las hojas documentales.
+Cada hoja aplica SHA-256 a 0x00 seguido de los 32 bytes de la huella.
+Cada nodo aplica SHA-256 a 0x01 seguido de los hijos izquierdo y derecho.
+En un nivel impar se repite el último nodo para formar la pareja.</p></section>
+<section><h2>Comprobaciones</h2><div class="checks">
+<div><b>Estructura y raíz</b><span class="ok">Coherentes</span></div>
+<div><b>Inclusión</b><span class="ok">11 de 11 rutas válidas</span></div>
+<div><b>Correspondencia CSV</b><span class="ok">Coincide</span></div>
+<div><b>Raíz externa</b><span class="off">Sin comprobar · entrada ausente</span></div>
+</div><p>Se examinaron compromisos criptográficos. No se abrieron los EML ni los archivos referenciados.
+La inclusión no acredita autenticidad, autoría, fecha cierta, origen ni completitud del expediente.
+La confianza en una raíz externa depende de su procedencia.</p></section>
+<section><h2>Registro de hojas</h2>
+<div class="tools" id="tools" hidden>
+<input id="query" type="search" aria-label="Buscar" placeholder="Referencia, índice o huella">
+<select id="order" aria-label="Ordenar por"><option value="index">Orden de inclusión</option>
+<option value="0">Referencia</option><option value="1">SHA-256</option></select>
+<label><input type="checkbox" id="dup"> Solo duplicados</label><output id="count"></output></div>
+<table><thead><tr><th>Referencia · índice</th><th>SHA-256 comprometido</th><th>Hash de hoja</th></tr></thead><tbody id="data">
+<tr data-index="0" data-dup="0" data-search="eml-0001 0 24b4a228ddf70f45a835fa776ec824859fe421ecb370e9f06e278dba4b594c56 8e181e8defd6bf309187ba196d1737d31ae05ede660b3963a4f3cd50c4fc94f7"><td data-label="Referencia"><b>EML-0001</b><br>#0</td><td data-label="SHA-256"><code>24b4a228ddf70f45a835fa776ec824859fe421ecb370e9f06e278dba4b594c56</code></td><td data-label="Hash de hoja"><code>8e181e8defd6bf309187ba196d1737d31ae05ede660b3963a4f3cd50c4fc94f7</code>
+<details><summary>Ruta de inclusión · 4 pasos</summary>
+<p class="path">Nivel 0 · derecha #1<br><code>58356eec6b8eb5962969dbfd38e0a730c915584f9688716a5095baf3c98ca0d3</code></p>
+<p class="path">Nivel 1 · derecha #1<br><code>e4cd757d89c17b47fe19995d5e8e9ff6c0751f6f87bd058a720fbc357adf4b39</code></p>
+<p class="path">Nivel 2 · derecha #1<br><code>6492109a115d81aec189743abe833acef271d3edb8c04a9168b591bac8cc90fd</code></p>
+<p class="path">Nivel 3 · derecha #1<br><code>b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07</code></p>
+</details>
+</td></tr>
+<tr data-index="1" data-dup="1" data-search="eml-0002 1 b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc 58356eec6b8eb5962969dbfd38e0a730c915584f9688716a5095baf3c98ca0d3"><td data-label="Referencia"><b>EML-0002</b><br>#1</td><td data-label="SHA-256"><code>b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc</code></td><td data-label="Hash de hoja"><code>58356eec6b8eb5962969dbfd38e0a730c915584f9688716a5095baf3c98ca0d3</code>
+<details><summary>Ruta de inclusión · 4 pasos</summary>
+<p class="path">Nivel 0 · izquierda #0<br><code>8e181e8defd6bf309187ba196d1737d31ae05ede660b3963a4f3cd50c4fc94f7</code></p>
+<p class="path">Nivel 1 · derecha #1<br><code>e4cd757d89c17b47fe19995d5e8e9ff6c0751f6f87bd058a720fbc357adf4b39</code></p>
+<p class="path">Nivel 2 · derecha #1<br><code>6492109a115d81aec189743abe833acef271d3edb8c04a9168b591bac8cc90fd</code></p>
+<p class="path">Nivel 3 · derecha #1<br><code>b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07</code></p>
+</details>
+</td></tr>
+<tr data-index="2" data-dup="0" data-search="eml-0003 2 63175686642152dac8a83b6eb665601d65148b99b1e64b708a759a852e15ebef b98f64ca2832b7f7aa44b3a9fa9d3bb165e9f0e570e659d21d2eb74465128736"><td data-label="Referencia"><b>EML-0003</b><br>#2</td><td data-label="SHA-256"><code>63175686642152dac8a83b6eb665601d65148b99b1e64b708a759a852e15ebef</code></td><td data-label="Hash de hoja"><code>b98f64ca2832b7f7aa44b3a9fa9d3bb165e9f0e570e659d21d2eb74465128736</code>
+<details><summary>Ruta de inclusión · 4 pasos</summary>
+<p class="path">Nivel 0 · derecha #3<br><code>58356eec6b8eb5962969dbfd38e0a730c915584f9688716a5095baf3c98ca0d3</code></p>
+<p class="path">Nivel 1 · izquierda #0<br><code>743c79cdec0751d4d1daf2847873a411e183dc81aafc97bbc6775c904f1e73ef</code></p>
+<p class="path">Nivel 2 · derecha #1<br><code>6492109a115d81aec189743abe833acef271d3edb8c04a9168b591bac8cc90fd</code></p>
+<p class="path">Nivel 3 · derecha #1<br><code>b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07</code></p>
+</details>
+</td></tr>
+<tr data-index="3" data-dup="1" data-search="eml-0004 3 b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc 58356eec6b8eb5962969dbfd38e0a730c915584f9688716a5095baf3c98ca0d3"><td data-label="Referencia"><b>EML-0004</b><br>#3</td><td data-label="SHA-256"><code>b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc</code></td><td data-label="Hash de hoja"><code>58356eec6b8eb5962969dbfd38e0a730c915584f9688716a5095baf3c98ca0d3</code>
+<details><summary>Ruta de inclusión · 4 pasos</summary>
+<p class="path">Nivel 0 · izquierda #2<br><code>b98f64ca2832b7f7aa44b3a9fa9d3bb165e9f0e570e659d21d2eb74465128736</code></p>
+<p class="path">Nivel 1 · izquierda #0<br><code>743c79cdec0751d4d1daf2847873a411e183dc81aafc97bbc6775c904f1e73ef</code></p>
+<p class="path">Nivel 2 · derecha #1<br><code>6492109a115d81aec189743abe833acef271d3edb8c04a9168b591bac8cc90fd</code></p>
+<p class="path">Nivel 3 · derecha #1<br><code>b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07</code></p>
+</details>
+</td></tr>
+<tr data-index="4" data-dup="0" data-search="eml-0005 4 9c721c3fc4e9c9854b7c73fc28ce405121d233af80e283645c83ecebf5a75832 f3b6d0f841929b6b5499a047d2913d6a95d532dd577c565f8b6a1791cd359a77"><td data-label="Referencia"><b>EML-0005</b><br>#4</td><td data-label="SHA-256"><code>9c721c3fc4e9c9854b7c73fc28ce405121d233af80e283645c83ecebf5a75832</code></td><td data-label="Hash de hoja"><code>f3b6d0f841929b6b5499a047d2913d6a95d532dd577c565f8b6a1791cd359a77</code>
+<details><summary>Ruta de inclusión · 4 pasos</summary>
+<p class="path">Nivel 0 · derecha #5<br><code>d9eee82d320682e3d533d272d1d9ba721d44b3a6bffa9560a50c4a1554f14561</code></p>
+<p class="path">Nivel 1 · derecha #3<br><code>af70a1c851de5aab38ca90df527d0eaa930f33abe7f6472227cbecf410668153</code></p>
+<p class="path">Nivel 2 · izquierda #0<br><code>5627d7d43710bd2fb9ca91cf63bec213ef0885c4773e2adbd800695e51c84147</code></p>
+<p class="path">Nivel 3 · derecha #1<br><code>b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07</code></p>
+</details>
+</td></tr>
+<tr data-index="5" data-dup="0" data-search="eml-0006 5 840ebe7ccf6705bfe840fd51a01cc24ebfdd07183cb3b4329380d6db780e4072 d9eee82d320682e3d533d272d1d9ba721d44b3a6bffa9560a50c4a1554f14561"><td data-label="Referencia"><b>EML-0006</b><br>#5</td><td data-label="SHA-256"><code>840ebe7ccf6705bfe840fd51a01cc24ebfdd07183cb3b4329380d6db780e4072</code></td><td data-label="Hash de hoja"><code>d9eee82d320682e3d533d272d1d9ba721d44b3a6bffa9560a50c4a1554f14561</code>
+<details><summary>Ruta de inclusión · 4 pasos</summary>
+<p class="path">Nivel 0 · izquierda #4<br><code>f3b6d0f841929b6b5499a047d2913d6a95d532dd577c565f8b6a1791cd359a77</code></p>
+<p class="path">Nivel 1 · derecha #3<br><code>af70a1c851de5aab38ca90df527d0eaa930f33abe7f6472227cbecf410668153</code></p>
+<p class="path">Nivel 2 · izquierda #0<br><code>5627d7d43710bd2fb9ca91cf63bec213ef0885c4773e2adbd800695e51c84147</code></p>
+<p class="path">Nivel 3 · derecha #1<br><code>b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07</code></p>
+</details>
+</td></tr>
+<tr data-index="6" data-dup="0" data-search="eml-0007 6 1e201db0381326b2efdec65697aa3850f9f4483ca1e1d0df5fdc6f158cad67b8 72f13ffc827a545f1676c14a024835d0905105caa0ad85793e9a1b3c3ae93297"><td data-label="Referencia"><b>EML-0007</b><br>#6</td><td data-label="SHA-256"><code>1e201db0381326b2efdec65697aa3850f9f4483ca1e1d0df5fdc6f158cad67b8</code></td><td data-label="Hash de hoja"><code>72f13ffc827a545f1676c14a024835d0905105caa0ad85793e9a1b3c3ae93297</code>
+<details><summary>Ruta de inclusión · 4 pasos</summary>
+<p class="path">Nivel 0 · derecha #7<br><code>6a74ad109aefe93a33108409f908522c40ac9470fb19645f38cacd00c2c58262</code></p>
+<p class="path">Nivel 1 · izquierda #2<br><code>4b7453d723719598187b7239aefbecd96f0a2b4004ac83ad4719ab3d4426c954</code></p>
+<p class="path">Nivel 2 · izquierda #0<br><code>5627d7d43710bd2fb9ca91cf63bec213ef0885c4773e2adbd800695e51c84147</code></p>
+<p class="path">Nivel 3 · derecha #1<br><code>b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07</code></p>
+</details>
+</td></tr>
+<tr data-index="7" data-dup="0" data-search="eml-0008 7 1741f93fb89e4f597cde2c8b4c1c704058b4d3cf71b1ea12788f09e25fdb8acf 6a74ad109aefe93a33108409f908522c40ac9470fb19645f38cacd00c2c58262"><td data-label="Referencia"><b>EML-0008</b><br>#7</td><td data-label="SHA-256"><code>1741f93fb89e4f597cde2c8b4c1c704058b4d3cf71b1ea12788f09e25fdb8acf</code></td><td data-label="Hash de hoja"><code>6a74ad109aefe93a33108409f908522c40ac9470fb19645f38cacd00c2c58262</code>
+<details><summary>Ruta de inclusión · 4 pasos</summary>
+<p class="path">Nivel 0 · izquierda #6<br><code>72f13ffc827a545f1676c14a024835d0905105caa0ad85793e9a1b3c3ae93297</code></p>
+<p class="path">Nivel 1 · izquierda #2<br><code>4b7453d723719598187b7239aefbecd96f0a2b4004ac83ad4719ab3d4426c954</code></p>
+<p class="path">Nivel 2 · izquierda #0<br><code>5627d7d43710bd2fb9ca91cf63bec213ef0885c4773e2adbd800695e51c84147</code></p>
+<p class="path">Nivel 3 · derecha #1<br><code>b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07</code></p>
+</details>
+</td></tr>
+<tr data-index="8" data-dup="0" data-search="eml-0009 8 665774d17c56573c03563cf49847e343c4f56ab4c0b7fcaee5e2b6a8144de65c 307ad6564ca1897d59a5a33191b1e1db6088b254cfb393e06fc4f47e36ac4678"><td data-label="Referencia"><b>EML-0009</b><br>#8</td><td data-label="SHA-256"><code>665774d17c56573c03563cf49847e343c4f56ab4c0b7fcaee5e2b6a8144de65c</code></td><td data-label="Hash de hoja"><code>307ad6564ca1897d59a5a33191b1e1db6088b254cfb393e06fc4f47e36ac4678</code>
+<details><summary>Ruta de inclusión · 4 pasos</summary>
+<p class="path">Nivel 0 · derecha #9<br><code>f5b3cd4ccd3a5d17771c48cdbbf69cf1ad68b8c5f02d396aca83edfde52a189c</code></p>
+<p class="path">Nivel 1 · derecha #5<br><code>314f3e420459776487f5e9c5bc32fd11c11345c89cfd0ef141bb22baf173478c</code></p>
+<p class="path">Nivel 2 · derecha #2 · repetido<br><code>83342c1d4c83c5d89cbf7e96f6367dc322e38702acc58ffb7fbfe1171d9b9987</code></p>
+<p class="path">Nivel 3 · izquierda #0<br><code>cdf18c1f253b5d80464f7cc425e9ee68fc78da04507c725b692a61ada807d0f2</code></p>
+</details>
+</td></tr>
+<tr data-index="9" data-dup="0" data-search="eml-0010 9 a67f62b73bc0e7db7b5e57127e8cfa16a8fff680de80fcf2c4c515b53a71a9ef f5b3cd4ccd3a5d17771c48cdbbf69cf1ad68b8c5f02d396aca83edfde52a189c"><td data-label="Referencia"><b>EML-0010</b><br>#9</td><td data-label="SHA-256"><code>a67f62b73bc0e7db7b5e57127e8cfa16a8fff680de80fcf2c4c515b53a71a9ef</code></td><td data-label="Hash de hoja"><code>f5b3cd4ccd3a5d17771c48cdbbf69cf1ad68b8c5f02d396aca83edfde52a189c</code>
+<details><summary>Ruta de inclusión · 4 pasos</summary>
+<p class="path">Nivel 0 · izquierda #8<br><code>307ad6564ca1897d59a5a33191b1e1db6088b254cfb393e06fc4f47e36ac4678</code></p>
+<p class="path">Nivel 1 · derecha #5<br><code>314f3e420459776487f5e9c5bc32fd11c11345c89cfd0ef141bb22baf173478c</code></p>
+<p class="path">Nivel 2 · derecha #2 · repetido<br><code>83342c1d4c83c5d89cbf7e96f6367dc322e38702acc58ffb7fbfe1171d9b9987</code></p>
+<p class="path">Nivel 3 · izquierda #0<br><code>cdf18c1f253b5d80464f7cc425e9ee68fc78da04507c725b692a61ada807d0f2</code></p>
+</details>
+</td></tr>
+<tr data-index="10" data-dup="0" data-search="csv público 10 073cdcc098d7889ca53c6be1dedaed16160e7047d6865e22a3267602216868e1 26e9bd80b46119faaa062a5661e35ad2f143bd7f96f5342c206148907a58fa8c"><td data-label="Referencia"><b>CSV público</b><br>#10</td><td data-label="SHA-256"><code>073cdcc098d7889ca53c6be1dedaed16160e7047d6865e22a3267602216868e1</code></td><td data-label="Hash de hoja"><code>26e9bd80b46119faaa062a5661e35ad2f143bd7f96f5342c206148907a58fa8c</code>
+<details><summary>Ruta de inclusión · 4 pasos</summary>
+<p class="path">Nivel 0 · derecha #10 · repetido<br><code>26e9bd80b46119faaa062a5661e35ad2f143bd7f96f5342c206148907a58fa8c</code></p>
+<p class="path">Nivel 1 · izquierda #4<br><code>0aad564adb2dad7a3a695078b1951ee490246095cfdfc142889a57c866871336</code></p>
+<p class="path">Nivel 2 · derecha #2 · repetido<br><code>83342c1d4c83c5d89cbf7e96f6367dc322e38702acc58ffb7fbfe1171d9b9987</code></p>
+<p class="path">Nivel 3 · izquierda #0<br><code>cdf18c1f253b5d80464f7cc425e9ee68fc78da04507c725b692a61ada807d0f2</code></p>
+</details>
+</td></tr>
+</tbody></table></section>
+<section><h2>Grupos de duplicados</h2>
+<p>EML-0002 · EML-0004<br><code>b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc</code></p>
+</section><section><h2>Niveles del árbol</h2>
+<details><summary>Nivel 0 · 11 nodos</summary>
+<p>#0 · <code>8e181e8defd6bf309187ba196d1737d31ae05ede660b3963a4f3cd50c4fc94f7</code></p>
+<p>#1 · <code>58356eec6b8eb5962969dbfd38e0a730c915584f9688716a5095baf3c98ca0d3</code></p>
+<p>#2 · <code>b98f64ca2832b7f7aa44b3a9fa9d3bb165e9f0e570e659d21d2eb74465128736</code></p>
+<p>#3 · <code>58356eec6b8eb5962969dbfd38e0a730c915584f9688716a5095baf3c98ca0d3</code></p>
+<p>#4 · <code>f3b6d0f841929b6b5499a047d2913d6a95d532dd577c565f8b6a1791cd359a77</code></p>
+<p>#5 · <code>d9eee82d320682e3d533d272d1d9ba721d44b3a6bffa9560a50c4a1554f14561</code></p>
+<p>#6 · <code>72f13ffc827a545f1676c14a024835d0905105caa0ad85793e9a1b3c3ae93297</code></p>
+<p>#7 · <code>6a74ad109aefe93a33108409f908522c40ac9470fb19645f38cacd00c2c58262</code></p>
+<p>#8 · <code>307ad6564ca1897d59a5a33191b1e1db6088b254cfb393e06fc4f47e36ac4678</code></p>
+<p>#9 · <code>f5b3cd4ccd3a5d17771c48cdbbf69cf1ad68b8c5f02d396aca83edfde52a189c</code></p>
+<p>#10 · <code>26e9bd80b46119faaa062a5661e35ad2f143bd7f96f5342c206148907a58fa8c</code></p>
+</details>
+<details><summary>Nivel 1 · 6 nodos</summary>
+<p>#0 · <code>743c79cdec0751d4d1daf2847873a411e183dc81aafc97bbc6775c904f1e73ef</code></p>
+<p>#1 · <code>e4cd757d89c17b47fe19995d5e8e9ff6c0751f6f87bd058a720fbc357adf4b39</code></p>
+<p>#2 · <code>4b7453d723719598187b7239aefbecd96f0a2b4004ac83ad4719ab3d4426c954</code></p>
+<p>#3 · <code>af70a1c851de5aab38ca90df527d0eaa930f33abe7f6472227cbecf410668153</code></p>
+<p>#4 · <code>0aad564adb2dad7a3a695078b1951ee490246095cfdfc142889a57c866871336</code></p>
+<p>#5 · <code>314f3e420459776487f5e9c5bc32fd11c11345c89cfd0ef141bb22baf173478c</code></p>
+</details>
+<details><summary>Nivel 2 · 3 nodos</summary>
+<p>#0 · <code>5627d7d43710bd2fb9ca91cf63bec213ef0885c4773e2adbd800695e51c84147</code></p>
+<p>#1 · <code>6492109a115d81aec189743abe833acef271d3edb8c04a9168b591bac8cc90fd</code></p>
+<p>#2 · <code>83342c1d4c83c5d89cbf7e96f6367dc322e38702acc58ffb7fbfe1171d9b9987</code></p>
+</details>
+<details><summary>Nivel 3 · 2 nodos</summary>
+<p>#0 · <code>cdf18c1f253b5d80464f7cc425e9ee68fc78da04507c725b692a61ada807d0f2</code></p>
+<p>#1 · <code>b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07</code></p>
+</details>
+<details><summary>Nivel 4 · 1 nodos</summary>
+<p>#0 · <code>e0e62a1daece21dbaec64b899ede40cc374040ec2fd98de92f468dae01487234</code></p>
+</details>
+</section>
+<footer>IceVeritas · Informe local de verificación criptográfica</footer></main>
+<script>
+const get=id=>document.getElementById(id), body=get('data'), rows=Array.from(body.rows);
+get('tools').hidden=false;
+function refresh(){
+  const q=get('query').value.toLowerCase().trim(), key=get('order').value;
+  let n=0;
+  rows.sort((a,b)=>key==='index'?+a.dataset.index- +b.dataset.index:
+    a.cells[+key].firstChild.textContent.localeCompare(b.cells[+key].firstChild.textContent));
+  for(const row of rows){
+    row.hidden=!row.dataset.search.includes(q)||(get('dup').checked&&row.dataset.dup!=='1');
+    if(!row.hidden)n++;
+    body.append(row);
+  }
+  get('count').textContent=n+' de '+rows.length;
+}
+get('tools').addEventListener('input',refresh);refresh();
+for(const code of document.querySelectorAll('code')){
+  if(!/^[a-f0-9]{64}$/.test(code.textContent))continue;
+  const btn=document.createElement('button');btn.className='copy';btn.textContent='Copiar';
+  btn.onclick=async()=>{
+    try{await navigator.clipboard.writeText(code.textContent);btn.textContent='Copiado'}
+    catch{const range=document.createRange();range.selectNodeContents(code);
+      const sel=getSelection();sel.removeAllRanges();sel.addRange(range);btn.textContent='Ctrl+C'}
+  };code.after(btn);
+}
+let closed=[];
+window.onbeforeprint=()=>{closed=Array.from(document.querySelectorAll('details:not([open])'));closed.forEach(d=>d.open=true)};
+window.onafterprint=()=>closed.forEach(d=>d.open=false);
+</script>
+</body></html>
