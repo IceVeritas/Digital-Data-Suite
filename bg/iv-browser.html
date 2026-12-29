@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="bg">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>IV Browser | Придобиване и съхраняване на цифрови доказателства</title>
+        <meta name="description" content="IV Browser за контролирано графично заснемане, документиране на техническия контекст, приемане на файлове, документирана верига на съхранение, цифрови подписи, дървета на Меркъл и проверка на времевите печати на цифрови досиета.">
+        <meta name="author" content="IceVeritas">
+        <meta name="robots" content="index, follow">
+        <meta name="theme-color" content="#0B1030">
+        <!-- Open Graph (WhatsApp, Telegram, LinkedIn, Facebook) -->
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="bg_BG">
+        <meta property="og:site_name" content="IceVeritas">
+        <meta property="og:title" content="IV Browser | Придобиване и съхраняване на цифрови доказателства">
+        <meta property="og:description" content="От записа на заснемането до досие, което може да се провери независимо.">
+        <meta property="og:url" content="https://icedux.com/bg/iv-browser.html">
+        <meta property="og:image" content="https://icedux.com/assets/img/iv-iceveritas-browser-og.png">
+         <meta property="og:image:width" content="1200"> 
+        <meta property="og:image:height" content="675">
+        <meta property="og:image:alt" content="IceVeritas — Инструменти за OSINT и цифрови доказателства">
+        <!-- Twitter / X -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="IV Browser | Придобиване и съхраняване на цифрови доказателства">
+        <meta name="twitter:description" content="От записа на заснемането до досие, което може да се провери независимо.">
+        <meta name="twitter:image" content="https://icedux.com/assets/img/iv-iceveritas-browser-og.png">
+        <meta name="twitter:image:alt" content="IceVeritas — Инструменти за OSINT и цифрови доказателства">
+        <!-- Каноничен URL адрес и икони -->
+        <link rel="alternate" hreflang="es" href="https://icedux.com/iv-browser.html">
+        <link rel="alternate" hreflang="fr" href="https://icedux.com/fr/iv-browser.html">
+        <link rel="alternate" hreflang="bg" href="https://icedux.com/bg/iv-browser.html">
+        <link rel="alternate" hreflang="x-default" href="https://icedux.com/iv-browser.html">
+        <link rel="canonical" href="https://icedux.com/bg/iv-browser.html">
+        <link rel="icon" type="image/x-icon" href="../assets/icons/iv_browser.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+        <link rel="manifest" href="../site.webmanifest">
+        <link href="../assets/css/bootstrap.css" rel="stylesheet">
+        <link href="../assets/css/iceveritas.css" rel="stylesheet">
+        <link href="../assets/css/iv-browser.css" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <script defer src="../assets/js/iv-browser-merkle.js"></script>
+        <link rel="stylesheet" href="../assets/css/site-contact.css">
+      <link rel="stylesheet" href="../assets/css/site-layout.css">
+    </head>
+    <body class="ivb-page iv-site-page">
+        <header class="ivb-top iv-site-header">
+            <div class="ivb-shell iv-site-container">
+                <div class="ivb-nav iv-site-bar iv-common-header">
+                    <a class="ice-veritas-logo" href="./index.html" hreflang="bg" title="IceVeritas · Начало"><img src="../assets/img/logo/iceveritas_isotipo_transparente_92_92.png" width="40" height="40" alt="">IceVeritas OSINT и Софтуер</a>
+                    <a class="iv-cassandra" href="../cassandra/bg/index.html" hreflang="bg" title="PROJECT CASSANDRA · Технологии и обществена кауза">
+                        <span lang="en">PROJECT CASSANDRA</span>
+                        <small>Технологии и обществена кауза</small>
+                    </a>
+                    <div class="iv-header-tools">
+                      <nav class="iv-languages" aria-label="Избор на език">
+                        <a href="../iv-browser.html" lang="es" hreflang="es" aria-label="Español (ES)" title="Español">ES</a>
+                        <a href="./iv-browser.html" lang="bg" hreflang="bg" aria-label="Български (BG)" title="Български" aria-current="page">BG</a>
+                        <a href="../fr/iv-browser.html" lang="fr" hreflang="fr" aria-label="Français (FR)" title="Français">FR</a>
+                      </nav>
+                      <a class="iv-home-link" href="./index.html" hreflang="bg" title="Начало · IceVeritas" aria-label="Начало · IceVeritas"><span aria-hidden="true">←</span>&nbsp;Начало</a>
+                      <nav class="iv-contact-icons" aria-label="Канали за връзка">
+                        <a class="iv-contact-link" href="mailto:iv@icedux.com" aria-label="Електронна поща" title="Електронна поща · iv@icedux.com"><svg width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <rect x="2.5" y="5" width="19" height="14" rx="2"/> <path d="m3.3 6.5 8.7 6.4 8.7-6.4"/> </g></svg></a>
+                        <a class="iv-contact-link" href="https://wa.me/33605610689" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.51-1.8-1.68-2.1-.18-.3-.02-.46.13-.61.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.59-.49-.51-.68-.52h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.11 3.23 5.12 4.53.72.31 1.28.5 1.71.63.72.23 1.37.2 1.89.12.58-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35M12.03 21.8h-.004a9.96 9.96 0 0 1-5.08-1.39l-.36-.21-3.78.99 1.01-3.68-.24-.38a9.97 9.97 0 0 1-1.52-5.3c0-5.5 4.48-9.98 9.98-9.98a9.91 9.91 0 0 1 7.06 2.93 9.91 9.91 0 0 1 2.92 7.06c0 5.5-4.48 9.98-9.99 9.98M20.52 3.48A11.88 11.88 0 0 0 12.04 0C5.42 0 .04 5.38.04 12a11.94 11.94 0 0 0 1.6 6L0 24l6.16-1.62a11.98 11.98 0 0 0 5.87 1.49h.01c6.61 0 12-5.38 12-12a11.9 11.9 0 0 0-3.52-8.39"/></svg></a>
+                      </nav>
+                    </div>
+                </div>
+                <div class="ivb-hero">
+                    <div>
+                        <p class="ivb-edition">GigaVeritas Digital Data Suite · 1.4.0 Beta 3</p>
+                        <h1 class="iv-site-title">IV Browser</h1>
+                        <p class="ivb-hero-sub">Придобиване и съхраняване на цифрови доказателства</p>
+                        <p>Настолно приложение за създаване на проверими документални записи от видимото съдържание и техническия му контекст, добавяне на файловете към досие и проверка на тяхната цялост, произход и данните, на които се основават доверието и удостоверяването на времето.</p>
+                        <a href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="Хранилище и документация">Хранилище и документация ↗</a>
+                    </div>
+                    <dl class="ivb-hero-summary">
+                        <dt>Придобиване</dt>
+                        <dd>Chromium · CDP · X11 · четири режима на заснемане</dd>
+                        <dt>Съхраняване</dt>
+                        <dd>Отделни оригинали · производни файлове · манифести · документирана верига на съхранение</dd>
+                        <dt>Проверка</dt>
+                        <dd>Цялост · Merkle · CMS / X.509 · RFC 3161 · OpenTimestamps</dd>
+                    </dl>
+                </div>
+            </div>
+        </header>
+        <main class="ivb-content ivb-shell iv-site-main iv-site-main-inner">
+            <nav class="ivb-toc" aria-label="Съдържание на страницата">
+                <a href="#adquisicion" title="Придобиване">Придобиване</a>
+                <a href="#ingesta" title="Приемане на файловете и проследимост">Приемане на файловете и проследимост</a>
+                <a href="#verificacion" title="Проверка">Проверка</a>
+                <a id="ejemplo" href="../gobernanza/index.html" hreflang="es" title="Управление и модериране на онлайн коментари (на испански)">Управление и модериране на онлайн коментари (на испански)</a>
+                <a href="#validacion" title="Валидиране и ограничения">Валидиране и ограничения</a>
+            </nav>
+            <section id="adquisicion" aria-labelledby="ivb-acq-title">
+                <h2 id="ivb-acq-title">Документиране на съдържанието и контекста му</h2>
+                <p>IV Browser използва контролирана среда на Chromium с отделен профил и графични инструменти за Linux под X11. Операторът избира какво да документира и може да обедини няколко заснемания под общ идентификатор на записа. Всяко заснемане запазва собствените си идентификатори и препратки.</p>
+                <div class="ivb-modes">
+                    <article>
+                        <h3>Цяла страница</h3>
+                        <p>Заснема визуализираното съдържание на страницата, включително извън първоначално видимата област, в рамките на възможностите на браузъра и механизма за заснемане.</p>
+                    </article>
+                    <article>
+                        <h3>Избрана област</h3>
+                        <p>Записва избрана област от страницата, когато е необходим само конкретен фрагмент.</p>
+                    </article>
+                    <article>
+                        <h3>Прозорец на браузъра</h3>
+                        <p>Документира прозореца на Chromium под X11 заедно с видимите елементи на интерфейса и показаното съдържание.</p>
+                    </article>
+                    <article>
+                        <h3>Област от работния плот</h3>
+                        <p>Позволява заснемане на част от екрана под X11. Видимият контекст може да включва елементи извън уебстраницата.</p>
+                    </article>
+                </div>
+                <div class="ivb-split ivb-context">
+                    <div>
+                        <h3>Първични файлове при всяко заснемане</h3>
+                        <ul>
+                            <li>
+                                <strong>PNG:</strong> визуално представяне на заснетото съдържание.
+                            </li>
+                            <li>
+                                <strong>MHTML:</strong> архив на страницата и ресурсите, които Chromium е успял да съхрани.
+                            </li>
+                            <li>
+                                <strong>JSON:</strong> URL адрес, заглавие, посочена дата, режим на заснемане, технически подробности и отпечатъци на файловете.
+                            </li>
+                            <li>
+                                <strong>TXT:</strong> четим документален запис, контекст и наблюдения на оператора.
+                            </li>
+                        </ul>
+                        <p>Манифестът на записа във версия 2 описва четирите файла и хеш-стойностите им по SHA-256. Той може да обхваща множество заснемания и да има отделен CMS подпис.</p>
+                    </div>
+                    <div>
+                        <h3>DNS контекст и техническа идентификация</h3>
+                        <p>При заснемането се записват наличните резултати от DNS заявките и от разрешаването на домейн имената. Тези данни дават контекст за домейна и документират техническите наблюдения по време на заснемането.</p>
+                        <div class="ivb-note">
+                            <p><strong>Важно уточнение.</strong> IP адресът, получен чрез DNS, не доказва, че браузърът действително се е свързал с него. Времето, записано от компютъра, също не е равнозначно на време, удостоверено от орган за издаване на времеви печати.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="ingesta" aria-labelledby="ivb-ing-title">
+                <h2 id="ivb-ing-title">От заснемането до преносимото досие</h2>
+                <div class="ivb-split">
+                    <div>
+                        <ol class="ivb-timeline">
+                            <li>
+                                <strong>Контролирано добавяне</strong>Ingesta може да работи като самостоятелен процес и да наблюдава директорията за заснемане. Проверява стабилността на файловете, манифестите и препратките към файловете, преди да ги включи в досието.
+                            </li>
+                            <li>
+                                <strong>Съхраняване на оригиналите</strong>Копията за съхранение запазват оригиналите байт по байт. PNG файловете с вградени метаданни се съхраняват отделно и имат собствен отпечатък.
+                            </li>
+                            <li>
+                                <strong>Производни документи</strong>Преобразуването от PNG в PDF улеснява прегледа. Отчетът за преобразуването свързва изходния файл с PDF файла чрез пътища, размери и отпечатъци. PDF файлът е производен документ със собствена идентичност.
+                            </li>
+                            <li>
+                                <strong>Документирана верига на съхранение и приключване</strong>Дневникът във формат JSONL свързва всеки запис за операция с предходния. Манифестът на изпълнението описва файловете и връзките между тях. Преди приключването на досието трябва да се отстранят несъответствията, които пречат то да бъде завършено по последователен начин.
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="ivb-tree">
+                        <h3>Структура на съхранените файлове</h3>
+                        <pre>RUN_ID/
+├── originals/
+│   └── IV-0001/
+│       ├── captura.png
+│       ├── captura.mhtml
+│       ├── captura.meta.json
+│       ├── EVIDENCE_*.txt
+│       ├── manifest.json
+│       └── manifest.json.p7s (по избор)
+├── sealed/
+│   └── IV-0001/…png
+├── derivatives/
+│   └── IV-0001/…pdf + conversión.json
+├── logs/
+├── ingesta_custody_log.jsonl
+├── ingesta_manifest.json
+└── proofs/
+    ├── merkle_tree_*.json
+    └── разписка и токен за времеви печат (по избор)</pre>
+                        <small>Примерна структура за Beta 3. Точните имена зависят от записа, режима на заснемане и конфигурацията.</small>
+                    </div>
+                </div>
+                <div class="ivb-note">
+                    <p>Относителните пътища и разделянето на оригиналите, запечатаните и производните файлове позволяват приключеното досие да се премести и проверките да се повторят независимо от първоначалната директория за заснемане. Механизми за възстановяване обработват прекъсванията и незавършените операции. Несъответствията не се отчитат като успешни проверки.</p>
+                </div>
+            </section>
+            <section id="verificacion" aria-labelledby="ivb-ver-title">
+                <h2 id="ivb-ver-title">Проверка на различните свойства на доказателствата</h2>
+                <p>Оценяването се извършва на няколко нива. Всеки механизъм отговаря на различен въпрос, а резултатите се съхраняват отделно.</p>
+                <div class="ivb-crypto">
+                    <article>
+                        <h3>SHA-256 и описи</h3>
+                        <p>Сравнението с надежден източник позволява да се установят промени на ниво байтове и да се открият липсващи или изменени файлове. Манифестите във версия 2 обхващат четирите първични файла за всяко заснемане.</p>
+                    </article>
+                    <article>
+                        <h3>Дърво на Меркъл</h3>
+                        <p>Криптографският корен обвързва описания набор от файлове и манифеста за приключване. Доказателствата за включване позволяват коренът да се възстанови от един лист. При независимата проверка на приключването се проверяват също файловете, описът и произходът.</p>
+                    </article>
+                    <article>
+                        <h3>Подпис CMS / PKCS#7</h3>
+                        <p>Отделният подпис на манифеста свързва неговите байтове с ключ за подписване. При оценката по X.509 се разглеждат поотделно криптографската валидност на подписа, сертификатът, веригата на доверие, отпечатъкът на упълномощения подписващ и данните за отмяна на сертификата чрез CRL или OCSP според профила.</p>
+                    </article>
+                    <article>
+                        <h3>RFC 3161</h3>
+                        <p>Валидираният времеви печат свързва отпечатъка на манифеста за приключване с момент, удостоверен от органа за издаване на времеви печати (TSA). Проверяват се токенът, отпечатъкът (<code class="ivb-term">messageImprint</code>), обявената политика, подписът и веригата от сертификати (включително разрешението за издаване на времеви печати), както и заявката, статусът на отговора, стойността <code class="ivb-term">nonce</code> при наличие в заявката и статусът на отмяна според профила.</p>
+                    </article>
+                    <article>
+                        <h3>OpenTimestamps и Bitcoin Core</h3>
+                        <p>Инструментът за проверка на времето може да провери връзката между доказателство OTS и корена на Меркъл и при наличие на удостоверявания от Bitcoin да ги съпостави с данните от конфигуриран възел. Връзката на доказателството с корена на Меркъл или статусът му на изчакване сами по себе си не удостоверяват потвърждение в блокчейна.</p>
+                    </article>
+                    <article>
+                        <h3>Независима проверка</h3>
+                        <p>Трета страна може да провери прехвърлено досие чрез файловете, манифестите и доказателствата. Изходните точки на доверие, политиките и одобрените референтни данни трябва да се получат по канал, независим от проверяваните доказателства.</p>
+                    </article>
+                </div>
+                <div class="ivb-note">
+                    <p>Резултатът от проверката на целостта, валидността на подписа и съществуването на манифеста в даден момент сами по себе си не доказват дали записано твърдение е вярно, кой е създал отдалеченото съдържание или кога точно го е създал. За тълкуването им са необходими контекст и подходяща методика за съхранение и проследимост.</p>
+                </div>
+            </section>
+            <section id="validacion" aria-labelledby="ivb-verification-title">
+                <h2 id="ivb-verification-title">Техническо състояние на Beta 3</h2>
+                <p>Техническото валидиране на софтуера е документирано в отчетите за разработката на проекта. Наличността им зависи от версията и обхвата на всяко изпитване.</p>
+                <h3>Среда и ограничения</h3>
+                <p>Графичното заснемане е изпитано под Linux с X11 и съвместима версия на Chromium. Преносимостта на досието позволява проверка на независима инсталация. Това не означава, че са валидирани всички операционни системи, браузъри, мрежови условия или начини на съхранение. Статусът на Beta 3 не представлява нормативно сертифициране или декларация за правна допустимост, съответствие с eIDAS или квалифициран статут на подписа или на органа за издаване на времеви печати (TSA).</p>
+                <h3>Документация и код</h3>
+                <p>Документацията на проекта обхваща архитектурата, заснемането, конфигурацията, форматите, Ingesta, подписването и валидирането на времевите печати. В хранилището ще намерите указанията и зависимостите за всяка налична версия.</p>
+                <p><a href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="GigaVeritas Digital Data Suite · GitHub">GigaVeritas Digital Data Suite · GitHub ↗</a></p>
+                <p class="ivb-refnote">Технически източници — документация и отчети за разработката на проекта.</p>
+            </section>
+        </main>
+ <footer class="iv-site-footer">
+  <div class="iv-site-footer-inner">
+    <span class="iv-site-identity">IceVeritas · OSINT и цифрови доказателства</span>
+    <nav class="iv-site-links" aria-label="Канали за връзка">
+      <a href="./index.html" hreflang="bg" title="Начало">Начало</a>
+      <a href="mailto:iv@icedux.com" title="Електронна поща · iv@icedux.com">iv@icedux.com</a>
+      <a href="https://wa.me/33605610689" target="_blank" rel="noopener noreferrer" title="WhatsApp">WhatsApp</a>
+      <a href="https://x.com/ElGranTablero" target="_blank" rel="noopener noreferrer" title="X">X</a>
+      <a href="https://www.facebook.com/web2pal/" target="_blank" rel="noopener noreferrer" title="Facebook">Facebook</a>
+      <a href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="Хранилище в GitHub">GitHub</a>
+    </nav>
+  </div>
+</footer>
+    </body>
+</html>

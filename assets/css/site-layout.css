@@ -55,9 +55,26 @@
   }
 
   .iv-site-page .iv-site-header,
-  .iv-site-page .iv-site-header .ice-veritas-logo,
   .iv-site-page .iv-site-footer {
     font-family: var(--iv-page-mono);
+  }
+
+  /* Identidad común del encabezado, independiente de la fuente de la página. */
+  body.iv-site-page .iv-site-bar a.ice-veritas-logo {
+    font-family: var(--iv-font-mono, var(--iv-page-mono));
+    font-weight: 400;
+    color: var(--iv-text, #fff);
+    padding-inline: 1.5rem;
+    margin-block: 0;
+    flex-wrap: nowrap;
+    text-decoration: none;
+  }
+
+  .iv-site-page .iv-site-bar .ice-veritas-logo img {
+    width: 46px;
+    height: 46px;
+    flex: none;
+    object-fit: contain;
   }
 
   .iv-site-page h1.iv-site-title {
@@ -117,5 +134,37 @@
     --iv-title-size: clamp(1.375rem, 6vw, 1.75rem);
     --iv-title-spacing: .02em;
     --iv-title-leading: 1.25;
+  }
+}
+
+/* La fila de navegación se ajusta al ancho disponible, incluidos los anexos. */
+.iv-site-page .iv-site-bar.iv-common-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+}
+
+.iv-common-header > .iv-header-tools {
+  margin-inline-start: auto;
+}
+
+.iv-site-header > .iv-site-container.iv-annex-bar {
+  width: min(91%, 1140px);
+  max-width: none;
+}
+
+.cassandra-page:has(.iv-common-header) .cs-columns > * {
+  min-inline-size: 0;
+}
+
+.cassandra-page:has(.iv-common-header) .table-responsive {
+  position: relative;
+  max-inline-size: 100%;
+}
+
+@media (max-width: 575.98px) {
+  .iv-common-header > .iv-header-tools {
+    margin-inline-start: 0;
   }
 }

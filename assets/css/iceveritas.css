@@ -152,6 +152,9 @@
  letter-spacing: 0.04em;
  font-size: 1.25rem;
 }
+:where(.iv-home) p.iv-subtitle {
+ line-height: 1.2;
+}
 .iv-title {
  font-family: var(--iv-font-mono) !important;
  font-weight: 600;
@@ -1461,7 +1464,8 @@ body.cassandra-page {
   gap: clamp(1.75rem, 4vw, 4rem);
 }
 
-#iv-browser .iv-projects h2 {
+#iv-browser .iv-projects h2,
+.iv-home #iv-browser .iv-projects h3 {
   display: block;
   font: 600 clamp(1.2rem, 2.4vw, 1.8rem)/1.3 var(--iv-mono);
   letter-spacing: -.025em;
@@ -1482,4 +1486,45 @@ body.cassandra-page {
     border-block-start: 1px solid #c8d3dd;
     padding-block-start: 1.75rem;
   }
+}
+
+/* Texto de los bloques documentales sobre fondos claros. */
+.cassandra-page:has(.iv-common-header) :is(.iv-site-main, .cs-status-grid) {
+  --cs-text: #0c1433;
+  --cs-muted: #0c1433;
+  --cs-teal: #132b30;
+  --cs-alert: #402500;
+}
+
+.cassandra-page:has(.iv-common-header) .iv-site-main :is(.cs-card, .cs-note) code {
+  color: #402500;
+}
+
+.cassandra-page:has(.iv-common-header) .iv-site-main .text-danger {
+  --bs-danger-rgb: 64, 37, 0;
+}
+
+.cassandra-page:has(.iv-common-header) .cs-textlink {
+  color: #132b30;
+}
+
+.cassandra-page:has(.iv-common-header) .cs-note {
+  color: #0c1433;
+}
+
+.cassandra-page .cs-header:has(.iv-common-header) {
+  --cs-cyan-soft: #b5fcfe;
+}
+
+.cassandra-page .iv-common-header .ice-veritas-logo {
+  background-color: #162541;
+}
+
+.cassandra-page .cs-header:has(.iv-common-header) :is(.cs-intro, .cs-hero-kpi span),
+.cassandra-page:has(.iv-common-header) .cs-dark-stat span {
+  color: #eef5ff;
+}
+
+.cassandra-page .cs-header:has(.iv-common-header) .cs-hero-kpi-alert strong {
+  color: #fff0b5;
 }

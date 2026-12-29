@@ -1,15 +1,15 @@
 :root {
     --navy: #142b45;
     --navy-dark: #0B1030;
-    --accent: #0077b6;
-    --human: #0f766e;
+    --accent: #132b30;
+    --human: #103139;
     --human-bg: #f0fdfa;
-    --auto: #b45309;
+    --auto: #402500;
     --auto-bg: #fffbeb;
     --border: #d8e1eb;
     --bg-soft: #f4f7fa;
     --text: #1e293b;
-    --muted: #526277;
+    --muted: #142b45;
   }
   * { box-sizing: border-box; }
   body {

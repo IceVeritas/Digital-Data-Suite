@@ -44,6 +44,95 @@
   fill: currentColor;
 }
 
+/* Navegación común del encabezado. */
+.iv-header-tools,
+.iv-header-tools .iv-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+}
+
+.iv-header-tools {
+  gap: .25rem .75rem;
+  max-inline-size: 100%;
+}
+
+.iv-common-header .iv-header-tools :is(.iv-languages a, .iv-home-link),
+.iv-common-header > a.iv-cassandra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  min-block-size: 44px;
+  padding-inline: .5rem;
+  text-decoration: none;
+}
+
+.iv-header-tools .iv-languages a {
+  min-inline-size: 36px;
+  border-radius: .3rem;
+}
+
+.iv-common-header .iv-header-tools .iv-languages a[aria-current="page"] {
+  color: #0b1030;
+  background-color: #a0f4fc;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.iv-common-header .iv-header-tools .iv-home-link {
+  white-space: nowrap;
+}
+
+.iv-common-header > a.iv-cassandra {
+  display: block;
+  padding: .5rem .85rem;
+  border: 1px solid #70829f;
+  border-radius: .3rem;
+}
+
+.iv-cassandra small {
+  display: block;
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+.iv-common-header :is(.iv-home-link, .iv-languages a, .iv-cassandra):hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.iv-common-header a:focus-visible,
+.iv-home .iv-site-header a:focus-visible,
+.iv-home .iv-site-footer a:focus-visible {
+  outline: 3px solid #a0f4fc;
+  outline-offset: 3px;
+}
+
+.iv-skip {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: .5rem;
+  inset-inline-start: .5rem;
+  padding: .75rem;
+  color: #0b1030;
+  background: #a0f4fc;
+}
+
+.iv-skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.iv-skip:focus-visible {
+  outline: 3px solid #0b1030;
+  outline-offset: 3px;
+}
+
 .iv-annex-header,
 .iv-site-footer {
   color: #d3deec;

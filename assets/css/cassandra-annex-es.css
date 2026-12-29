@@ -80,8 +80,8 @@
       text-transform: uppercase;
       letter-spacing: .04em;
     }
-    .cassandra-page .cs-badge-hum { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
-    .cassandra-page .cs-badge-auto { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .cassandra-page .cs-badge-hum { background: #ccfbf1; color: #132b30; border: 1px solid #5eead4; }
+    .cassandra-page .cs-badge-auto { background: #e0f2fe; color: #0c1433; border: 1px solid #7dd3fc; }
     /* Cabecera de navegación */
     .cassandra-page .cs-header { color: #eef5ff; background: var(--cs-navy); border-bottom: 1px solid #293451; }
     .cassandra-page .cs-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem 1.5rem; flex-wrap: wrap; margin-bottom: 0; }
