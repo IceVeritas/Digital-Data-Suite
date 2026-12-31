@@ -29,15 +29,13 @@
         <link rel="alternate" hreflang="fr" href="https://icedux.com/fr/">
         <link rel="alternate" hreflang="x-default" href="https://icedux.com/">
         <link rel="canonical" href="https://icedux.com/fr/">
-        <link href="../assets/css/bootstrap.css" rel="stylesheet">
-        <link href="../assets/css/iceveritas.css" rel="stylesheet">
+        <link rel="stylesheet" href="../assets/css/bootstrap.css">
+        <link rel="stylesheet" href="../assets/css/iceveritas.css">
+        <link rel="stylesheet" href="../assets/css/components.css">
         <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
         <link rel="manifest" href="../site.webmanifest">
-        <link rel="stylesheet" href="../assets/css/iv-browser.css">
-        <link rel="stylesheet" href="../assets/css/site-contact.css">
-        <link rel="stylesheet" href="../assets/css/site-layout.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
@@ -77,70 +75,82 @@
             </div>
         </header>
         <main tabindex="-1" id="iv-browser" aria-labelledby="ivb-title" class="iv-site-main">
-            <div class="ivb-wrap iv-site-main-inner">
-                <div class="ivb-intro">
-                    <section aria-labelledby="ivb-title">
-                        <h2 id="ivb-title"><img src="../assets/img/logo/iceveritas_isotipo_transparente_92_92.png" width="64" height="64" alt="">IV Browser</h2>
-                        <p class="ivb-lead">Capturez une page web et conservez une trace que vous pourrez vérifier ultérieurement.</p>
+            <div class="container iv-main-content">
+                <div class="row g-4 align-items-center iv-section">
+                    <section class="col-12 col-lg-6 iv-prose" aria-labelledby="ivb-title">
+                        <h2 class="iv-content-title" id="ivb-title"><img src="../assets/img/logo/iceveritas_isotipo_transparente_92_92.png" width="64" height="64" alt="">IV Browser</h2>
+                        <p class="iv-lead">Capturez une page web et conservez une trace que vous pourrez vérifier ultérieurement.</p>
                         <p class="ivb-summary">IV Browser est une application de bureau qui regroupe la capture, l’URL d’origine et les données de la session dans un dossier numérique. Si la page change ou disparaît, vous pouvez vérifier que les fichiers enregistrés sont toujours intacts.</p>
-                        <div class="ivb-links">
-                            <a class="ivb-git" href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="Voir sur GitHub">Voir sur GitHub <span aria-hidden="true">↗</span></a>
+                        <div class="iv-actions">
+                            <a class="iv-action" href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="Voir sur GitHub">Voir sur GitHub <span aria-hidden="true">↗</span></a>
                             <a href="#ivb-proceso" title="Fonctionnement">Fonctionnement <span aria-hidden="true">↓</span></a>
                         </div>
                     </section>
-                    <section class="ivb-lab" aria-labelledby="ivb-demo">
-                        <h2 id="ivb-demo">Contrôle d’intégrité · SHA-256</h2>
-                        <p id="ivb-hint">Modifiez une lettre ou un chiffre du texte d’exemple et observez comment son empreinte numérique change.</p>
-                        <input id="ivb-text" type="text" aria-label="Texte d’exemple" aria-describedby="ivb-hint" value="La date limite est le 15 mai." maxlength="160" autocomplete="off" spellcheck="false" readonly>
-                        <div class="ivb-graph" aria-hidden="true" hidden></div>
-                        <code class="ivb-hash" aria-label="Empreinte SHA-256"><span>eed56d82126ceb35362213438c61ad9e</span><span>b2fe5cbefb58aee5d5035a99834b3f78</span></code>
-                        <div class="ivb-tools">
-                            <span class="ivb-state" role="status">Empreinte d’origine</span>
-                            <button type="button" hidden>Modifier un chiffre</button>
+                    <section class="col-12 col-lg-6" aria-labelledby="ivb-demo">
+                        <div class="ivb-lab iv-panel">
+                            <h2 id="ivb-demo">Contrôle d’intégrité · SHA-256</h2>
+                            <p id="ivb-hint">Modifiez une lettre ou un chiffre du texte d’exemple et observez comment son empreinte numérique change.</p>
+                            <input id="ivb-text" type="text" aria-label="Texte d’exemple" aria-describedby="ivb-hint" value="La date limite est le 15 mai." maxlength="160" autocomplete="off" spellcheck="false" readonly>
+                            <div class="ivb-graph" aria-hidden="true" hidden></div>
+                            <code class="ivb-hash" aria-label="Empreinte SHA-256"><span>eed56d82126ceb35362213438c61ad9e</span><span>b2fe5cbefb58aee5d5035a99834b3f78</span></code>
+                            <div class="ivb-tools">
+                                <span class="ivb-state" role="status">Empreinte d’origine</span>
+                                <button type="button" hidden>Modifier un chiffre</button>
+                            </div>
+                            <noscript>Activez JavaScript pour modifier l’exemple.</noscript>
                         </div>
-                        <noscript>Activez JavaScript pour modifier l’exemple.</noscript>
                     </section>
                 </div>
-                <section class="ivb-work" id="ivb-proceso" aria-labelledby="ivb-steps">
-                    <h2 class="iv-doc mb-4" id="ivb-steps">Documenter → Enregistrer → Préserver</h2>
-                    <div class="ivb-flow">
-                        <section>
-                            <h3>Capture de la page web</h3>
-                            <p>Enregistrez le contenu que vous examinez avec l’adresse de la page et la date de capture.</p>
+                <section class="iv-section iv-panel" id="ivb-proceso" aria-labelledby="ivb-steps">
+                    <h2 class="iv-section-title" id="ivb-steps">Documenter → Enregistrer → Préserver</h2>
+                    <div class="row g-4">
+                        <section class="col-12 col-md-4">
+                            <div class="iv-step iv-prose">
+                                <h3>Capture de la page web</h3>
+                                <p>Enregistrez le contenu que vous examinez avec l’adresse de la page et la date de capture.</p>
+                            </div>
                         </section>
-                        <section>
-                            <h3>Enregistrement des fichiers</h3>
-                            <p>IV Browser calcule l’empreinte SHA-256 de chaque fichier et la consigne dans un manifeste qui permet d’identifier le fichier dans le dossier.</p>
+                        <section class="col-12 col-md-4">
+                            <div class="iv-step iv-prose">
+                                <h3>Enregistrement des fichiers</h3>
+                                <p>IV Browser calcule l’empreinte SHA-256 de chaque fichier et la consigne dans un manifeste qui permet d’identifier le fichier dans le dossier.</p>
+                            </div>
                         </section>
-                        <section>
-                            <h3>Vérification ultérieure</h3>
-                            <p>Recalculez les empreintes et comparez-les à celles du manifeste d’origine pour repérer les fichiers modifiés.</p>
+                        <section class="col-12 col-md-4">
+                            <div class="iv-step iv-prose">
+                                <h3>Vérification ultérieure</h3>
+                                <p>Recalculez les empreintes et comparez-les à celles du manifeste d’origine pour repérer les fichiers modifiés.</p>
+                            </div>
                         </section>
                     </div>
-                    <details>
+                    <details class="iv-disclosure iv-prose">
                         <summary>Que prouve une empreinte numérique ?</summary>
                         <p>Si l’empreinte d’un fichier correspond à celle que vous avez conservée dans un registre fiable, vous disposez d’un élément de preuve de son intégrité. Cette concordance ne suffit pas à établir qui a publié la page, à quelle date ni si son contenu était exact.</p>
                         <p>Dans cet exemple, le navigateur calcule l’empreinte du texte sur votre appareil. Chaque barre représente un chiffre hexadécimal de l’empreinte, dans l’ordre de lecture.</p>
                     </details>
                 </section>
+                <section class="iv-section" id="proyectos" aria-labelledby="proyectos-titulo">
+                    <h2 class="iv-section-title" id="proyectos-titulo">PROJETS EN COURS</h2>
+                    <div class="row g-4">
+                        <article aria-labelledby="cassandra-titulo" class="col-12 col-lg-6">
+                            <div class="iv-panel iv-prose h-100">
+                                <h3 class="mb-3" id="cassandra-titulo" lang="en">PROJECT CASSANDRA</h3>
+                                <p>Cette initiative indépendante associe recherche et participation citoyenne pour renforcer la sécurité routière dans le transport professionnel par route.</p>
+                                <p class="mt-3">Le projet associe la recherche juridique et scientifique, les méthodes OSINT, la consultation des entreprises et les technologies de conservation et de vérification des documents pour étayer des propositions de mesures réglementaires à l’échelle européenne.</p>
+                                <div class="iv-actions"><a href="/cassandra/fr/" hreflang="fr" title="Découvrir PROJECT CASSANDRA">Découvrir PROJECT CASSANDRA</a></div>
+                            </div>
+                        </article>
+                        <article id="gobernanza" aria-labelledby="gobernanza-titulo" class="col-12 col-lg-6">
+                            <div class="iv-panel iv-prose h-100">
+                                <h3 class="mb-3" id="gobernanza-titulo">GOUVERNANCE ET MODÉRATION DES COMMENTAIRES EN LIGNE</h3>
+                                <p>Ce premier dossier à paraître porte sur la gouvernance et la modération des commentaires sur les comptes d’institutions espagnoles sur X.</p>
+                                <p class="mt-3">Les documents du dossier, leur inventaire et les éléments de vérification seront ajoutés dès qu’ils seront prêts à être publiés.</p>
+                                <div class="iv-actions"><a href="/gobernanza/" hreflang="es" title="Découvrir le projet (en espagnol)">Découvrir le projet (en espagnol)</a></div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
             </div>
-            <section class="iv-projects" id="proyectos" aria-labelledby="proyectos-titulo">
-                <h2 class="ivb-wrap iv-projects-title iv-site-main-inner" id="proyectos-titulo">PROJETS EN COURS</h2>
-                <div class="ivb-wrap iv-projects-grid iv-site-main-inner">
-                    <article aria-labelledby="cassandra-titulo">
-                        <h3 class="mb-3" id="cassandra-titulo" lang="en">PROJECT CASSANDRA</h3>
-                        <p>Cette initiative indépendante associe recherche et participation citoyenne pour renforcer la sécurité routière dans le transport professionnel par route.</p>
-                        <p class="mt-3">Le projet associe la recherche juridique et scientifique, les méthodes OSINT, la consultation des entreprises et les technologies de conservation et de vérification des documents pour étayer des propositions de mesures réglementaires à l’échelle européenne.</p>
-                        <div class="ivb-links"><a href="/cassandra/fr/" hreflang="fr" title="Découvrir PROJECT CASSANDRA">Découvrir PROJECT CASSANDRA</a></div>
-                    </article>
-                    <article id="gobernanza" aria-labelledby="gobernanza-titulo">
-                        <h3 class="mb-3" id="gobernanza-titulo">GOUVERNANCE ET MODÉRATION DES COMMENTAIRES EN LIGNE</h3>
-                        <p>Ce premier dossier à paraître porte sur la gouvernance et la modération des commentaires sur les comptes d’institutions espagnoles sur X.</p>
-                        <p class="mt-3">Les documents du dossier, leur inventaire et les éléments de vérification seront ajoutés dès qu’ils seront prêts à être publiés.</p>
-                        <div class="ivb-links"><a href="/gobernanza/" hreflang="es" title="Découvrir le projet (en espagnol)">Découvrir le projet (en espagnol)</a></div>
-                    </article>
-                </div>
-            </section>
             <script>
                 (() => {
                     const lab = document.querySelector('#iv-browser .ivb-lab');
