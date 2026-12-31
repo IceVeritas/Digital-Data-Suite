@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es" class="iv-publication">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Evidencia digital: integridad, autenticidad y valor probatorio · IceVeritas</title>
+    <meta name="description" content="Guía divulgativa independiente sobre admisibilidad, autenticidad, integridad, fuerza probatoria, veracidad, referencias temporales y marco jurídico general de la evidencia digital.">
+    <meta name="author" content="IceVeritas">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0B1030">
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="IceVeritas">
+    <meta property="og:title" content="Evidencia digital: integridad, autenticidad y valor probatorio">
+    <meta property="og:description" content="No se trata de garantizar de antemano una conclusión, sino de preservar los elementos que permitirán formularla, contrastarla o cuestionarla.">
+    <meta property="og:url" content="https://icedux.com/evidencia-digital/aspectos-juridicos.html">
+    <meta property="og:image" content="https://icedux.com/assets/img/iv-iceveritas-browser-og.png">
+    <!-- URL canónica (propuesta pendiente de aprobación) e iconos -->
+    <link rel="canonical" href="https://icedux.com/evidencia-digital/aspectos-juridicos.html">
+    <link rel="icon" type="image/x-icon" href="../assets/icons/iv_browser.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <!-- Hojas del sistema IceDux (Bootstrap 5.3.3 personalizado + site.css) -->
+    <link rel="stylesheet" href="./assets/css/bootstrap.css">
+    <link rel="stylesheet" href="./assets/css/iceveritas.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+  </head>
+  <body class="iv-site-page">
+    <a class="iv-skip" href="#contenido" title="Saltar al contenido">Saltar al contenido</a>
+
+    <header class="hero-header border-bottom border-primary border-4 iv-site-header">
+      <div class="container iv-site-container">
+        <div class="iv-site-bar iv-common-header">
+          <a href="../index.html" class="ice-veritas-logo" title="IceVeritas · Inicio">
+            <img src="../assets/img/logo/iceveritas_isotipo_transparente_92_92.png" alt="" width="46" height="46">
+            <span>IceVeritas OSINT y Software</span>
+          </a>
+          <a class="iv-cassandra" href="../cassandra/es/index.html" hreflang="es" title="PROJECT CASSANDRA · Tecnología y causa social">
+            <span lang="en">PROJECT CASSANDRA</span>
+            <small>Tecnología y causa social</small>
+          </a>
+          <div class="iv-header-tools">
+            <nav class="iv-languages" aria-label="Idioma disponible">
+              <a href="./aspectos-juridicos.html" lang="es" hreflang="es" aria-label="Español (ES)" title="Español" aria-current="page">ES</a>
+            </nav>
+            <a class="iv-home-link" href="../iv-browser.html" hreflang="es" title="Volver a IV Browser" aria-label="Volver a IV Browser"><span aria-hidden="true">←</span>&nbsp;IV Browser</a>
+            <nav class="iv-contact-icons" aria-label="Canales de contacto">
+              <a class="iv-contact-link" href="mailto:iv@icedux.com" aria-label="Correo electrónico" title="Correo electrónico · iv@icedux.com"><svg width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.3 6.5 8.7 6.4 8.7-6.4"/></g></svg></a>
+              <a class="iv-contact-link" href="https://wa.me/33605610689" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.51-1.8-1.68-2.1-.18-.3-.02-.46.13-.61.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.59-.49-.51-.68-.52h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.11 3.23 5.12 4.53.72.31 1.28.5 1.71.63.72.23 1.37.2 1.89.12.58-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35M12.03 21.8h-.004a9.96 9.96 0 0 1-5.08-1.39l-.36-.21-3.78.99 1.01-3.68-.24-.38a9.97 9.97 0 0 1-1.52-5.3c0-5.5 4.48-9.98 9.98-9.98a9.91 9.91 0 0 1 7.06 2.93 9.91 9.91 0 0 1 2.92 7.06c0 5.5-4.48 9.98-9.99 9.98M20.52 3.48A11.88 11.88 0 0 0 12.04 0C5.42 0 .04 5.38.04 12a11.94 11.94 0 0 0 1.6 6L0 24l6.16-1.62a11.98 11.98 0 0 0 5.87 1.49h.01c6.61 0 12-5.38 12-12a11.9 11.9 0 0 0-3.52-8.39"/></svg></a>
+            </nav>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-center iv-hero-grid">
+          <div class="col-12 col-lg-8">
+            <h1 id="ev-titulo" class="iv-site-title text-uppercase mb-3">Evidencia digital: integridad, autenticidad y valor probatorio</h1>
+            <p class="iv-subtitle mb-3">Guía divulgativa independiente · Preservación, verificabilidad y alcance jurídico</p>
+            <p class="iv-hero-motto">Preservar una afirmación no equivale a demostrar su veracidad.</p>
+          </div>
+          <div class="col-12 col-lg-4">
+            <aside class="iv-ref-badge" aria-label="Alcance editorial">
+              <div class="iv-ref-badge-title">Nota de alcance</div>
+              <dl>
+                <div><dt>Finalidad</dt><dd>Divulgación metodológica independiente</dd></div>
+                <div><dt>Naturaleza</dt><dd>No constituye dictamen jurídico ni certificación</dd></div>
+                <div><dt>Referencia UE</dt><dd>Reglamento (UE) n.º 910/2014 (art. 46)</dd></div>
+                <div><dt>Referencia ES</dt><dd>LEC (arts. 299, 382 y 384)</dd></div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido" tabindex="-1" aria-labelledby="ev-titulo" class="iv-site-main">
+      <div class="container iv-main-content">
+
+        <nav class="iv-toc" aria-label="Contenido de la página">
+          <a href="#relevancia">Por qué preservar</a>
+          <a href="#cinco-conceptos">Cinco conceptos</a>
+          <a href="#tiempo">El tiempo</a>
+          <a href="#ejemplo-integrado">Ejemplo integrado</a>
+          <a href="#metodologia">Metodología</a>
+          <a href="#marco-juridico">Marco jurídico</a>
+          <a href="#alcance-ivb">Alcance de IV Browser</a>
+        </nav>
+
+        <!-- 1. POR QUÉ PRESERVAR -->
+        <section id="relevancia" class="iv-section iv-panel iv-prose" aria-labelledby="rel-titulo">
+          <h2 id="rel-titulo" class="iv-section-title">Por qué una captura cotidiana puede adquirir relevancia documental</h2>
+          <p>En el momento de guardar una conversación, una publicación en redes sociales, una oferta comercial o un error en un trámite administrativo, rara vez sabemos si esa información tendrá relevancia posterior. Si con el tiempo surge una controversia, aparecen preguntas que no suelen plantearse en el instante inicial: ¿dónde se encontraba?, ¿cuándo fue obtenida?, ¿permanece inalterada?, ¿puede comprobarlo un tercero?</p>
+          <p class="mb-0">Esta guía tiene una finalidad divulgativa independiente: ayudar a comprender qué propiedades distintas intervienen al valorar un registro digital, tanto si se utiliza IV Browser como si se emplea cualquier otro método de preservación.</p>
+        </section>
+
+        <!-- 2. LOS CINCO CONCEPTOS -->
+        <section id="cinco-conceptos" class="iv-section" aria-labelledby="cinco-titulo">
+          <h2 id="cinco-titulo" class="iv-section-title">Cinco conceptos que no deben confundirse</h2>
+          <p class="mb-4">Estos conceptos están relacionados, pero responden a preguntas diferentes y no pueden reducirse a una única etiqueta de «verificado».</p>
+
+          <div class="iv-panel mb-4">
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped align-middle iv-table">
+                <caption class="visually-hidden">Distinción entre admisibilidad, autenticidad, integridad, fuerza probatoria y veracidad</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Concepto</th>
+                    <th scope="col">Pregunta principal</th>
+                    <th scope="col">Qué no demuestra por sí solo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Admisibilidad</th>
+                    <td>¿Puede incorporarse al procedimiento y ser examinado como prueba?</td>
+                    <td>Que el contenido sea cierto o concluyente.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Autenticidad</th>
+                    <td>¿Es el archivo lo que se afirma que es y puede vincularse con su origen?</td>
+                    <td>Que todas las afirmaciones contenidas en él sean verdaderas.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Integridad</th>
+                    <td>¿Se mantiene sin modificaciones respecto de una referencia fiable?</td>
+                    <td>Que esa referencia corresponda a un contenido auténtico o lícito.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Fuerza probatoria</th>
+                    <td>¿En qué medida contribuye a acreditar un hecho concreto junto al resto de pruebas?</td>
+                    <td>Que baste para acreditar cualquier otro hecho distinto.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Veracidad</th>
+                    <td>¿Es cierto lo que se afirma o se representa?</td>
+                    <td>No se deduce automáticamente de una firma, un hash o un sello temporal.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <article class="col-12 col-md-6">
+              <div class="iv-panel iv-prose h-100">
+                <span class="iv-step-num">01</span>
+                <h3 class="mb-2">Admisibilidad como prueba</h3>
+                <p class="mb-0">Conviene separar dos momentos: que un documento sea considerado apto para ser examinado y que, una vez examinado, resulte convincente. La ausencia de servicios de confianza cualificados no implica automáticamente que un archivo no pueda aportarse como prueba, pero tampoco permite prometer su admisión judicial.</p>
+              </div>
+            </article>
+            <article class="col-12 col-md-6">
+              <div class="iv-panel iv-prose h-100">
+                <span class="iv-step-num">02</span>
+                <h3 class="mb-2">Autenticidad</h3>
+                <p class="mb-0">La autenticidad del archivo generado no equivale automáticamente a la autenticidad del contenido remoto. Una firma digital válida vincula un manifiesto con una clave de firma, pero no identifica por sí sola al autor original de una publicación ni descarta suplantaciones previas.</p>
+              </div>
+            </article>
+            <article class="col-12 col-md-6">
+              <div class="iv-panel iv-prose h-100">
+                <span class="iv-step-num">03</span>
+                <h3 class="mb-2">Integridad</h3>
+                <p class="mb-0">SHA-256 responde si los bytes coinciden con una referencia fiable. Si una imagen se manipuló antes del cálculo inicial, su huella seguirá coincidiendo después. Además, sustituir archivo y huella guardados juntos podría pasar inadvertido sin referencias protegidas o externas.</p>
+              </div>
+            </article>
+            <article class="col-12 col-md-6">
+              <div class="iv-panel iv-prose h-100">
+                <span class="iv-step-num">04</span>
+                <h3 class="mb-2">Fuerza probatoria</h3>
+                <p class="mb-0">No es una propiedad matemática ni crece automáticamente por acumular hashes o sellos. Depende de la pertinencia respecto del hecho debatido, la fiabilidad de la fuente, la coherencia entre registros, corroboraciones independientes y la posibilidad de impugnar y repetir comprobaciones.</p>
+              </div>
+            </article>
+            <article class="col-12">
+              <div class="iv-panel iv-prose">
+                <span class="iv-step-num">05</span>
+                <h3 class="mb-2">Veracidad del contenido</h3>
+                <p class="mb-0">Una noticia falsa o una declaración inexacta puede conservarse con absoluta integridad, firma válida y sello temporal verificable. Documentar que una afirmación apareció publicada y demostrar que lo afirmado ocurrió realmente son dos tareas diferentes que requieren fuentes distintas.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. TIEMPO -->
+        <section id="tiempo" class="iv-section iv-panel iv-prose" aria-labelledby="tiempo-titulo">
+          <h2 id="tiempo-titulo" class="iv-section-title">Una sexta cuestión transversal: el tiempo</h2>
+          <p>Las distintas marcas temporales que rodean a una evidencia digital no son intercambiables. Debemos distinguir entre:</p>
+          <ol>
+            <li>La hora indicada por el reloj local del equipo desde el que se realizó la captura.</li>
+            <li>El instante de publicación declarado por la propia página web.</li>
+            <li>El momento en que se registra o preserva el expediente.</li>
+            <li>El instante atestiguado por un sello temporal externo validado.</li>
+            <li>El momento real en que ocurrió el hecho descrito por la información.</li>
+          </ol>
+          <div class="iv-callout">
+            <p class="mb-0">Un sello <strong>RFC 3161</strong> validado vincula una huella con un instante atestiguado por el servicio de sellado, pero no demuestra por sí solo cuándo se capturó la pantalla ni cuándo sucedió el hecho representado. <strong>OpenTimestamps</strong> aporta una referencia complementaria cuando el anclaje se verifica adecuadamente; una prueba pendiente aún no equivale a una confirmación en cadena.</p>
+          </div>
+        </section>
+
+        <!-- 4. EJEMPLO INTEGRADO -->
+        <section id="ejemplo-integrado" class="iv-section iv-panel" aria-labelledby="ej-titulo">
+          <h2 id="ej-titulo" class="iv-section-title">Ejemplo integrado: una publicación que desaparece</h2>
+          <p class="mb-3">Si una publicación institucional se modifica o elimina días después de haberla documentado por precaución, cada elemento del conjunto ayuda a responder a una pregunta distinta:</p>
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle iv-table">
+              <caption class="visually-hidden">Correspondencia entre preguntas documentales y archivos de un expediente</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Pregunta</th>
+                  <th scope="col">Elementos que podrían ayudar a responderla</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>¿Qué información se veía?</td><td>La imagen PNG.</td></tr>
+                <tr><td>¿Qué contenido adicional pudo conservar el navegador?</td><td>El archivo MHTML, dentro de sus límites.</td></tr>
+                <tr><td>¿Qué URL, modalidad y datos técnicos quedaron registrados?</td><td>Los archivos JSON y TXT.</td></tr>
+                <tr><td>¿Se conservan los mismos archivos desde una referencia de integridad?</td><td>Las huellas SHA-256 y los manifiestos debidamente protegidos.</td></tr>
+                <tr><td>¿Qué operaciones se realizaron durante la preservación?</td><td>Los registros de custodia y el manifiesto de Ingesta.</td></tr>
+                <tr><td>¿Existe una referencia temporal externa comprobable?</td><td>El sello temporal y pruebas complementarias, si se generaron y validaron.</td></tr>
+                <tr><td>¿La información procedía realmente de la institución?</td><td>El examen del contexto técnico, la fuente y corroboraciones independientes.</td></tr>
+                <tr><td>¿Era verdadera la información publicada?</td><td>Una investigación adicional y fuentes pertinentes al hecho afirmado.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. METODOLOGÍA -->
+        <section id="metodologia" class="iv-section iv-panel" aria-labelledby="met-titulo">
+          <h2 id="met-titulo" class="iv-section-title">Metodología prudente en cinco etapas</h2>
+          <div class="row g-3">
+            <div class="col-12 col-md-4 col-lg"><div class="iv-step iv-prose"><span class="iv-step-num">1</span><h3 class="h6 fw-bold">Documentar</h3><p class="mb-0">Conservar lo observado y el contexto disponible.</p></div></div>
+            <div class="col-12 col-md-4 col-lg"><div class="iv-step iv-prose"><span class="iv-step-num">2</span><h3 class="h6 fw-bold">Registrar</h3><p class="mb-0">Separar observaciones, archivos y operaciones de las interpretaciones.</p></div></div>
+            <div class="col-12 col-md-4 col-lg"><div class="iv-step iv-prose"><span class="iv-step-num">3</span><h3 class="h6 fw-bold">Preservar</h3><p class="mb-0">Proteger originales y referencias de integridad fiables.</p></div></div>
+            <div class="col-12 col-md-6 col-lg"><div class="iv-step iv-prose"><span class="iv-step-num">4</span><h3 class="h6 fw-bold">Verificar</h3><p class="mb-0">Repetir comprobaciones y reconocer sus límites.</p></div></div>
+            <div class="col-12 col-md-6 col-lg"><div class="iv-step iv-prose"><span class="iv-step-num">5</span><h3 class="h6 fw-bold">Interpretar</h3><p class="mb-0">Contrastar con otras evidencias antes de concluir.</p></div></div>
+          </div>
+        </section>
+
+        <!-- 6. MARCO JURÍDICO -->
+        <section id="marco-juridico" class="iv-section iv-panel iv-prose" aria-labelledby="jur-titulo">
+          <h2 id="jur-titulo" class="iv-section-title">Breve fundamento jurídico general</h2>
+          <p>La aportación de documentación electrónica no depende exclusivamente de que la herramienta utilizada sea un servicio de confianza cualificado.</p>
+          <ul>
+            <li><strong>Unión Europea — Reglamento (UE) n.º 910/2014 (eIDAS):</strong> el artículo 46 establece que no se negarán efectos jurídicos ni admisibilidad como prueba a un documento electrónico por el mero hecho de estar en formato electrónico. <a href="https://eur-lex.europa.eu/eli/reg/2014/910/" target="_blank" rel="noopener noreferrer">Texto consolidado en EUR-Lex <span aria-hidden="true">↗</span></a>.</li>
+            <li><strong>España — Ley 1/2000, de Enjuiciamiento Civil (LEC):</strong> los artículos 299, 382 y 384 contemplan medios de reproducción de imágenes e instrumentos de archivo y reproducción de datos dentro de las condiciones procesales aplicables. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-323#a299" target="_blank" rel="noopener noreferrer">Consultar en el BOE <span aria-hidden="true">↗</span></a>.</li>
+          </ul>
+          <p class="mb-0">Estas referencias ilustran únicamente el principio general: no convierten automáticamente un archivo digital en admisible ni suficiente, ni resultan trasladables de forma idéntica a otras jurisdicciones o procedimientos. La adquisición y preservación deben realizarse siempre dentro de los límites legales, éticos y de privacidad aplicables.</p>
+        </section>
+
+        <!-- 7. ALCANCE DE IV BROWSER Y CIERRE -->
+        <section id="alcance-ivb" class="iv-section iv-panel iv-prose" aria-labelledby="alc-titulo">
+          <h2 id="alc-titulo" class="iv-section-title">Alcance de IV Browser 1.4.0 Beta 3</h2>
+          <p>IV Browser 1.4.0 Beta 3 no reivindica conformidad con el Reglamento eIDAS ni la condición de servicio de confianza cualificado. Su función es conservar información y contexto que podrían perderse y facilitar que una persona distinta de quien realizó la captura pueda repetir comprobaciones técnicas y valorar qué permite o no permite deducir el expediente.</p>
+          <blockquote class="iv-quote">No se trata de garantizar de antemano una conclusión, sino de preservar los elementos que permitirán formularla, contrastarla o cuestionarla.</blockquote>
+          <div class="iv-actions">
+            <a class="iv-action" href="../iv-browser.html" hreflang="es"><span aria-hidden="true">←</span> Volver a IV Browser</a>
+            <a href="../index.html" hreflang="es">Ir a la portada de IceVeritas</a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="iv-site-footer">
+      <div class="container">
+        <span class="iv-site-identity">IceVeritas · OSINT y Evidencia Digital</span>
+        <nav class="iv-site-links" aria-label="Inicio y contacto">
+          <a href="../index.html" title="Inicio">Inicio</a>
+          <a href="mailto:iv@icedux.com" title="Correo electrónico · iv@icedux.com">iv@icedux.com</a>
+          <a href="https://wa.me/33605610689" target="_blank" rel="noopener noreferrer" title="WhatsApp">WhatsApp</a>
+          <a href="https://x.com/ElGranTablero" target="_blank" rel="noopener noreferrer" title="X">X</a>
+          <a href="https://www.facebook.com/web2pal/" target="_blank" rel="noopener noreferrer" title="Facebook">Facebook</a>
+          <a href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="Repositorio en GitHub">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
