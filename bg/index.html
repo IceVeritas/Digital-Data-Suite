@@ -29,15 +29,13 @@
         <link rel="alternate" hreflang="fr" href="https://icedux.com/fr/">
         <link rel="alternate" hreflang="x-default" href="https://icedux.com/">
         <link rel="canonical" href="https://icedux.com/bg/">
-        <link href="../assets/css/bootstrap.css" rel="stylesheet">
-        <link href="../assets/css/iceveritas.css" rel="stylesheet">
+        <link rel="stylesheet" href="../assets/css/bootstrap.css">
+        <link rel="stylesheet" href="../assets/css/iceveritas.css">
+        <link rel="stylesheet" href="../assets/css/components.css">
         <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
         <link rel="manifest" href="../site.webmanifest">
-        <link rel="stylesheet" href="../assets/css/iv-browser.css">
-        <link rel="stylesheet" href="../assets/css/site-contact.css">
-        <link rel="stylesheet" href="../assets/css/site-layout.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
@@ -75,70 +73,82 @@
             </div>
         </header>
         <main tabindex="-1" id="iv-browser" aria-labelledby="ivb-title" class="iv-site-main">
-            <div class="ivb-wrap iv-site-main-inner">
-                <div class="ivb-intro">
-                    <section aria-labelledby="ivb-title">
-                        <h2 id="ivb-title"><img src="../assets/img/logo/iceveritas_isotipo_transparente_92_92.png" width="64" height="64" alt="">IV Browser</h2>
-                        <p class="ivb-lead">Заснемете уебстраница и съхранете копие, което можете да проверите по-късно.</p>
+            <div class="container iv-main-content">
+                <div class="row g-4 align-items-center iv-section">
+                    <section class="col-12 col-lg-6 iv-prose" aria-labelledby="ivb-title">
+                        <h2 class="iv-content-title" id="ivb-title"><img src="../assets/img/logo/iceveritas_isotipo_transparente_92_92.png" width="64" height="64" alt="">IV Browser</h2>
+                        <p class="iv-lead">Заснемете уебстраница и съхранете копие, което можете да проверите по-късно.</p>
                         <p class="ivb-summary">IV Browser е настолно приложение, което обединява заснетото съдържание, URL адреса на източника и данните от сесията в цифрово досие. Ако страницата се промени или изчезне, можете да проверите дали запазените файлове са непокътнати.</p>
-                        <div class="ivb-links">
-                            <a class="ivb-git" href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="Преглед в GitHub">Преглед в GitHub <span aria-hidden="true">↗</span></a>
+                        <div class="iv-actions">
+                            <a class="iv-action" href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="Преглед в GitHub">Преглед в GitHub <span aria-hidden="true">↗</span></a>
                             <a href="#ivb-proceso" title="Как работи">Как работи <span aria-hidden="true">↓</span></a>
                         </div>
                     </section>
-                    <section class="ivb-lab" aria-labelledby="ivb-demo">
-                        <h2 id="ivb-demo">Проверка на целостта · SHA-256</h2>
-                        <p id="ivb-hint">Променете буква или цифра в примерния текст и вижте как се променя цифровият му отпечатък.</p>
-                        <input id="ivb-text" type="text" aria-label="Примерен текст" aria-describedby="ivb-hint" value="Срокът изтича на 15 май." maxlength="160" autocomplete="off" spellcheck="false" readonly>
-                        <div class="ivb-graph" aria-hidden="true" hidden></div>
-                        <code class="ivb-hash" aria-label="Хеш-стойност (SHA-256)"><span>3dd421a884a7fb55a86d8edbafcdc082</span><span>16d85aa24d54fe619eba1679c3fd2a78</span></code>
-                        <div class="ivb-tools">
-                            <span class="ivb-state" role="status">Първоначален отпечатък</span>
-                            <button type="button" hidden>Промяна на цифра</button>
+                    <section class="col-12 col-lg-6" aria-labelledby="ivb-demo">
+                        <div class="ivb-lab iv-panel">
+                            <h2 id="ivb-demo">Проверка на целостта · SHA-256</h2>
+                            <p id="ivb-hint">Променете буква или цифра в примерния текст и вижте как се променя цифровият му отпечатък.</p>
+                            <input id="ivb-text" type="text" aria-label="Примерен текст" aria-describedby="ivb-hint" value="Срокът изтича на 15 май." maxlength="160" autocomplete="off" spellcheck="false" readonly>
+                            <div class="ivb-graph" aria-hidden="true" hidden></div>
+                            <code class="ivb-hash" aria-label="Хеш-стойност (SHA-256)"><span>3dd421a884a7fb55a86d8edbafcdc082</span><span>16d85aa24d54fe619eba1679c3fd2a78</span></code>
+                            <div class="ivb-tools">
+                                <span class="ivb-state" role="status">Първоначален отпечатък</span>
+                                <button type="button" hidden>Промяна на цифра</button>
+                            </div>
+                            <noscript>Активирайте JavaScript, за да промените примера.</noscript>
                         </div>
-                        <noscript>Активирайте JavaScript, за да промените примера.</noscript>
                     </section>
                 </div>
-                <section class="ivb-work" id="ivb-proceso" aria-labelledby="ivb-steps">
-                    <h2 class="iv-doc mb-4" id="ivb-steps">Документиране → Регистриране → Съхраняване</h2>
-                    <div class="ivb-flow">
-                        <section>
-                            <h3>Заснемане на уебстраница</h3>
-                            <p>Запазете разглежданото съдържание заедно с адреса на страницата и датата на заснемане.</p>
+                <section class="iv-section iv-panel" id="ivb-proceso" aria-labelledby="ivb-steps">
+                    <h2 class="iv-section-title" id="ivb-steps">Документиране → Регистриране → Съхраняване</h2>
+                    <div class="row g-4">
+                        <section class="col-12 col-md-4">
+                            <div class="iv-step iv-prose">
+                                <h3>Заснемане на уебстраница</h3>
+                                <p>Запазете разглежданото съдържание заедно с адреса на страницата и датата на заснемане.</p>
+                            </div>
                         </section>
-                        <section>
-                            <h3>Регистриране на файлове</h3>
-                            <p>IV Browser изчислява хеша на всеки файл по SHA-256 и го вписва в манифест, чрез който файлът може да се идентифицира в досието.</p>
+                        <section class="col-12 col-md-4">
+                            <div class="iv-step iv-prose">
+                                <h3>Регистриране на файлове</h3>
+                                <p>IV Browser изчислява хеша на всеки файл по SHA-256 и го вписва в манифест, чрез който файлът може да се идентифицира в досието.</p>
+                            </div>
                         </section>
-                        <section>
-                            <h3>Последваща проверка</h3>
-                            <p>Изчислете отново отпечатъците и ги сравнете с тези в първоначалния манифест, за да установите кои файлове са променени.</p>
+                        <section class="col-12 col-md-4">
+                            <div class="iv-step iv-prose">
+                                <h3>Последваща проверка</h3>
+                                <p>Изчислете отново отпечатъците и ги сравнете с тези в първоначалния манифест, за да установите кои файлове са променени.</p>
+                            </div>
                         </section>
                     </div>
-                    <details>
+                    <details class="iv-disclosure iv-prose">
                         <summary>Какво доказва цифровият отпечатък?</summary>
                         <p>Ако отпечатъкът на даден файл съвпада с този, който сте запазили в надежден регистър, това е доказателство, че съдържанието му е непокътнато. Само по себе си съвпадението не доказва кой е публикувал страницата, кога го е направил или дали публикуваното е вярно.</p>
                         <p>В този пример браузърът изчислява отпечатъка на текста на вашето устройство. Всяка лента съответства на една шестнадесетична цифра от отпечатъка в същата последователност.</p>
                     </details>
                 </section>
+                <section class="iv-section" id="proyectos" aria-labelledby="proyectos-titulo">
+                    <h2 class="iv-section-title" id="proyectos-titulo">ТЕКУЩИ ПРОЕКТИ</h2>
+                    <div class="row g-4">
+                        <article aria-labelledby="cassandra-titulo" class="col-12 col-lg-6">
+                            <div class="iv-panel iv-prose h-100">
+                                <h3 class="mb-3" id="cassandra-titulo" lang="en">PROJECT CASSANDRA</h3>
+                                <p>Независима изследователска инициатива с гражданско участие, насочена към повишаване на пътната безопасност в професионалния автомобилен транспорт.</p>
+                                <p class="mt-3">Проектът съчетава правни и научни изследвания, методи за анализ на открити източници (OSINT), консултации с бизнеса и технологии за съхраняване и проверка на документи, за да обоснове предложения за нормативни мерки на европейско равнище.</p>
+                                <div class="iv-actions"><a href="../cassandra/bg/index.html" hreflang="bg" title="За PROJECT CASSANDRA">За PROJECT CASSANDRA</a></div>
+                            </div>
+                        </article>
+                        <article id="gobernanza" aria-labelledby="gobernanza-titulo" class="col-12 col-lg-6">
+                            <div class="iv-panel iv-prose h-100">
+                                <h3 class="mb-3" id="gobernanza-titulo">УПРАВЛЕНИЕ И МОДЕРИРАНЕ НА ОНЛАЙН КОМЕНТАРИ</h3>
+                                <p>Първото досие, предвидено за публикуване, изследва управлението и модерирането на коментарите в профилите на испански институции в X.</p>
+                                <p class="mt-3">Документацията по досието, описът и материалите за проверка ще бъдат добавени, когато са готови за публикуване.</p>
+                                <div class="iv-actions"><a href="/gobernanza/" hreflang="es" title="За проекта (на испански)">За проекта (на испански)</a></div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
             </div>
-            <section class="iv-projects" id="proyectos" aria-labelledby="proyectos-titulo">
-                <h2 class="ivb-wrap iv-projects-title iv-site-main-inner" id="proyectos-titulo">ТЕКУЩИ ПРОЕКТИ</h2>
-                <div class="ivb-wrap iv-projects-grid iv-site-main-inner">
-                    <article aria-labelledby="cassandra-titulo">
-                        <h3 class="mb-3" id="cassandra-titulo" lang="en">PROJECT CASSANDRA</h3>
-                        <p>Независима изследователска инициатива с гражданско участие, насочена към повишаване на пътната безопасност в професионалния автомобилен транспорт.</p>
-                        <p class="mt-3">Проектът съчетава правни и научни изследвания, методи за анализ на открити източници (OSINT), консултации с бизнеса и технологии за съхраняване и проверка на документи, за да обоснове предложения за нормативни мерки на европейско равнище.</p>
-                        <div class="ivb-links"><a href="../cassandra/bg/index.html" hreflang="bg" title="За PROJECT CASSANDRA">За PROJECT CASSANDRA</a></div>
-                    </article>
-                    <article id="gobernanza" aria-labelledby="gobernanza-titulo">
-                        <h3 class="mb-3" id="gobernanza-titulo">УПРАВЛЕНИЕ И МОДЕРИРАНЕ НА ОНЛАЙН КОМЕНТАРИ</h3>
-                        <p>Първото досие, предвидено за публикуване, изследва управлението и модерирането на коментарите в профилите на испански институции в X.</p>
-                        <p class="mt-3">Документацията по досието, описът и материалите за проверка ще бъдат добавени, когато са готови за публикуване.</p>
-                        <div class="ivb-links"><a href="/gobernanza/" hreflang="es" title="За проекта (на испански)">За проекта (на испански)</a></div>
-                    </article>
-                </div>
-            </section>
             <script>
                 (() => {
                     const lab = document.querySelector('#iv-browser .ivb-lab');

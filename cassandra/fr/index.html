@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="iv-cassandra-fr">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,156 +40,13 @@
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16x16.png">
-    <link href="../../assets/css/bootstrap.css" rel="stylesheet">
-    <link href="../../assets/css/iceveritas.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/bootstrap.css">
+    <link rel="stylesheet" href="../../assets/css/iceveritas.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
     <!-- Typographies du système de design IceVeritas -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-/* Estilos acotados a Project Cassandra: reutilizan las variables de assets/css/iceveritas.css sin alterar otras páginas. */
-body.cassandra-page { --cs-navy: #0b1030; --cs-navy-2: #12294a; --cs-ink: #101c38; --cs-teal: #006a72; --cs-teal-line: #007b84; --cs-cyan: var(--iv-accent, #8df9fc); --cs-cyan-soft: #a0f4fc; --cs-alert: #9a3412; --cs-alert-bg: #fff7ed; --cs-alert-border: #fdba74; --cs-warn-bar: #d97706; --cs-no-resp-bar: #1e293b; --cs-ack-bar: #64748b; --cs-auto-bar: #0284c7; --cs-hum-bar: #0d9488; --cs-hum-part-bar: #059669; --cs-text: #334155; --cs-muted: #526174; --cs-line: #d5dfe6; --cs-bg: #f8fafc; --cs-band: #e8f1f5; --cs-card-tint: #edf4f6; --cs-mono: var(--iv-font-mono, 'JetBrains Mono', Consolas, monospace); --cs-sans: var(--iv-font-primary, 'Inter', system-ui, sans-serif); margin: 0; color: var(--cs-ink); background: var(--cs-bg); font: 1rem/1.65 var(--cs-sans); text-align: left; }
-.cassandra-page * { box-sizing: border-box; }
-.cassandra-page h1, .cassandra-page h2, .cassandra-page h3, .cassandra-page h4, .cassandra-page p { text-align: left; margin: 0; color: inherit; }
-.cassandra-page p + p { margin-top: .85rem; }
-.cassandra-page .cs-skip { position: absolute; left: -9999px; top: 0; background: var(--cs-cyan); color: var(--cs-navy); padding: .6rem 1rem; font: 600 .88rem/1.4 var(--cs-mono); z-index: 1000; }
-.cassandra-page .cs-skip:focus { left: 1rem; top: 1rem; }
-.cassandra-page .cs-wrap { width: min(calc(100% - 2.5rem), 1140px); margin-inline: auto; }
-/* Anula el texto blanco global de iceveritas.css dentro del fondo claro de Cassandra */
-.cassandra-page main .table, .cassandra-page details .table { --bs-table-color: var(--cs-ink); --bs-table-bg: transparent; --bs-table-border-color: var(--cs-line); --bs-table-hover-color: var(--cs-ink); --bs-table-hover-bg: #eef4f7; --bs-table-striped-color: var(--cs-ink); --bs-table-striped-bg: #f1f5f9; color: var(--cs-ink); font-size: .92rem; margin-bottom: 0; }
-.cassandra-page main .table thead th { background: var(--cs-navy); color: #f8fafc; border-bottom: 2px solid var(--cs-cyan); font: 600 .8rem/1.35 var(--cs-mono); letter-spacing: .02em; vertical-align: middle; white-space: nowrap; }
-.cassandra-page main .table tbody td { vertical-align: middle; color: var(--cs-text); }
-.cassandra-page main .table tfoot td { background: #e2ecf0; color: var(--cs-ink); font-weight: 600; border-top: 2px solid var(--cs-navy); }
-/* Cabecera hero alineada con hero-header de iceveritas.css */
-.cassandra-page .cs-header { color: #eef5ff; background: linear-gradient(125deg, var(--cs-navy) 35%, var(--cs-navy-2) 100%); border-bottom: 4px solid #2692b4; padding: 1.5rem 0 clamp(2.4rem, 5vw, 4.4rem); }
-.cassandra-page .cs-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem 1.5rem; flex-wrap: wrap; margin-bottom: clamp(1.75rem, 3.8vw, 3.2rem); }
-.cassandra-page .cs-top-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.cassandra-page .cs-brand { margin-bottom: 0; color: #e4edf7; }
-.cassandra-page .cs-brand img { width: 42px; height: 42px; object-fit: contain; display: block; }
-.cassandra-page .cs-home { color: #c8d6e8; font: 500 .84rem/1.5 var(--cs-mono); text-decoration: none; }
-.cassandra-page .cs-lang-pill { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .6rem; border: 1px solid #425a78; border-radius: 4px; font: 600 .76rem/1.4 var(--cs-mono); color: var(--cs-cyan-soft); background: rgba(141, 249, 252, 0.08); }
-.cassandra-page .cs-kicker { font: 500 .8rem/1.5 var(--cs-mono); letter-spacing: .09em; color: var(--cs-cyan-soft); margin-bottom: .5rem; text-transform: uppercase; }
-.cassandra-page .cs-motto-line { font-size: .76rem; letter-spacing: .1em; margin-bottom: 1.15rem; color: #b7d8e8; }
-.cassandra-page .cs-header h1 { font: 600 clamp(2.45rem, 6.8vw, 4.9rem)/1.06 var(--cs-mono); letter-spacing: -.070em; color: #fff; margin: 0 0 .9rem; text-wrap: balance; }
-.cassandra-page .cs-subtitle { font: 600 clamp(1.18rem, 2.3vw, 1.65rem)/1.4 var(--cs-sans); color: #e2eef9; max-width: 790px; text-wrap: balance; }
-.cassandra-page .cs-intro { max-width: 780px; color: #c5d3e6; font-size: 1.02rem; margin-top: 1rem; text-wrap: pretty; }
-.cassandra-page .cs-nav { display: flex; flex-wrap: wrap; gap: .65rem .85rem; margin-top: 1.7rem; align-items: center; }
-.cassandra-page .cs-btn { display: inline-block; text-decoration: none; color: var(--cs-navy); background: var(--cs-cyan-soft); border: 1px solid var(--cs-cyan-soft); padding: .66rem 1rem; border-radius: 4px; font: 600 .84rem/1.45 var(--cs-mono); transition: background-color var(--iv-transition-fast), border-color var(--iv-transition-fast); }
-.cassandra-page .cs-btn:hover { background: #fff; border-color: #fff; color: var(--cs-navy); text-decoration: none; }
-.cassandra-page .cs-btn-secondary { background: transparent; color: #e3edf6; border-color: #7c95af; }
-.cassandra-page .cs-btn-secondary:hover { background: #233b58; border-color: #c3d6e8; color: #fff; }
-.cassandra-page .cs-hero-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2.2rem; padding-top: 1.45rem; border-top: 1px solid rgba(141, 249, 252, 0.25); }
-.cassandra-page .cs-hero-kpi strong { display: block; font: 700 clamp(1.5rem, 3vw, 2.2rem)/1.12 var(--cs-mono); color: #fff; letter-spacing: -.04em; }
-.cassandra-page .cs-hero-kpi.cs-hero-kpi-alert strong { color: #fde68a; }
-.cassandra-page .cs-hero-kpi span { display: block; font-size: .82rem; color: #c5d3e6; margin-top: .25rem; line-height: 1.4; }
-/* Secciones */
-.cassandra-page .cs-section { padding-block: clamp(2.4rem, 4.8vw, 4.1rem); scroll-margin-top: 1rem; }
-.cassandra-page .cs-section + .cs-section { border-top: 1px solid var(--cs-line); }
-.cassandra-page h2 { font: 700 clamp(1.55rem, 3vw, 2.2rem)/1.24 var(--cs-mono); letter-spacing: -.04em; color: var(--cs-ink); margin-bottom: .85rem; }
-.cassandra-page .cs-section-tag { display: inline-block; font: 600 .75rem/1.3 var(--cs-mono); text-transform: uppercase; letter-spacing: .07em; color: var(--cs-teal); margin-bottom: .5rem; }
-.cassandra-page .cs-section-lead { max-width: 78ch; color: var(--cs-text); margin-bottom: 1.65rem; }
-.cassandra-page .cs-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-.cassandra-page .cs-card { background: #fff; border: 1px solid var(--cs-line); border-top: 3px solid var(--cs-teal-line); border-radius: 6px; padding: clamp(1.25rem, 2.5vw, 1.9rem); min-width: 0; }
-.cassandra-page .cs-card h3 { font: 600 clamp(1.12rem, 2.1vw, 1.38rem)/1.36 var(--cs-mono); letter-spacing: -.03em; color: var(--cs-ink); margin-bottom: .75rem; text-wrap: balance; }
-.cassandra-page .cs-card p, .cassandra-page .cs-card li { color: var(--cs-text); }
-.cassandra-page .cs-card ul, .cassandra-page .cs-card ol { padding-left: 1.25rem; margin: .9rem 0 0; }
-.cassandra-page .cs-card li { margin: .45rem 0; padding-left: .15rem; }
-.cassandra-page .cs-card li::marker { color: var(--cs-teal); font-weight: 600; }
-.cassandra-page .cs-card-label { display: inline-block; font: 600 .74rem/1.2 var(--cs-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cs-teal); background: #e6f4f5; border: 1px solid #b8dcdf; border-radius: 4px; padding: .25rem .5rem; margin-bottom: .75rem; }
-/* Bloque de 6 elementos del marco europeo común */
-.cassandra-page .cs-elements-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin-top: 1.35rem; }
-.cassandra-page .cs-element { background: #fff; border: 1px solid var(--cs-line); border-left: 3px solid var(--cs-navy); border-radius: 4px; padding: .9rem 1rem; }
-.cassandra-page .cs-element strong { display: block; font: 700 .75rem/1.3 var(--cs-mono); color: var(--cs-teal); letter-spacing: .06em; margin-bottom: .25rem; }
-.cassandra-page .cs-element span { font-size: .92rem; color: var(--cs-text); line-height: 1.45; }
-/* Panel destacado de la consulta CP02 y cuota 94,64 % */
-.cassandra-page .cs-cp02-hero { background: var(--cs-navy); color: #f4fbff; border-radius: 8px; padding: clamp(1.35rem, 2.8vw, 2.2rem); border: 1px solid #293451; margin-bottom: 1.5rem; }
-.cassandra-page .cs-cp02-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.6rem; align-items: center; }
-.cassandra-page .cs-big-ratio { font: 700 clamp(2.8rem, 6.2vw, 4.4rem)/1.02 var(--cs-mono); letter-spacing: -.06em; color: #fde68a; margin-bottom: .35rem; }
-.cassandra-page .cs-big-ratio-title { font: 600 1.14rem/1.4 var(--cs-sans); color: #fff; margin-bottom: .45rem; }
-.cassandra-page .cs-big-ratio-sub { font-size: .94rem; color: #cbd5e1; max-width: 58ch; }
-.cassandra-page .cs-cp02-substats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
-.cassandra-page .cs-dark-stat { background: rgba(255, 255, 255, 0.05); border: 1px solid #33425f; border-radius: 6px; padding: .9rem 1rem; }
-.cassandra-page .cs-dark-stat strong { display: block; font: 700 clamp(1.4rem, 2.6vw, 1.95rem)/1.12 var(--cs-mono); color: var(--cs-cyan-soft); }
-.cassandra-page .cs-dark-stat span { display: block; font-size: .82rem; color: #cbd5e1; margin-top: .25rem; line-height: 1.4; }
-/* Barra segmentada accesible (n = 56) */
-.cassandra-page .cs-dist-wrap { margin-top: 1.55rem; padding-top: 1.25rem; border-top: 1px solid #2d3d5c; }
-.cassandra-page .cs-dist-caption { font: 600 .8rem/1.4 var(--cs-mono); color: #e2e8f0; margin-bottom: .65rem; letter-spacing: .02em; }
-.cassandra-page .cs-stacked-bar { display: flex; width: 100%; height: 28px; border-radius: 4px; overflow: hidden; background: #0f172a; border: 1px solid #475569; }
-.cassandra-page .cs-seg { height: 100%; display: block; }
-.cassandra-page .cs-seg-none { background: #475569; }
-.cassandra-page .cs-seg-ack { background: #94a3b8; }
-.cassandra-page .cs-seg-auto { background: #38bdf8; }
-.cassandra-page .cs-seg-hum { background: #2dd4bf; }
-.cassandra-page .cs-seg-part { background: #4ade80; }
-.cassandra-page .cs-legend { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; margin-top: .85rem; list-style: none; padding: 0; font-size: .82rem; color: #dbeafe; }
-.cassandra-page .cs-legend li { display: inline-flex; align-items: center; gap: .45rem; }
-.cassandra-page .cs-swatch { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
-.cassandra-page .cs-dist-equation { font: 500 .8rem/1.5 var(--cs-mono); color: #fde68a; margin-top: .75rem; }
-/* Nota cautelar */
-.cassandra-page .cs-caution { background: var(--cs-alert-bg); border: 1px solid var(--cs-alert-border); border-left: 4px solid var(--cs-warn-bar); border-radius: 4px; padding: 1rem 1.2rem; margin-top: 1.35rem; font-size: .92rem; color: #431407; }
-.cassandra-page .cs-caution strong { color: var(--cs-alert); }
-/* Desplegables accesibles */
-.cassandra-page details.cs-details { background: #fff; border: 1px solid var(--cs-line); border-radius: 6px; margin-top: 1.2rem; padding: .2rem 1.25rem; }
-.cassandra-page details.cs-details summary { cursor: pointer; font: 600 .94rem/1.5 var(--cs-mono); color: var(--cs-ink); padding: .85rem 0; list-style: list-item; }
-.cassandra-page details.cs-details summary:hover { color: var(--cs-teal); }
-.cassandra-page details.cs-details .cs-details-body { padding: .4rem 0 1.25rem; border-top: 1px solid var(--cs-line); }
-/* Mini barras en tablas de países y fechas */
-.cassandra-page .cs-bar-cell { width: 110px; min-width: 72px; }
-.cassandra-page .cs-mini-bar { display: block; height: 8px; border-radius: 2px; background: var(--cs-teal-line); }
-/* Tarjetas de evidencia y NIK */
-.cassandra-page .cs-evidence { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
-.cassandra-page .cs-audit { background: var(--cs-card-tint); border: 1px solid var(--cs-line); border-top: 3px solid var(--cs-navy); border-radius: 6px; padding: clamp(1.25rem, 2.5vw, 1.85rem); }
-.cassandra-page .cs-audit h3, .cassandra-page .cs-market h3 { font: 600 1.16rem/1.38 var(--cs-mono); color: var(--cs-ink); margin-bottom: .75rem; }
-.cassandra-page .cs-big-figure { display: block; font: 700 clamp(1.9rem, 4.5vw, 2.9rem)/1.08 var(--cs-mono); color: var(--cs-teal); letter-spacing: -.05em; margin: .65rem 0 .3rem; }
-.cassandra-page .cs-stats-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.1rem; padding-block: .95rem; border-block: 1px solid var(--cs-line); }
-.cassandra-page .cs-stat-mini strong { display: block; font: 700 clamp(1.2rem, 2.4vw, 1.55rem)/1.18 var(--cs-mono); color: var(--cs-ink); }
-.cassandra-page .cs-stat-mini span { display: block; font-size: .8rem; color: var(--cs-muted); line-height: 1.4; margin-top: .2rem; }
-.cassandra-page .cs-note { font-size: .85rem; color: var(--cs-muted); line-height: 1.55; }
-.cassandra-page .cs-source { font-size: .85rem; margin-top: .95rem; }
-.cassandra-page .cs-nik-split { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: .75rem; }
-.cassandra-page .cs-nik-box { background: #fff; border: 1px solid #c6d7df; border-radius: 5px; padding: 1rem 1.1rem; }
-.cassandra-page .cs-nik-tag { font: 600 .74rem/1.3 var(--cs-mono); color: var(--cs-navy); text-transform: uppercase; letter-spacing: .05em; }
-.cassandra-page .cs-textlink { color: var(--cs-teal); font-weight: 600; text-underline-offset: .22em; }
-/* Garantías */
-.cassandra-page .cs-guardrails { border-left: 4px solid var(--cs-teal-line); background: #fff; border-top: 1px solid var(--cs-line); border-right: 1px solid var(--cs-line); border-bottom: 1px solid var(--cs-line); border-radius: 0 6px 6px 0; padding: 1.25rem 1.5rem; max-width: 92ch; color: var(--cs-text); }
-.cassandra-page .cs-guardrails p + p { margin-top: .75rem; }
-/* Banda de estado PETI */
-.cassandra-page .cs-status { background: var(--cs-band); border-top: 1px solid var(--cs-line); }
-.cassandra-page .cs-status-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.3rem, 3.8vw, 3rem); align-items: start; }
-.cassandra-page .cs-status-note { font: 600 .8rem/1.5 var(--cs-mono); color: var(--cs-teal); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5rem; }
-.cassandra-page .cs-status-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #bfd2dc; }
-.cassandra-page .cs-status-list li { border-bottom: 1px solid #bfd2dc; padding: .82rem 0; display: flex; justify-content: space-between; gap: 1rem; font-size: .92rem; color: var(--cs-ink); }
-.cassandra-page .cs-status-list span { color: var(--cs-teal); font: 600 .8rem/1.4 var(--cs-mono); text-align: right; flex-shrink: 0; }
-.cassandra-page .cs-refs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1.4rem; padding-left: 1.2rem; margin: 0; font-size: .88rem; }
-.cassandra-page .cs-refs-list li { color: var(--cs-text); }
-/* Footer */
-.cassandra-page .cs-footer { background: var(--cs-navy); color: #c5d3e6; padding: 1.5rem 0; font: 500 .82rem/1.65 var(--cs-mono); border-top: 1px solid var(--iv-border, #293451); }
-.cassandra-page .cs-footer .cs-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.cassandra-page .cs-footer a { color: #e4edf7; text-decoration: none; }
-.cassandra-page a:focus-visible, .cassandra-page summary:focus-visible { outline: 3px solid #1baacc; outline-offset: 3px; }
-.cassandra-page a:hover { text-decoration: underline; text-underline-offset: .2em; }
-@media (max-width: 991.98px) {
-  .cassandra-page .cs-hero-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cassandra-page .cs-elements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cassandra-page .cs-cp02-grid, .cassandra-page .cs-evidence, .cassandra-page .cs-status-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 767.98px) {
-  .cassandra-page .cs-columns, .cassandra-page .cs-refs-list { grid-template-columns: 1fr; }
-  .cassandra-page .cs-wrap { width: min(calc(100% - 2rem), 680px); }
-  .cassandra-page .cs-elements-grid { grid-template-columns: 1fr; }
-  .cassandra-page .cs-stats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
-}
-@media (max-width: 480px) {
-  .cassandra-page .cs-cp02-substats { grid-template-columns: 1fr; }
-  .cassandra-page .cs-stats-3 { grid-template-columns: 1fr; }
-  .cassandra-page .cs-status-list li { flex-direction: column; gap: .25rem; }
-  .cassandra-page .cs-status-list span { text-align: left; }
-  .cassandra-page .cs-brand img { width: 34px; height: 34px; }
-  .cassandra-page .cs-bar-cell { display: none; }
-}
-    </style>
-      <link rel="stylesheet" href="../../assets/css/site-contact.css">
-    <link rel="stylesheet" href="../../assets/css/site-layout.css">
   </head>
   <body class="cassandra-page iv-site-page">
     <a class="cs-skip" href="#contenido">Aller au contenu principal</a>
@@ -248,697 +105,699 @@ body.cassandra-page { --cs-navy: #0b1030; --cs-navy-2: #12294a; --cs-ink: #101c3
         </div>
       </div>
     </header>
-    <main class="cs-wrap iv-site-main iv-site-main-inner" id="contenido">
-      <!-- 1. LES DEUX DEMANDES -->
-      <section class="cs-section" id="propuestas" aria-labelledby="propuestas-titulo">
-        <span class="cs-section-tag">Axes de l’initiative</span>
-        <h2 id="propuestas-titulo">Deux demandes distinctes. Un objectif préventif.</h2>
-        <p class="cs-section-lead">
-          L’initiative sollicite deux prises de position motivées et indépendantes de la Commission européenne — chacune accompagnée de son propre examen de nécessité, de faisabilité, de subsidiarité et de proportionnalité (art.&nbsp;5&nbsp;TUE) — afin de renforcer la prévention dans les opérations transfrontalières de transport lourd. La décision portant sur une demande peut être adoptée indépendamment de l’autre.
-        </p>
-        <div class="cs-columns">
-          <article class="cs-card">
-            <span class="cs-card-label">Demande A</span>
-            <h3>Contrôles toxicologiques des conducteurs professionnels</h3>
-            <p>
-              Évaluer la nécessité et la faisabilité d’exigences réglementaires européennes communes relatives aux contrôles toxicologiques selon quatre modalités, distinctes des examens médicaux et psychologiques généraux.
-            </p>
-            <ul>
-              <li>
-                <strong>Quatre modalités&nbsp;:</strong> accès initial à l’activité, contrôles périodiques, contrôles en présence d’indices et contrôles aléatoires sans préavis durant l’exercice professionnel.
-              </li>
-              <li>
-                <strong>Distinction stricte&nbsp;:</strong> différencier l’alcool, les autres substances psychoactives et les médicaments prescrits&nbsp;; séparer la détection d’une exposition, le diagnostic de dépendance et l’altération fonctionnelle au volant.
-              </li>
-              <li>
-                <strong>Rigueur et garanties&nbsp;:</strong> méthodes scientifiquement validées pour leur finalité, confirmation analytique, supervision indépendante, protection des données de santé, possibilité de faire analyser un contre-échantillon ou de vérifier le résultat par une contre-analyse, et réexamen des décisions.
-              </li>
-              <li>
-                <strong>Évaluation d’impact&nbsp;:</strong> comparer l’efficacité préventive, les coûts, la disponibilité des personnels et les effets en matière d’emploi pour chaque modalité.
-              </li>
-            </ul>
-          </article>
-          <article class="cs-card">
-            <span class="cs-card-label">Demande B</span>
-            <h3>Canaux de signalement ouverts au public</h3>
-            <p>
-              Évaluer la nécessité et la faisabilité d’exigences réglementaires européennes communes permettant à toute personne de signaler à une entreprise de transport des risques observés pour la sécurité routière, même sans lien professionnel ou contractuel avec elle.
-            </p>
-            <ul>
-              <li>
-                <strong>Référentiel fonctionnel circonscrit&nbsp;:</strong> la directive (UE)&nbsp;2019/1937 fournit des repères en matière de confidentialité, d’accusé de réception et de suivi, mais suppose un contexte professionnel et des domaines spécifiques (annexe, partie&nbsp;I.D.3)&nbsp;; un passager ou un usager particulier peut rester hors de son champ.
-              </li>
-              <li>
-                <strong>Accessibilité transfrontalière&nbsp;:</strong> toute personne observant un risque sur la route peut ignorer la langue de travail ou le service compétent de l’entreprise.
-              </li>
-              <li>
-                <strong>Urgences distinctes&nbsp;:</strong> face à un danger immédiat, il convient d’appeler le <strong>112</strong> et les forces de l’ordre&nbsp;; le canal de l’entreprise traite les signalements préventifs et leur suivi.
-              </li>
-              <li>
-                <strong>Proportionnalité&nbsp;:</strong> adapter les obligations à la taille de l’opérateur, en envisageant la réutilisation d’infrastructures existantes ou de services mutualisés.
-              </li>
-            </ul>
-          </article>
-        </div>
-        <h3 style="font:600 1.08rem/1.4 var(--cs-mono);color:var(--cs-ink);margin:2rem 0 .45rem;">Six éléments indicatifs d’un éventuel cadre européen commun (Demande B)</h3>
-        <p class="cs-note">Repris dans l’Annexe&nbsp;3 (réf.&nbsp;CP02) à titre d’inspiration fonctionnelle pour le débat réglementaire, sans transposer automatiquement au citoyen le régime juridique professionnel des lanceurs d’alerte&nbsp;:</p>
-        <div class="cs-elements-grid" aria-label="Six éléments indicatifs du canal de signalement ouvert au public">
-          <div class="cs-element">
-            <strong>ÉLÉMENT 01</strong>
-            <span>Canal de signalement clairement identifiable sur le site web de l’entreprise.</span>
-          </div>
-          <div class="cs-element">
-            <strong>ÉLÉMENT 02</strong>
-            <span>Possibilité de transmettre des informations sans relation professionnelle ou contractuelle préalable.</span>
-          </div>
-          <div class="cs-element">
-            <strong>ÉLÉMENT 03</strong>
-            <span>Instructions compréhensibles sur la procédure et les informations nécessaires.</span>
-          </div>
-          <div class="cs-element">
-            <strong>ÉLÉMENT 04</strong>
-            <span>Accusé de réception confirmant l’enregistrement de la communication.</span>
-          </div>
-          <div class="cs-element">
-            <strong>ÉLÉMENT 05</strong>
-            <span>Orientation interne et suivi par le service compétent.</span>
-          </div>
-          <div class="cs-element">
-            <strong>ÉLÉMENT 06</strong>
-            <span>Garanties de confidentialité, de protection des données (RGPD) et de prévention des signalements malveillants.</span>
-          </div>
-        </div>
-      </section>
-      <!-- 2. CONSULTATION D'ENTREPRISES CP02 / ANNEXE 3 -->
-      <section class="cs-section" id="consulta" aria-labelledby="consulta-titulo">
-        <span class="cs-section-tag">Annexe&nbsp;3 · Réf.&nbsp;CP02 · Clôture 26/12/2026</span>
-        <h2 id="consulta-titulo">Consultation d’entreprises sur les canaux de signalement en matière de sécurité routière</h2>
-        <p class="cs-section-lead">
-          Entre le 12&nbsp;août et le 21&nbsp;décembre 2026, <strong>56&nbsp;consultations directes</strong> ont été adressées à <strong>56&nbsp;interlocuteurs commerciaux distincts</strong> du secteur du transport et de la logistique dans <strong>20&nbsp;pays retenus pour le classement des consultations</strong>. L’objectif était exploratoire&nbsp;: vérifier comment un tiers pouvait ouvrir une voie de communication préventive sur la sécurité routière — sans formuler de réclamations commerciales ni évaluer la qualité de service. Dans cette édition publique, aucune entreprise ni personne issue de la correspondance privée n’est identifiée.
-        </p>
-        <div class="cs-cp02-hero" aria-label="Résultat principal de la consultation d’entreprises CP02">
-          <div class="cs-cp02-grid">
-            <div>
-              <div class="cs-big-ratio">94,64&nbsp;%</div>
-              <p class="cs-big-ratio-title">53 consultations sur 56 sans réponse humaine enregistrée</p>
-              <p class="cs-big-ratio-sub">
-                Dans le relevé consolidé à sa clôture (26/12/2026 · 01:27:45 UTC+01:00), seules 3 des 56&nbsp;consultations ont reçu une réponse humaine (5,36&nbsp;%). Les 53&nbsp;autres comprennent 1&nbsp;redirection automatique rattachée à une consultation, 1&nbsp;éventuel accusé de réception dont le rattachement reste incertain et 51&nbsp;consultations sans réponse retrouvée.
-              </p>
-            </div>
-            <div class="cs-cp02-substats">
-              <div class="cs-dark-stat">
-                <strong>5,36&nbsp;%</strong>
-                <span>3&nbsp;réponses humaines (toutes le lendemain de l’envoi en heure UTC)</span>
-              </div>
-              <div class="cs-dark-stat">
-                <strong>3,57&nbsp;%</strong>
-                <span>2&nbsp;réponses partielles sur le fond (ouvrant la possibilité d’un examen interne)</span>
-              </div>
-              <div class="cs-dark-stat">
-                <strong>7,14&nbsp;%</strong>
-                <span>4&nbsp;retours sans équivoque (3&nbsp;réponses humaines + 1&nbsp;redirection automatique rattachée à une consultation)</span>
-              </div>
-              <div class="cs-dark-stat">
-                <strong>92,86&nbsp;%</strong>
-                <span>52&nbsp;consultations sans réponse clairement rattachée (51&nbsp;sans réponse retrouvée + 1&nbsp;éventuel accusé de réception dont le rattachement reste incertain)</span>
-              </div>
-            </div>
-          </div>
-          <div class="cs-dist-wrap">
-            <p class="cs-dist-caption">Répartition complète des 56&nbsp;consultations directes à la clôture du relevé (100&nbsp;% = 56)</p>
-            <div class="cs-stacked-bar" role="img" aria-label="51 consultations sans réponse retrouvée (91,07&nbsp;%), 1 éventuel accusé de réception dont le rattachement reste incertain (1,79&nbsp;%), 1 redirection automatique rattachée à une consultation (1,79&nbsp;%), 1 réponse humaine proposant une aide initiale (1,79&nbsp;%) et 2 réponses humaines partielles sur le fond (3,57&nbsp;%)">
-              <span class="cs-seg cs-seg-none" style="width:91.071%" title="51 consultations sans réponse retrouvée (91,07&nbsp;%)"></span>
-              <span class="cs-seg cs-seg-ack" style="width:1.786%" title="1 éventuel accusé de réception dont le rattachement reste incertain (1,79&nbsp;%)"></span>
-              <span class="cs-seg cs-seg-auto" style="width:1.786%" title="1 redirection automatique rattachée à une consultation (1,79&nbsp;%)"></span>
-              <span class="cs-seg cs-seg-hum" style="width:1.786%" title="1 réponse humaine proposant une aide initiale (1,79&nbsp;%)"></span>
-              <span class="cs-seg cs-seg-part" style="width:3.571%" title="2 réponses humaines partielles sur le fond (3,57&nbsp;%)"></span>
-            </div>
-            <ul class="cs-legend">
-              <li>
-                <span class="cs-swatch cs-seg-none" aria-hidden="true"></span>51&nbsp;consultations sans réponse retrouvée (91,07&nbsp;%)
-              </li>
-              <li>
-                <span class="cs-swatch cs-seg-ack" aria-hidden="true"></span>1&nbsp;éventuel accusé de réception dont le rattachement reste incertain (1,79&nbsp;%)
-              </li>
-              <li>
-                <span class="cs-swatch cs-seg-auto" aria-hidden="true"></span>1&nbsp;redirection automatique rattachée à une consultation (1,79&nbsp;%)
-              </li>
-              <li>
-                <span class="cs-swatch cs-seg-hum" aria-hidden="true"></span>1&nbsp;réponse humaine proposant une aide initiale (1,79&nbsp;%)
-              </li>
-              <li>
-                <span class="cs-swatch cs-seg-part" aria-hidden="true"></span>2&nbsp;réponses humaines partielles sur le fond (3,57&nbsp;%)
-              </li>
-            </ul>
-            <p class="cs-dist-equation">
-              Sans réponse humaine&nbsp;: 51 + 1 + 1 = 53 / 56 (94,64&nbsp;%) · Avec réponse humaine&nbsp;: 2 + 1 = 3 / 56 (5,36&nbsp;%)
-            </p>
-          </div>
-        </div>
-        <div class="cs-columns">
-          <article class="cs-card">
-            <h3>Ce qu’ont montré les échanges retrouvés</h3>
-            <ul>
-              <li>
-                <strong>2&nbsp;réponses humaines partielles sur le fond (3,57&nbsp;%)&nbsp;:</strong> leurs auteurs ont demandé des informations complémentaires et ont indiqué expressément qu’ils étaient disposés à les examiner dans le cadre d’une éventuelle enquête interne. Ces échanges attestent uniquement d’une volonté déclarée d’examiner les informations. Ils ne permettent d’établir ni l’ouverture d’une enquête, ni son déroulement, ni son issue.
-              </li>
-              <li>
-                <strong>1&nbsp;réponse humaine proposant une aide initiale (1,79&nbsp;%)&nbsp;:</strong> le service chargé de la gestion des conducteurs a proposé son aide et demandé quel était l’objet de la démarche.
-              </li>
-              <li>
-                <strong>1&nbsp;redirection automatique rattachée à une consultation (1,79&nbsp;%)&nbsp;:</strong> elle a fourni des instructions pour réorienter les communications ne relevant pas des catégories habituelles de contact.
-              </li>
-              <li>
-                <strong>1&nbsp;éventuel accusé de réception dont le rattachement reste incertain (1,79&nbsp;%)&nbsp;:</strong> il est classé séparément des quatre retours dont le rattachement a pu être établi.
-              </li>
-            </ul>
-            <p class="cs-note cs-source">Les trois réponses humaines sont intervenues le lendemain de l’envoi des consultations concernées (référence temporelle UTC).</p>
-          </article>
-          <article class="cs-card">
-            <h3>Traçabilité, couverture temporelle et unités</h3>
-            <ul>
-              <li>
-                <strong>Conservation d’origine&nbsp;:</strong> 54&nbsp;consultations étayées par des fichiers EML originaux (contenu, en-têtes, dates et identifiants) et 2&nbsp;supplémentaires par des impressions PDF. Les doublons ont été rapprochés afin de comptabiliser des actes uniques de consultation.
-              </li>
-              <li>
-                <strong>Codification CP02&nbsp;:</strong> série de codes uniques <code>Q001–Q057</code> (56&nbsp;enregistrements&nbsp;; l’identifiant <code>Q040</code> ne figure pas dans le tableau révisé).
-              </li>
-              <li>
-                <strong>Deux vagues d’envoi&nbsp;:</strong> 7&nbsp;envois en août–septembre 2026 (12,5&nbsp;%) et 49&nbsp;envois en décembre 2026 (87,5&nbsp;%), répartis sur 8&nbsp;dates UTC.
-              </li>
-              <li>
-                <strong>Fenêtre secondaire de 14&nbsp;jours à la clôture&nbsp;:</strong> 30&nbsp;consultations avaient atteint 14&nbsp;jours (53,6&nbsp;%) et 26&nbsp;se trouvaient encore dans cette fenêtre (46,4&nbsp;%). Donnée descriptive de couverture&nbsp;: elle ne constitue ni un délai opposable ni un critère de comparaison entre entreprises.
-              </li>
-            </ul>
-          </article>
-        </div>
-        <div class="cs-caution" role="note">
-          <strong>Portée et limites méthodologiques (interprétation obligatoire)&nbsp;:</strong> cette consultation constitue un échantillon exploratoire de convenance, avec des messages rédigés de manière individualisée (elle ne forme pas un questionnaire standardisé et n’établit pas d’incidents individuels par destinataire). La part de <strong>94,64&nbsp;% sans réponse humaine</strong> décrit strictement les échanges archivés à la date de clôture&nbsp;: elle <strong>ne prouve ni la remise effective</strong>, ni un désintérêt, ni un manquement, ni l’absence de procédures internes&nbsp;; l’absence d’avis de non-distribution n’atteste pas davantage la réception. Elle ne permet pas non plus d’estimer l’accessibilité de l’ensemble du secteur ni d’établir un classement entre entreprises.
-        </div>
-        <details class="cs-details">
-          <summary>Afficher la répartition agrégée par pays retenu pour le classement des consultations (20&nbsp;pays · n&nbsp;=&nbsp;56) et date UTC (8&nbsp;dates)</summary>
-          <div class="cs-details-body">
-            <p class="cs-note mb-3">
-              Source&nbsp;: registre chronologique consolidé de l’annexe&nbsp;3 (réf.&nbsp;CP02). Versions de l’annexe&nbsp;: espagnol et bulgare. La répartition présentée ici ne contient ni dénominations commerciales ni adresses de messagerie. Après dédoublonnage, le pays sert à classer les consultations dans le registre. Il ne permet pas d’établir le siège social des entreprises.
+    <main class="iv-site-main" id="contenido">
+        <div class="container iv-main-content">
+          <!-- 1. LES DEUX DEMANDES -->
+          <section class="iv-section iv-panel cs-section" id="propuestas" aria-labelledby="propuestas-titulo">
+            <span class="cs-section-tag">Axes de l’initiative</span>
+            <h2 id="propuestas-titulo" class="iv-section-title">Deux demandes distinctes. Un objectif préventif.</h2>
+            <p class="cs-section-lead">
+              L’initiative sollicite deux prises de position motivées et indépendantes de la Commission européenne — chacune accompagnée de son propre examen de nécessité, de faisabilité, de subsidiarité et de proportionnalité (art.&nbsp;5&nbsp;TUE) — afin de renforcer la prévention dans les opérations transfrontalières de transport lourd. La décision portant sur une demande peut être adoptée indépendamment de l’autre.
             </p>
             <div class="cs-columns">
-              <div class="table-responsive">
-                <table class="table table-sm table-striped table-hover align-middle">
-                  <thead>
-                    <tr>
-                      <th scope="col">Pays retenu pour le classement</th>
-                      <th scope="col" class="text-end">Consultations</th>
-                      <th scope="col" class="text-end">Part des 56 consultations</th>
-                      <th scope="col" class="cs-bar-cell"><span class="visually-hidden">Proportion</span></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                  <tr>
-                    <td>Allemagne</td>
-                    <td class="text-end fw-semibold font-monospace">9</td>
-                    <td class="text-end font-monospace">16,1&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:100.0%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Espagne</td>
-                    <td class="text-end fw-semibold font-monospace">9</td>
-                    <td class="text-end font-monospace">16,1&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:100.0%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>France</td>
-                    <td class="text-end fw-semibold font-monospace">7</td>
-                    <td class="text-end font-monospace">12,5&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:77.8%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Italie</td>
-                    <td class="text-end fw-semibold font-monospace">4</td>
-                    <td class="text-end font-monospace">7,1&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:44.4%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Lituanie</td>
-                    <td class="text-end fw-semibold font-monospace">4</td>
-                    <td class="text-end font-monospace">7,1&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:44.4%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Autriche</td>
-                    <td class="text-end fw-semibold font-monospace">3</td>
-                    <td class="text-end font-monospace">5,4&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:33.3%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Belgique</td>
-                    <td class="text-end fw-semibold font-monospace">3</td>
-                    <td class="text-end font-monospace">5,4&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:33.3%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Bulgarie</td>
-                    <td class="text-end fw-semibold font-monospace">2</td>
-                    <td class="text-end font-monospace">3,6&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:22.2%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Danemark</td>
-                    <td class="text-end fw-semibold font-monospace">2</td>
-                    <td class="text-end font-monospace">3,6&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:22.2%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Pays-Bas</td>
-                    <td class="text-end fw-semibold font-monospace">2</td>
-                    <td class="text-end font-monospace">3,6&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:22.2%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Pologne</td>
-                    <td class="text-end fw-semibold font-monospace">2</td>
-                    <td class="text-end font-monospace">3,6&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:22.2%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Hongrie</td>
-                    <td class="text-end fw-semibold font-monospace">1</td>
-                    <td class="text-end font-monospace">1,8&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:11.1%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Lettonie</td>
-                    <td class="text-end fw-semibold font-monospace">1</td>
-                    <td class="text-end font-monospace">1,8&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:11.1%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Roumanie</td>
-                    <td class="text-end fw-semibold font-monospace">1</td>
-                    <td class="text-end font-monospace">1,8&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:11.1%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Royaume-Uni</td>
-                    <td class="text-end fw-semibold font-monospace">1</td>
-                    <td class="text-end font-monospace">1,8&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:11.1%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Serbie</td>
-                    <td class="text-end fw-semibold font-monospace">1</td>
-                    <td class="text-end font-monospace">1,8&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:11.1%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Slovénie</td>
-                    <td class="text-end fw-semibold font-monospace">1</td>
-                    <td class="text-end font-monospace">1,8&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:11.1%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Suisse</td>
-                    <td class="text-end fw-semibold font-monospace">1</td>
-                    <td class="text-end font-monospace">1,8&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:11.1%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Tchéquie</td>
-                    <td class="text-end fw-semibold font-monospace">1</td>
-                    <td class="text-end font-monospace">1,8&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:11.1%"></span></td>
-                  </tr>
-                  <tr>
-                    <td>Turquie</td>
-                    <td class="text-end fw-semibold font-monospace">1</td>
-                    <td class="text-end font-monospace">1,8&nbsp;%</td>
-                    <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:11.1%"></span></td>
-                  </tr>
-                  </tbody>
-                  <tfoot>
-                    <tr>
-                      <td>Total (20&nbsp;pays)</td>
-                      <td class="text-end font-monospace">56</td>
-                      <td class="text-end font-monospace">100,0&nbsp;%</td>
-                      <td class="cs-bar-cell" aria-hidden="true"></td>
-                    </tr>
-                  </tfoot>
-                </table>
+              <article class="cs-card">
+                <span class="cs-card-label">Demande A</span>
+                <h3>Contrôles toxicologiques des conducteurs professionnels</h3>
+                <p>
+                  Évaluer la nécessité et la faisabilité d’exigences réglementaires européennes communes relatives aux contrôles toxicologiques selon quatre modalités, distinctes des examens médicaux et psychologiques généraux.
+                </p>
+                <ul>
+                  <li>
+                    <strong>Quatre modalités&nbsp;:</strong> accès initial à l’activité, contrôles périodiques, contrôles en présence d’indices et contrôles aléatoires sans préavis durant l’exercice professionnel.
+                  </li>
+                  <li>
+                    <strong>Distinction stricte&nbsp;:</strong> différencier l’alcool, les autres substances psychoactives et les médicaments prescrits&nbsp;; séparer la détection d’une exposition, le diagnostic de dépendance et l’altération fonctionnelle au volant.
+                  </li>
+                  <li>
+                    <strong>Rigueur et garanties&nbsp;:</strong> méthodes scientifiquement validées pour leur finalité, confirmation analytique, supervision indépendante, protection des données de santé, possibilité de faire analyser un contre-échantillon ou de vérifier le résultat par une contre-analyse, et réexamen des décisions.
+                  </li>
+                  <li>
+                    <strong>Évaluation d’impact&nbsp;:</strong> comparer l’efficacité préventive, les coûts, la disponibilité des personnels et les effets en matière d’emploi pour chaque modalité.
+                  </li>
+                </ul>
+              </article>
+              <article class="cs-card">
+                <span class="cs-card-label">Demande B</span>
+                <h3>Canaux de signalement ouverts au public</h3>
+                <p>
+                  Évaluer la nécessité et la faisabilité d’exigences réglementaires européennes communes permettant à toute personne de signaler à une entreprise de transport des risques observés pour la sécurité routière, même sans lien professionnel ou contractuel avec elle.
+                </p>
+                <ul>
+                  <li>
+                    <strong>Référentiel fonctionnel circonscrit&nbsp;:</strong> la directive (UE)&nbsp;2019/1937 fournit des repères en matière de confidentialité, d’accusé de réception et de suivi, mais suppose un contexte professionnel et des domaines spécifiques (annexe, partie&nbsp;I.D.3)&nbsp;; un passager ou un usager particulier peut rester hors de son champ.
+                  </li>
+                  <li>
+                    <strong>Accessibilité transfrontalière&nbsp;:</strong> toute personne observant un risque sur la route peut ignorer la langue de travail ou le service compétent de l’entreprise.
+                  </li>
+                  <li>
+                    <strong>Urgences distinctes&nbsp;:</strong> face à un danger immédiat, il convient d’appeler le <strong>112</strong> et les forces de l’ordre&nbsp;; le canal de l’entreprise traite les signalements préventifs et leur suivi.
+                  </li>
+                  <li>
+                    <strong>Proportionnalité&nbsp;:</strong> adapter les obligations à la taille de l’opérateur, en envisageant la réutilisation d’infrastructures existantes ou de services mutualisés.
+                  </li>
+                </ul>
+              </article>
+            </div>
+            <h3 class="cs-elements-title">Six éléments indicatifs d’un éventuel cadre européen commun (Demande B)</h3>
+            <p class="cs-note">Repris dans l’Annexe&nbsp;3 (réf.&nbsp;CP02) à titre d’inspiration fonctionnelle pour le débat réglementaire, sans transposer automatiquement au citoyen le régime juridique professionnel des lanceurs d’alerte&nbsp;:</p>
+            <div class="cs-elements-grid" aria-label="Six éléments indicatifs du canal de signalement ouvert au public">
+              <div class="cs-element">
+                <strong>ÉLÉMENT 01</strong>
+                <span>Canal de signalement clairement identifiable sur le site web de l’entreprise.</span>
               </div>
-              <div>
-                <div class="table-responsive mb-3">
-                  <table class="table table-sm table-striped table-hover align-middle">
-                    <thead>
-                      <tr>
-                        <th scope="col">Date d’envoi (UTC)</th>
-                        <th scope="col" class="text-end">Consultations</th>
-                        <th scope="col" class="text-end">Part des 56 consultations</th>
-                        <th scope="col" class="cs-bar-cell"><span class="visually-hidden">Proportion</span></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                      <td class="font-monospace">12/08/2026</td>
-                      <td class="text-end fw-semibold font-monospace">1</td>
-                      <td class="text-end font-monospace">1,8&nbsp;%</td>
-                      <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:4.3%"></span></td>
-                    </tr>
-                    <tr>
-                      <td class="font-monospace">16/08/2026</td>
-                      <td class="text-end fw-semibold font-monospace">1</td>
-                      <td class="text-end font-monospace">1,8&nbsp;%</td>
-                      <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:4.3%"></span></td>
-                    </tr>
-                    <tr>
-                      <td class="font-monospace">19/08/2026</td>
-                      <td class="text-end fw-semibold font-monospace">1</td>
-                      <td class="text-end font-monospace">1,8&nbsp;%</td>
-                      <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:4.3%"></span></td>
-                    </tr>
-                    <tr>
-                      <td class="font-monospace">18/09/2026</td>
-                      <td class="text-end fw-semibold font-monospace">1</td>
-                      <td class="text-end font-monospace">1,8&nbsp;%</td>
-                      <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:4.3%"></span></td>
-                    </tr>
-                    <tr>
-                      <td class="font-monospace">27/09/2026</td>
-                      <td class="text-end fw-semibold font-monospace">3</td>
-                      <td class="text-end font-monospace">5,4&nbsp;%</td>
-                      <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:13.0%"></span></td>
-                    </tr>
-                    <tr>
-                      <td class="font-monospace">06/12/2026</td>
-                      <td class="text-end fw-semibold font-monospace">23</td>
-                      <td class="text-end font-monospace">41,1&nbsp;%</td>
-                      <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:100.0%"></span></td>
-                    </tr>
-                    <tr>
-                      <td class="font-monospace">14/12/2026</td>
-                      <td class="text-end fw-semibold font-monospace">11</td>
-                      <td class="text-end font-monospace">19,6&nbsp;%</td>
-                      <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:47.8%"></span></td>
-                    </tr>
-                    <tr>
-                      <td class="font-monospace">21/12/2026</td>
-                      <td class="text-end fw-semibold font-monospace">15</td>
-                      <td class="text-end font-monospace">26,8&nbsp;%</td>
-                      <td class="cs-bar-cell" aria-hidden="true"><span class="cs-mini-bar" style="width:65.2%"></span></td>
-                    </tr>
-                    </tbody>
-                    <tfoot>
-                      <tr>
-                        <td>Total (8&nbsp;dates)</td>
-                        <td class="text-end font-monospace">56</td>
-                        <td class="text-end font-monospace">100,0&nbsp;%</td>
-                        <td class="cs-bar-cell" aria-hidden="true"></td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
-                <div class="table-responsive">
-                  <table class="table table-sm table-bordered align-middle">
-                    <thead>
-                      <tr>
-                        <th scope="col" colspan="2">Contrôle de cohérence documentaire CP02</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Premier envoi (UTC)</td>
-                        <td class="font-monospace">12/08/2026 11:02:25</td>
-                      </tr>
-                      <tr>
-                        <td>Dernier envoi (UTC)</td>
-                        <td class="font-monospace">21/12/2026 04:07:48</td>
-                      </tr>
-                      <tr>
-                        <td>Date de clôture de l’audit</td>
-                        <td class="font-monospace">26/12/2026 01:27:45 UTC+01:00</td>
-                      </tr>
-                      <tr>
-                        <td>Portée de la série</td>
-                        <td class="font-monospace">Q001–Q057 (sans Q040&nbsp;; 56&nbsp;uniques)</td>
-                      </tr>
-                      <tr>
-                        <td>Réponses citées</td>
-                        <td class="font-monospace">3&nbsp;réponses humaines + 1&nbsp;redirection automatique rattachée à une consultation + 1&nbsp;éventuel accusé de réception dont le rattachement reste incertain</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+              <div class="cs-element">
+                <strong>ÉLÉMENT 02</strong>
+                <span>Possibilité de transmettre des informations sans relation professionnelle ou contractuelle préalable.</span>
+              </div>
+              <div class="cs-element">
+                <strong>ÉLÉMENT 03</strong>
+                <span>Instructions compréhensibles sur la procédure et les informations nécessaires.</span>
+              </div>
+              <div class="cs-element">
+                <strong>ÉLÉMENT 04</strong>
+                <span>Accusé de réception confirmant l’enregistrement de la communication.</span>
+              </div>
+              <div class="cs-element">
+                <strong>ÉLÉMENT 05</strong>
+                <span>Orientation interne et suivi par le service compétent.</span>
+              </div>
+              <div class="cs-element">
+                <strong>ÉLÉMENT 06</strong>
+                <span>Garanties de confidentialité, de protection des données (RGPD) et de prévention des signalements malveillants.</span>
               </div>
             </div>
-          </div>
-        </details>
-      </section>
-      <!-- 3. DONNÉES SCIENTIFIQUES, MARCHÉ ET NIK -->
-      <section class="cs-section" id="evidencia" aria-labelledby="evidencia-titulo">
-        <span class="cs-section-tag">Annexe&nbsp;2 · Données et supervision</span>
-        <h2 id="evidencia-titulo">Évolution du marché, science et supervision</h2>
-        <p class="cs-section-lead">
-          Si les données en population générale ne permettent pas de déterminer la prévalence de la consommation parmi les conducteurs professionnels, elles ne justifient pas non plus de considérer ce groupe comme étranger aux évolutions observées en matière de disponibilité, d’accessibilité économique et de composition des substances en Europe. Les éléments sont présentés en distinguant strictement la population, la période et le champ de chaque source.
-        </p>
-        <div class="cs-evidence">
-          <div class="cs-market">
-            <article class="cs-card">
-              <h3>Transformation du marché et littérature scientifique</h3>
-              <div class="cs-stats-3" aria-label="Indicateurs de marché et contexte européen">
-                <div class="cs-stat-mini">
-                  <strong>−38&nbsp;%</strong>
-                  <span>coût relatif de la cocaïne pure (267,2→165,2 · 2015–2020, 16&nbsp;EM)</span>
-                </div>
-                <div class="cs-stat-mini">
-                  <strong>48,5&nbsp;t</strong>
-                  <span>cathinones déclarées en 2024 (27&nbsp;t en 2022&nbsp;; 37&nbsp;t en 2023)</span>
-                </div>
-                <div class="cs-stat-mini">
-                  <strong>2&nbsp;732</strong>
-                  <span>tués dans l’UE dans des accidents impliquant des poids lourds (HGV, 2023, ≈13&nbsp;%)</span>
-                </div>
-              </div>
-              <p class="cs-note">
-                L’indicateur relatif à la cocaïne est corrigé en fonction de la pureté et du niveau national des prix (EMCDDA–Europol). Les volumes de cathinones reflètent l’offre détectée, influencée par quelques importations majeures, avec 4&nbsp;nouvelles substances notifiées en 2025 (181&nbsp;cumulées&nbsp;; EUDA&nbsp;2026). Le chiffre ERSO de 2023 indique l’implication d’un poids lourd, <strong>sans attribution toxicologique</strong>.
-              </p>
-              <div class="table-responsive mt-3">
-                <table class="table table-sm table-striped align-middle">
-                  <thead>
-                    <tr>
-                      <th scope="col">Pays (enquêtes 15–34&nbsp;ans)</th>
-                      <th scope="col">Cocaïne, 12&nbsp;derniers mois</th>
-                      <th scope="col">Lecture prudente</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>France</td>
-                      <td class="font-monospace">2000&nbsp;: 0,5&nbsp;% · 2014&nbsp;: 2,4&nbsp;% · 2023&nbsp;: 4,4&nbsp;%</td>
-                      <td>Hausse à long terme</td>
-                    </tr>
-                    <tr>
-                      <td>Allemagne</td>
-                      <td class="font-monospace">2021&nbsp;: 3,1&nbsp;% · 2024&nbsp;: 2,2&nbsp;%</td>
-                      <td>Baisse entre deux vagues</td>
-                    </tr>
-                    <tr>
-                      <td>Espagne</td>
-                      <td class="font-monospace">2022&nbsp;: 3,1&nbsp;% · 2024&nbsp;: 3,1&nbsp;%</td>
-                      <td>Estimation publiée identique</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="cs-note mt-2">
-                Contexte population générale EUDA&nbsp;2026 (15–64&nbsp;ans, année écoulée)&nbsp;: cannabis 24,9&nbsp;millions (8,7&nbsp;%) et cocaïne 4,3&nbsp;millions (1,5&nbsp;%). En 2025, 12&nbsp;services d’analyse répartis dans 8&nbsp;États membres ont identifié des cathinones dans 2&nbsp;011&nbsp;échantillons&nbsp;; 323 (16&nbsp;%) avaient été présentés comme une autre drogue — ce qui illustre les limites de détection sans être extrapolable aux conducteurs.
-              </p>
-              <ul class="mt-3" style="font-size:.9rem;">
-                <li>
-                  <strong>Riva et al. (2018)&nbsp;:</strong> 9&nbsp;positifs confirmés sur 673&nbsp;chauffeurs routiers masculins volontaires de 46&nbsp;entreprises italiennes (1,34&nbsp;%&nbsp;; 2&nbsp;608&nbsp;examens). Ne permet pas d’estimer la prévalence européenne.
-                </li>
-                <li>
-                  <strong>Rosso et al. (2017)&nbsp;:</strong> 30&nbsp;% de résultats préliminaires positifs non confirmés (IC&nbsp;95&nbsp;%&nbsp;: 16–44&nbsp;%&nbsp;; 9&nbsp;études, plusieurs professions). Justifie l’exigence d’une confirmation analytique.
-                </li>
-                <li>
-                  <strong>Holzer et al. (2024)&nbsp;:</strong> nouvelles substances psychoactives détectées chez 40&nbsp;personnes sur 949 (1&nbsp;037&nbsp;échantillons, population présentant des antécédents). Montre les limites des panels de base.
-                </li>
-                <li>
-                  <strong>Cochrane (2009, CD006566)&nbsp;:</strong> deux séries chronologiques américaines&nbsp;; baisse immédiate pour l’alcool (−1,25&nbsp;blessure/100&nbsp;personnes-années), effets immédiats contrastés pour les drogues et améliorations de tendance longue sans causalité démontrée. Données insuffisantes pour évaluer une obligation générale dans l’UE.
-                </li>
-                <li>
-                  <strong>TRENDline (sept.&nbsp;2026)&nbsp;:</strong> indicateur expérimental basé sur le fluide buccal en bord de route (pilotes&nbsp;: Pays-Bas 16&nbsp;tests, Tchéquie 3/20, Portugal 109). Recommande une définition commune, une sensibilité minimale et une confirmation en laboratoire pour toute décision individuelle.
-                </li>
-              </ul>
-            </article>
-          </div>
-          <aside class="cs-audit" aria-labelledby="nik-titulo">
-            <h3 id="nik-titulo">Supervision des examens&nbsp;: deux audits de la NIK (Pologne)</h3>
-            <p class="cs-note">
-              L’institution supérieure de contrôle polonaise a publié deux audits régionaux portant sur des périmètres et des périodes distincts (seule une région est commune). Ils ne doivent pas être lus comme une évolution temporelle ni généralisés à l’ensemble de la Pologne ou de l’Union.
+          </section>
+          <!-- 2. CONSULTATION D'ENTREPRISES CP02 / ANNEXE 3 -->
+          <section class="iv-section iv-panel cs-section" id="consulta" aria-labelledby="consulta-titulo">
+            <span class="cs-section-tag">Annexe&nbsp;3 · Réf.&nbsp;CP02 · Clôture 26/12/2026</span>
+            <h2 id="consulta-titulo" class="iv-section-title">Consultation d’entreprises sur les canaux de signalement en matière de sécurité routière</h2>
+            <p class="cs-section-lead">
+              Entre le 12&nbsp;août et le 21&nbsp;décembre 2026, <strong>56&nbsp;consultations directes</strong> ont été adressées à <strong>56&nbsp;interlocuteurs commerciaux distincts</strong> du secteur du transport et de la logistique dans <strong>20&nbsp;pays retenus pour le classement des consultations</strong>. L’objectif était exploratoire&nbsp;: vérifier comment un tiers pouvait ouvrir une voie de communication préventive sur la sécurité routière — sans formuler de réclamations commerciales ni évaluer la qualité de service. Dans cette édition publique, aucune entreprise ni personne issue de la correspondance privée n’est identifiée.
             </p>
-            <div class="cs-nik-split">
-              <div class="cs-nik-box">
-                <span class="cs-nik-tag">Audit NIK 2021 · P/20/030 (2017 – 1er&nbsp;sem. 2020)</span>
-                <strong class="cs-big-figure">104 sur 267</strong>
-                <p>exploitants de centres de psychologie routière inspectés présentant des irrégularités (<strong>39,0&nbsp;%</strong>), sur 398&nbsp;inscrits dans 5&nbsp;régions (couverture&nbsp;: 67,1&nbsp;%).</p>
-                <p class="cs-note mt-2">
-                  Les inspections ont porté sur les procédures, les instruments, les entretiens, les locaux et les registres. Elles ne mesurent ni les certificats erronés, ni les défaillances toxicologiques, ni le nombre de conducteurs inaptes.
+            <div class="cs-cp02-hero" aria-label="Résultat principal de la consultation d’entreprises CP02">
+              <div class="cs-cp02-grid">
+                <div>
+                  <div class="cs-big-ratio">94,64&nbsp;%</div>
+                  <p class="cs-big-ratio-title">53 consultations sur 56 sans réponse humaine enregistrée</p>
+                  <p class="cs-big-ratio-sub">
+                    Dans le relevé consolidé à sa clôture (26/12/2026 · 01:27:45 UTC+01:00), seules 3 des 56&nbsp;consultations ont reçu une réponse humaine (5,36&nbsp;%). Les 53&nbsp;autres comprennent 1&nbsp;redirection automatique rattachée à une consultation, 1&nbsp;éventuel accusé de réception dont le rattachement reste incertain et 51&nbsp;consultations sans réponse retrouvée.
+                  </p>
+                </div>
+                <div class="cs-cp02-substats">
+                  <div class="cs-dark-stat">
+                    <strong>5,36&nbsp;%</strong>
+                    <span>3&nbsp;réponses humaines (toutes le lendemain de l’envoi en heure UTC)</span>
+                  </div>
+                  <div class="cs-dark-stat">
+                    <strong>3,57&nbsp;%</strong>
+                    <span>2&nbsp;réponses partielles sur le fond (ouvrant la possibilité d’un examen interne)</span>
+                  </div>
+                  <div class="cs-dark-stat">
+                    <strong>7,14&nbsp;%</strong>
+                    <span>4&nbsp;retours sans équivoque (3&nbsp;réponses humaines + 1&nbsp;redirection automatique rattachée à une consultation)</span>
+                  </div>
+                  <div class="cs-dark-stat">
+                    <strong>92,86&nbsp;%</strong>
+                    <span>52&nbsp;consultations sans réponse clairement rattachée (51&nbsp;sans réponse retrouvée + 1&nbsp;éventuel accusé de réception dont le rattachement reste incertain)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="cs-dist-wrap">
+                <p class="cs-dist-caption">Répartition complète des 56&nbsp;consultations directes à la clôture du relevé (100&nbsp;% = 56)</p>
+                <div class="cs-stacked-bar" role="img" aria-label="51 consultations sans réponse retrouvée (91,07&nbsp;%), 1 éventuel accusé de réception dont le rattachement reste incertain (1,79&nbsp;%), 1 redirection automatique rattachée à une consultation (1,79&nbsp;%), 1 réponse humaine proposant une aide initiale (1,79&nbsp;%) et 2 réponses humaines partielles sur le fond (3,57&nbsp;%)">
+                  <span class="cs-seg-w-91-071 cs-seg cs-seg-none" title="51 consultations sans réponse retrouvée (91,07&nbsp;%)"></span>
+                  <span class="cs-seg-w-1-786 cs-seg cs-seg-ack" title="1 éventuel accusé de réception dont le rattachement reste incertain (1,79&nbsp;%)"></span>
+                  <span class="cs-seg-w-1-786 cs-seg cs-seg-auto" title="1 redirection automatique rattachée à une consultation (1,79&nbsp;%)"></span>
+                  <span class="cs-seg-w-1-786 cs-seg cs-seg-hum" title="1 réponse humaine proposant une aide initiale (1,79&nbsp;%)"></span>
+                  <span class="cs-seg-w-3-571 cs-seg cs-seg-part" title="2 réponses humaines partielles sur le fond (3,57&nbsp;%)"></span>
+                </div>
+                <ul class="cs-legend">
+                  <li>
+                    <span class="cs-swatch cs-seg-none" aria-hidden="true"></span>51&nbsp;consultations sans réponse retrouvée (91,07&nbsp;%)
+                  </li>
+                  <li>
+                    <span class="cs-swatch cs-seg-ack" aria-hidden="true"></span>1&nbsp;éventuel accusé de réception dont le rattachement reste incertain (1,79&nbsp;%)
+                  </li>
+                  <li>
+                    <span class="cs-swatch cs-seg-auto" aria-hidden="true"></span>1&nbsp;redirection automatique rattachée à une consultation (1,79&nbsp;%)
+                  </li>
+                  <li>
+                    <span class="cs-swatch cs-seg-hum" aria-hidden="true"></span>1&nbsp;réponse humaine proposant une aide initiale (1,79&nbsp;%)
+                  </li>
+                  <li>
+                    <span class="cs-swatch cs-seg-part" aria-hidden="true"></span>2&nbsp;réponses humaines partielles sur le fond (3,57&nbsp;%)
+                  </li>
+                </ul>
+                <p class="cs-dist-equation">
+                  Sans réponse humaine&nbsp;: 51 + 1 + 1 = 53 / 56 (94,64&nbsp;%) · Avec réponse humaine&nbsp;: 2 + 1 = 3 / 56 (5,36&nbsp;%)
+                </p>
+              </div>
+            </div>
+            <div class="cs-columns">
+              <article class="cs-card">
+                <h3>Ce qu’ont montré les échanges retrouvés</h3>
+                <ul>
+                  <li>
+                    <strong>2&nbsp;réponses humaines partielles sur le fond (3,57&nbsp;%)&nbsp;:</strong> leurs auteurs ont demandé des informations complémentaires et ont indiqué expressément qu’ils étaient disposés à les examiner dans le cadre d’une éventuelle enquête interne. Ces échanges attestent uniquement d’une volonté déclarée d’examiner les informations. Ils ne permettent d’établir ni l’ouverture d’une enquête, ni son déroulement, ni son issue.
+                  </li>
+                  <li>
+                    <strong>1&nbsp;réponse humaine proposant une aide initiale (1,79&nbsp;%)&nbsp;:</strong> le service chargé de la gestion des conducteurs a proposé son aide et demandé quel était l’objet de la démarche.
+                  </li>
+                  <li>
+                    <strong>1&nbsp;redirection automatique rattachée à une consultation (1,79&nbsp;%)&nbsp;:</strong> elle a fourni des instructions pour réorienter les communications ne relevant pas des catégories habituelles de contact.
+                  </li>
+                  <li>
+                    <strong>1&nbsp;éventuel accusé de réception dont le rattachement reste incertain (1,79&nbsp;%)&nbsp;:</strong> il est classé séparément des quatre retours dont le rattachement a pu être établi.
+                  </li>
+                </ul>
+                <p class="cs-note cs-source">Les trois réponses humaines sont intervenues le lendemain de l’envoi des consultations concernées (référence temporelle UTC).</p>
+              </article>
+              <article class="cs-card">
+                <h3>Traçabilité, couverture temporelle et unités</h3>
+                <ul>
+                  <li>
+                    <strong>Conservation d’origine&nbsp;:</strong> 54&nbsp;consultations étayées par des fichiers EML originaux (contenu, en-têtes, dates et identifiants) et 2&nbsp;supplémentaires par des impressions PDF. Les doublons ont été rapprochés afin de comptabiliser des actes uniques de consultation.
+                  </li>
+                  <li>
+                    <strong>Codification CP02&nbsp;:</strong> série de codes uniques <code>Q001–Q057</code> (56&nbsp;enregistrements&nbsp;; l’identifiant <code>Q040</code> ne figure pas dans le tableau révisé).
+                  </li>
+                  <li>
+                    <strong>Deux vagues d’envoi&nbsp;:</strong> 7&nbsp;envois en août–septembre 2026 (12,5&nbsp;%) et 49&nbsp;envois en décembre 2026 (87,5&nbsp;%), répartis sur 8&nbsp;dates UTC.
+                  </li>
+                  <li>
+                    <strong>Fenêtre secondaire de 14&nbsp;jours à la clôture&nbsp;:</strong> 30&nbsp;consultations avaient atteint 14&nbsp;jours (53,6&nbsp;%) et 26&nbsp;se trouvaient encore dans cette fenêtre (46,4&nbsp;%). Donnée descriptive de couverture&nbsp;: elle ne constitue ni un délai opposable ni un critère de comparaison entre entreprises.
+                  </li>
+                </ul>
+              </article>
+            </div>
+            <div class="cs-caution" role="note">
+              <strong>Portée et limites méthodologiques (interprétation obligatoire)&nbsp;:</strong> cette consultation constitue un échantillon exploratoire de convenance, avec des messages rédigés de manière individualisée (elle ne forme pas un questionnaire standardisé et n’établit pas d’incidents individuels par destinataire). La part de <strong>94,64&nbsp;% sans réponse humaine</strong> décrit strictement les échanges archivés à la date de clôture&nbsp;: elle <strong>ne prouve ni la remise effective</strong>, ni un désintérêt, ni un manquement, ni l’absence de procédures internes&nbsp;; l’absence d’avis de non-distribution n’atteste pas davantage la réception. Elle ne permet pas non plus d’estimer l’accessibilité de l’ensemble du secteur ni d’établir un classement entre entreprises.
+            </div>
+            <details class="cs-details">
+              <summary>Afficher la répartition agrégée par pays retenu pour le classement des consultations (20&nbsp;pays · n&nbsp;=&nbsp;56) et date UTC (8&nbsp;dates)</summary>
+              <div class="cs-details-body">
+                <p class="cs-note mb-3">
+                  Source&nbsp;: registre chronologique consolidé de l’annexe&nbsp;3 (réf.&nbsp;CP02). Versions de l’annexe&nbsp;: espagnol et bulgare. La répartition présentée ici ne contient ni dénominations commerciales ni adresses de messagerie. Après dédoublonnage, le pays sert à classer les consultations dans le registre. Il ne permet pas d’établir le siège social des entreprises.
+                </p>
+                <div class="cs-columns">
+                  <div class="table-responsive">
+                    <table class="table table-sm table-striped table-hover align-middle">
+                      <thead>
+                        <tr>
+                          <th scope="col">Pays retenu pour le classement</th>
+                          <th scope="col" class="text-end">Consultations</th>
+                          <th scope="col" class="text-end">Part des 56 consultations</th>
+                          <th scope="col" class="cs-bar-cell"><span class="visually-hidden">Proportion</span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      <tr>
+                        <td>Allemagne</td>
+                        <td class="text-end fw-semibold font-monospace">9</td>
+                        <td class="text-end font-monospace">16,1&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-100 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Espagne</td>
+                        <td class="text-end fw-semibold font-monospace">9</td>
+                        <td class="text-end font-monospace">16,1&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-100 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>France</td>
+                        <td class="text-end fw-semibold font-monospace">7</td>
+                        <td class="text-end font-monospace">12,5&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-77-8 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Italie</td>
+                        <td class="text-end fw-semibold font-monospace">4</td>
+                        <td class="text-end font-monospace">7,1&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-44-4 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Lituanie</td>
+                        <td class="text-end fw-semibold font-monospace">4</td>
+                        <td class="text-end font-monospace">7,1&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-44-4 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Autriche</td>
+                        <td class="text-end fw-semibold font-monospace">3</td>
+                        <td class="text-end font-monospace">5,4&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-33-3 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Belgique</td>
+                        <td class="text-end fw-semibold font-monospace">3</td>
+                        <td class="text-end font-monospace">5,4&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-33-3 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Bulgarie</td>
+                        <td class="text-end fw-semibold font-monospace">2</td>
+                        <td class="text-end font-monospace">3,6&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-22-2 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Danemark</td>
+                        <td class="text-end fw-semibold font-monospace">2</td>
+                        <td class="text-end font-monospace">3,6&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-22-2 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Pays-Bas</td>
+                        <td class="text-end fw-semibold font-monospace">2</td>
+                        <td class="text-end font-monospace">3,6&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-22-2 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Pologne</td>
+                        <td class="text-end fw-semibold font-monospace">2</td>
+                        <td class="text-end font-monospace">3,6&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-22-2 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Hongrie</td>
+                        <td class="text-end fw-semibold font-monospace">1</td>
+                        <td class="text-end font-monospace">1,8&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-11-1 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Lettonie</td>
+                        <td class="text-end fw-semibold font-monospace">1</td>
+                        <td class="text-end font-monospace">1,8&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-11-1 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Roumanie</td>
+                        <td class="text-end fw-semibold font-monospace">1</td>
+                        <td class="text-end font-monospace">1,8&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-11-1 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Royaume-Uni</td>
+                        <td class="text-end fw-semibold font-monospace">1</td>
+                        <td class="text-end font-monospace">1,8&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-11-1 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Serbie</td>
+                        <td class="text-end fw-semibold font-monospace">1</td>
+                        <td class="text-end font-monospace">1,8&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-11-1 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Slovénie</td>
+                        <td class="text-end fw-semibold font-monospace">1</td>
+                        <td class="text-end font-monospace">1,8&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-11-1 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Suisse</td>
+                        <td class="text-end fw-semibold font-monospace">1</td>
+                        <td class="text-end font-monospace">1,8&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-11-1 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Tchéquie</td>
+                        <td class="text-end fw-semibold font-monospace">1</td>
+                        <td class="text-end font-monospace">1,8&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-11-1 cs-mini-bar"></span></td>
+                      </tr>
+                      <tr>
+                        <td>Turquie</td>
+                        <td class="text-end fw-semibold font-monospace">1</td>
+                        <td class="text-end font-monospace">1,8&nbsp;%</td>
+                        <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-11-1 cs-mini-bar"></span></td>
+                      </tr>
+                      </tbody>
+                      <tfoot>
+                        <tr>
+                          <td>Total (20&nbsp;pays)</td>
+                          <td class="text-end font-monospace">56</td>
+                          <td class="text-end font-monospace">100,0&nbsp;%</td>
+                          <td class="cs-bar-cell" aria-hidden="true"></td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+                  <div>
+                    <div class="table-responsive mb-3">
+                      <table class="table table-sm table-striped table-hover align-middle">
+                        <thead>
+                          <tr>
+                            <th scope="col">Date d’envoi (UTC)</th>
+                            <th scope="col" class="text-end">Consultations</th>
+                            <th scope="col" class="text-end">Part des 56 consultations</th>
+                            <th scope="col" class="cs-bar-cell"><span class="visually-hidden">Proportion</span></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                          <td class="font-monospace">12/08/2026</td>
+                          <td class="text-end fw-semibold font-monospace">1</td>
+                          <td class="text-end font-monospace">1,8&nbsp;%</td>
+                          <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-4-3 cs-mini-bar"></span></td>
+                        </tr>
+                        <tr>
+                          <td class="font-monospace">16/08/2026</td>
+                          <td class="text-end fw-semibold font-monospace">1</td>
+                          <td class="text-end font-monospace">1,8&nbsp;%</td>
+                          <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-4-3 cs-mini-bar"></span></td>
+                        </tr>
+                        <tr>
+                          <td class="font-monospace">19/08/2026</td>
+                          <td class="text-end fw-semibold font-monospace">1</td>
+                          <td class="text-end font-monospace">1,8&nbsp;%</td>
+                          <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-4-3 cs-mini-bar"></span></td>
+                        </tr>
+                        <tr>
+                          <td class="font-monospace">18/09/2026</td>
+                          <td class="text-end fw-semibold font-monospace">1</td>
+                          <td class="text-end font-monospace">1,8&nbsp;%</td>
+                          <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-4-3 cs-mini-bar"></span></td>
+                        </tr>
+                        <tr>
+                          <td class="font-monospace">27/09/2026</td>
+                          <td class="text-end fw-semibold font-monospace">3</td>
+                          <td class="text-end font-monospace">5,4&nbsp;%</td>
+                          <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-13 cs-mini-bar"></span></td>
+                        </tr>
+                        <tr>
+                          <td class="font-monospace">06/12/2026</td>
+                          <td class="text-end fw-semibold font-monospace">23</td>
+                          <td class="text-end font-monospace">41,1&nbsp;%</td>
+                          <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-100 cs-mini-bar"></span></td>
+                        </tr>
+                        <tr>
+                          <td class="font-monospace">14/12/2026</td>
+                          <td class="text-end fw-semibold font-monospace">11</td>
+                          <td class="text-end font-monospace">19,6&nbsp;%</td>
+                          <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-47-8 cs-mini-bar"></span></td>
+                        </tr>
+                        <tr>
+                          <td class="font-monospace">21/12/2026</td>
+                          <td class="text-end fw-semibold font-monospace">15</td>
+                          <td class="text-end font-monospace">26,8&nbsp;%</td>
+                          <td class="cs-bar-cell" aria-hidden="true"><span class="cs-bar-w-65-2 cs-mini-bar"></span></td>
+                        </tr>
+                        </tbody>
+                        <tfoot>
+                          <tr>
+                            <td>Total (8&nbsp;dates)</td>
+                            <td class="text-end font-monospace">56</td>
+                            <td class="text-end font-monospace">100,0&nbsp;%</td>
+                            <td class="cs-bar-cell" aria-hidden="true"></td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered align-middle">
+                        <thead>
+                          <tr>
+                            <th scope="col" colspan="2">Contrôle de cohérence documentaire CP02</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Premier envoi (UTC)</td>
+                            <td class="font-monospace">12/08/2026 11:02:25</td>
+                          </tr>
+                          <tr>
+                            <td>Dernier envoi (UTC)</td>
+                            <td class="font-monospace">21/12/2026 04:07:48</td>
+                          </tr>
+                          <tr>
+                            <td>Date de clôture de l’audit</td>
+                            <td class="font-monospace">26/12/2026 01:27:45 UTC+01:00</td>
+                          </tr>
+                          <tr>
+                            <td>Portée de la série</td>
+                            <td class="font-monospace">Q001–Q057 (sans Q040&nbsp;; 56&nbsp;uniques)</td>
+                          </tr>
+                          <tr>
+                            <td>Réponses citées</td>
+                            <td class="font-monospace">3&nbsp;réponses humaines + 1&nbsp;redirection automatique rattachée à une consultation + 1&nbsp;éventuel accusé de réception dont le rattachement reste incertain</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </section>
+          <!-- 3. DONNÉES SCIENTIFIQUES, MARCHÉ ET NIK -->
+          <section class="iv-section iv-panel cs-section" id="evidencia" aria-labelledby="evidencia-titulo">
+            <span class="cs-section-tag">Annexe&nbsp;2 · Données et supervision</span>
+            <h2 id="evidencia-titulo" class="iv-section-title">Évolution du marché, science et supervision</h2>
+            <p class="cs-section-lead">
+              Si les données en population générale ne permettent pas de déterminer la prévalence de la consommation parmi les conducteurs professionnels, elles ne justifient pas non plus de considérer ce groupe comme étranger aux évolutions observées en matière de disponibilité, d’accessibilité économique et de composition des substances en Europe. Les éléments sont présentés en distinguant strictement la population, la période et le champ de chaque source.
+            </p>
+            <div class="cs-evidence">
+              <div class="cs-market">
+                <article class="cs-card">
+                  <h3>Transformation du marché et littérature scientifique</h3>
+                  <div class="cs-stats-3" aria-label="Indicateurs de marché et contexte européen">
+                    <div class="cs-stat-mini">
+                      <strong>−38&nbsp;%</strong>
+                      <span>coût relatif de la cocaïne pure (267,2→165,2 · 2015–2020, 16&nbsp;EM)</span>
+                    </div>
+                    <div class="cs-stat-mini">
+                      <strong>48,5&nbsp;t</strong>
+                      <span>cathinones déclarées en 2024 (27&nbsp;t en 2022&nbsp;; 37&nbsp;t en 2023)</span>
+                    </div>
+                    <div class="cs-stat-mini">
+                      <strong>2&nbsp;732</strong>
+                      <span>tués dans l’UE dans des accidents impliquant des poids lourds (HGV, 2023, ≈13&nbsp;%)</span>
+                    </div>
+                  </div>
+                  <p class="cs-note">
+                    L’indicateur relatif à la cocaïne est corrigé en fonction de la pureté et du niveau national des prix (EMCDDA–Europol). Les volumes de cathinones reflètent l’offre détectée, influencée par quelques importations majeures, avec 4&nbsp;nouvelles substances notifiées en 2025 (181&nbsp;cumulées&nbsp;; EUDA&nbsp;2026). Le chiffre ERSO de 2023 indique l’implication d’un poids lourd, <strong>sans attribution toxicologique</strong>.
+                  </p>
+                  <div class="table-responsive mt-3">
+                    <table class="table table-sm table-striped align-middle">
+                      <thead>
+                        <tr>
+                          <th scope="col">Pays (enquêtes 15–34&nbsp;ans)</th>
+                          <th scope="col">Cocaïne, 12&nbsp;derniers mois</th>
+                          <th scope="col">Lecture prudente</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>France</td>
+                          <td class="font-monospace">2000&nbsp;: 0,5&nbsp;% · 2014&nbsp;: 2,4&nbsp;% · 2023&nbsp;: 4,4&nbsp;%</td>
+                          <td>Hausse à long terme</td>
+                        </tr>
+                        <tr>
+                          <td>Allemagne</td>
+                          <td class="font-monospace">2021&nbsp;: 3,1&nbsp;% · 2024&nbsp;: 2,2&nbsp;%</td>
+                          <td>Baisse entre deux vagues</td>
+                        </tr>
+                        <tr>
+                          <td>Espagne</td>
+                          <td class="font-monospace">2022&nbsp;: 3,1&nbsp;% · 2024&nbsp;: 3,1&nbsp;%</td>
+                          <td>Estimation publiée identique</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="cs-note mt-2">
+                    Contexte population générale EUDA&nbsp;2026 (15–64&nbsp;ans, année écoulée)&nbsp;: cannabis 24,9&nbsp;millions (8,7&nbsp;%) et cocaïne 4,3&nbsp;millions (1,5&nbsp;%). En 2025, 12&nbsp;services d’analyse répartis dans 8&nbsp;États membres ont identifié des cathinones dans 2&nbsp;011&nbsp;échantillons&nbsp;; 323 (16&nbsp;%) avaient été présentés comme une autre drogue — ce qui illustre les limites de détection sans être extrapolable aux conducteurs.
+                  </p>
+                  <ul class="cs-lit-list mt-3">
+                    <li>
+                      <strong>Riva et al. (2018)&nbsp;:</strong> 9&nbsp;positifs confirmés sur 673&nbsp;chauffeurs routiers masculins volontaires de 46&nbsp;entreprises italiennes (1,34&nbsp;%&nbsp;; 2&nbsp;608&nbsp;examens). Ne permet pas d’estimer la prévalence européenne.
+                    </li>
+                    <li>
+                      <strong>Rosso et al. (2017)&nbsp;:</strong> 30&nbsp;% de résultats préliminaires positifs non confirmés (IC&nbsp;95&nbsp;%&nbsp;: 16–44&nbsp;%&nbsp;; 9&nbsp;études, plusieurs professions). Justifie l’exigence d’une confirmation analytique.
+                    </li>
+                    <li>
+                      <strong>Holzer et al. (2024)&nbsp;:</strong> nouvelles substances psychoactives détectées chez 40&nbsp;personnes sur 949 (1&nbsp;037&nbsp;échantillons, population présentant des antécédents). Montre les limites des panels de base.
+                    </li>
+                    <li>
+                      <strong>Cochrane (2009, CD006566)&nbsp;:</strong> deux séries chronologiques américaines&nbsp;; baisse immédiate pour l’alcool (−1,25&nbsp;blessure/100&nbsp;personnes-années), effets immédiats contrastés pour les drogues et améliorations de tendance longue sans causalité démontrée. Données insuffisantes pour évaluer une obligation générale dans l’UE.
+                    </li>
+                    <li>
+                      <strong>TRENDline (sept.&nbsp;2026)&nbsp;:</strong> indicateur expérimental basé sur le fluide buccal en bord de route (pilotes&nbsp;: Pays-Bas 16&nbsp;tests, Tchéquie 3/20, Portugal 109). Recommande une définition commune, une sensibilité minimale et une confirmation en laboratoire pour toute décision individuelle.
+                    </li>
+                  </ul>
+                </article>
+              </div>
+              <aside class="cs-audit" aria-labelledby="nik-titulo">
+                <h3 id="nik-titulo">Supervision des examens&nbsp;: deux audits de la NIK (Pologne)</h3>
+                <p class="cs-note">
+                  L’institution supérieure de contrôle polonaise a publié deux audits régionaux portant sur des périmètres et des périodes distincts (seule une région est commune). Ils ne doivent pas être lus comme une évolution temporelle ni généralisés à l’ensemble de la Pologne ou de l’Union.
+                </p>
+                <div class="cs-nik-split">
+                  <div class="cs-nik-box">
+                    <span class="cs-nik-tag">Audit NIK 2021 · P/20/030 (2017 – 1er&nbsp;sem. 2020)</span>
+                    <strong class="cs-big-figure">104 sur 267</strong>
+                    <p>exploitants de centres de psychologie routière inspectés présentant des irrégularités (<strong>39,0&nbsp;%</strong>), sur 398&nbsp;inscrits dans 5&nbsp;régions (couverture&nbsp;: 67,1&nbsp;%).</p>
+                    <p class="cs-note mt-2">
+                      Les inspections ont porté sur les procédures, les instruments, les entretiens, les locaux et les registres. Elles ne mesurent ni les certificats erronés, ni les défaillances toxicologiques, ni le nombre de conducteurs inaptes.
+                    </p>
+                    <p class="cs-source">
+                      <a class="cs-textlink" href="https://www.nik.gov.pl/plik/id,24830,vp,27578.pdf#page=60" hreflang="pl" target="_blank" rel="noopener noreferrer">Consulter le rapport NIK 2021 · pp.&nbsp;60–63 (en polonais) ↗</a>
+                    </p>
+                  </div>
+                  <div class="cs-nik-box">
+                    <span class="cs-nik-tag">Audit NIK 2015 · P/14/033 (2013 – 1er&nbsp;sem. 2014)</span>
+                    <p class="cs-nik-lead">
+                      Dans 4&nbsp;régions distinctes, <strong>305 des 2&nbsp;480&nbsp;médecins</strong> inscrits ont été contrôlés (12,3&nbsp;%, irrégularités dans 130&nbsp;cas) ainsi que <strong>58 des 343&nbsp;centres de psychologie</strong> (16,9&nbsp;%), avec des irrégularités constatées dans quatre centres contrôlés sur cinq.
+                    </p>
+                    <p class="cs-note mt-2">
+                      Cela souligne la nécessité d’examiner la couverture, l’indépendance du contrôle et la correction documentée des manquements. Les taux de 16,9&nbsp;% (2015) et 67,1&nbsp;% (2021) ne constituent pas une amélioration nationale comparable.
+                    </p>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </section>
+          <!-- 4. CADRE EUROPÉEN ET PRÉCÉDENTS COMPARÉS -->
+          <section class="iv-section iv-panel cs-section" id="comparado" aria-labelledby="comparado-titulo">
+            <span class="cs-section-tag">Annexe&nbsp;1 · Fondement juridique</span>
+            <h2 id="comparado-titulo" class="iv-section-title">Cadre européen en vigueur et précédents comparés</h2>
+            <p class="cs-section-lead">
+              Les transports relèvent d’une compétence partagée (art.&nbsp;4.2.g, 90 et 91.1.c&nbsp;TFUE). L’Union encadre l’aptitude médicale de base pour les permis lourds, tandis que plusieurs États membres et pays tiers appliquent des modèles distincts dont l’efficacité et la proportionnalité au niveau de l’UE appellent une évaluation spécifique.
+            </p>
+            <div class="cs-table-box table-responsive">
+              <table class="table table-striped table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th scope="col">Juridiction / texte</th>
+                    <th scope="col">Champ et calendrier clés</th>
+                    <th scope="col">Supervision et observations</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>UE · Directive 2006/126/CE</strong></td>
+                    <td>Groupe&nbsp;2 (catégories&nbsp;C et D)&nbsp;: examen médical initial et lors du renouvellement ordinaire (5&nbsp;ans). Validité générale jusqu’au 26/11/2029.</td>
+                    <td>N’impose pas de batterie toxicologique uniforme. Distingue l’aptitude au permis de la surveillance en cours d’emploi.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>UE · Directive (UE) 2025/2205</strong></td>
+                    <td>En vigueur depuis le 25/11/2025. Distingue l’alcool des drogues et médicaments (annexe&nbsp;III). Transposition générale&nbsp;: 26/11/2028&nbsp;; application générale&nbsp;: 26/11/2029.</td>
+                    <td>Art.&nbsp;9.2.j–k dès le 26/11/2027&nbsp;; art.&nbsp;17 dès le 26/11/2028. Rapport d’application prévu au plus tard le 26/11/2030 (ne remplace pas l’évaluation demandée).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Espagne · DA 3e&nbsp;bis RDL&nbsp;6/2015 / Loi&nbsp;18/2021</strong></td>
+                    <td>Mandat réglementaire par décret royal prévoyant des contrôles initiaux, périodiques ou aléatoires (délai de 24&nbsp;mois à compter du 21/03/2022).</td>
+                    <td>Inscrit comme action prévue au Plan annuel 2026 de la DGT. Atteste le mandat et la planification&nbsp;; <strong>mise en œuvre opérationnelle non démontrée</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pologne · Loi sur le transport routier</strong></td>
+                    <td>Consolidation de 2025 (art.&nbsp;39j et 39k)&nbsp;: sépare l’examen médical et l’évaluation psychologique dans la surveillance professionnelle.</td>
+                    <td>Point de comparaison national sur le périmètre des examens&nbsp;; non extrapolable aux autres États membres.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>États-Unis · 49&nbsp;CFR parties&nbsp;382 et 40</strong></td>
+                    <td>Conducteurs titulaires d’un permis CDL&nbsp;: pré-embauche, post-accident, soupçon raisonnable, aléatoire sans préavis et reprise d’activité.</td>
+                    <td>Taux minimaux FMCSA 2026&nbsp;: <strong>50&nbsp;% drogues / 10&nbsp;% alcool</strong> (sur la moyenne des postes, non en fréquence individuelle). Supervision FMCSA et registre <em>Clearinghouse</em>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Brésil · Lei&nbsp;13.103 / CTB art.&nbsp;148-A / Portaria&nbsp;MTE&nbsp;612/2024</strong></td>
+                    <td>Permis&nbsp;C, D et E&nbsp;: fenêtre minimale de 90&nbsp;jours (échantillon kératinique), tous les 2&nbsp;ans et 6&nbsp;mois (&lt;70&nbsp;ans). Régime professionnel en vigueur depuis le 26/04/2024 (eSocial depuis le 01/08/2024).</td>
+                    <td>Registre RENACH, laboratoires accrédités, contre-analyse et recours administratif sans effet suspensif (§&nbsp;4). Ne mesure pas l’altération instantanée au volant.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <!-- 5. PRÉVENTION AVEC GARANTIES -->
+          <section class="iv-section iv-panel cs-section" id="garantias" aria-labelledby="garantias-titulo">
+            <span class="cs-section-tag">Garde-fous et limites</span>
+            <h2 id="garantias-titulo" class="iv-section-title">Une prévention assortie de garanties juridiques et techniques</h2>
+            <div class="cs-guardrails">
+              <p><strong>Ne pas transformer le citoyen en inspecteur&nbsp;:</strong> face à un danger immédiat sur la route, il convient de contacter le <strong>112</strong> et les autorités compétentes. Un canal d’entreprise demeure complémentaire et ne se substitue jamais aux services d’urgence ni aux forces de police.</p>
+              <p><strong>Présomption d’innocence et contrôle humain&nbsp;:</strong> la réception d’un signalement citoyen ne prouve pas une infraction et ne justifie aucune mesure défavorable sans corroboration objective, réexamen humain et garanties de défense.</p>
+              <p><strong>Rigueur toxicologique et droits des travailleurs&nbsp;:</strong> détecter une exposition, diagnostiquer une dépendance et établir une altération fonctionnelle au volant requièrent des examens distincts. Un éventuel cadre commun doit respecter la proportionnalité, la prise en compte des médicaments prescrits, la confirmation analytique et la révision indépendante.</p>
+              <p><strong>Protection des données (RGPD)&nbsp;:</strong> les contrôles et les canaux exigent une base juridique (art.&nbsp;6), une dérogation spécifique pour les données de santé (art.&nbsp;9) ou relatives aux infractions et condamnations (art.&nbsp;10), la minimisation, la sécurité, l’accès cloisonné selon les fonctions (limitant l’entreprise à la conclusion d’aptitude nécessaire) et une analyse d’impact en cas de risque élevé (art.&nbsp;35).</p>
+            </div>
+          </section>
+        <!-- 6. STATUT PETI ET RÉFÉRENCES -->
+        <section class="iv-section iv-panel cs-status cs-section" id="peticion" aria-labelledby="peticion-titulo">
+          <div class="cs-section-body">
+            <div class="cs-status-grid">
+              <div>
+                <p class="cs-status-note">Parlement européen · Commission des pétitions (PETI)</p>
+                <h2 id="peticion-titulo" class="iv-section-title">État d’avancement de la pétition citoyenne</h2>
+                <p>
+                  La documentation du dossier est disponible. Un incident est survenu lors de la démarche de dépôt officiel auprès de la commission des pétitions du Parlement européen (PETI), dans le cadre des articles&nbsp;232 et 233 du règlement intérieur du Parlement européen (édition de mai&nbsp;2026, Xe&nbsp;législature). La publication des annexes et la présentation institutionnelle requièrent une confirmation et une autorisation expresses.
                 </p>
                 <p class="cs-source">
-                  <a class="cs-textlink" href="https://www.nik.gov.pl/plik/id,24830,vp,27578.pdf#page=60" hreflang="pl" target="_blank" rel="noopener noreferrer">Consulter le rapport NIK 2021 · pp.&nbsp;60–63 (en polonais) ↗</a>
+                  <a class="cs-textlink" href="https://www.europarl.europa.eu/petitions/fr/home" target="_blank" rel="noopener noreferrer">Portail des pétitions du Parlement européen ↗</a>
+                  &nbsp;·&nbsp;
+                  <a class="cs-textlink" href="https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_fr.htm" target="_blank" rel="noopener noreferrer">Urgences UE · 112 ↗</a>
                 </p>
               </div>
-              <div class="cs-nik-box">
-                <span class="cs-nik-tag">Audit NIK 2015 · P/14/033 (2013 – 1er&nbsp;sem. 2014)</span>
-                <p style="margin-top:.45rem;">
-                  Dans 4&nbsp;régions distinctes, <strong>305 des 2&nbsp;480&nbsp;médecins</strong> inscrits ont été contrôlés (12,3&nbsp;%, irrégularités dans 130&nbsp;cas) ainsi que <strong>58 des 343&nbsp;centres de psychologie</strong> (16,9&nbsp;%), avec des irrégularités constatées dans quatre centres contrôlés sur cinq.
-                </p>
-                <p class="cs-note mt-2">
-                  Cela souligne la nécessité d’examiner la couverture, l’indépendance du contrôle et la correction documentée des manquements. Les taux de 16,9&nbsp;% (2015) et 67,1&nbsp;% (2021) ne constituent pas une amélioration nationale comparable.
-                </p>
-              </div>
+              <ul class="cs-status-list" aria-label="État d’avancement du dossier">
+                <li>Audit de la correspondance CP02 (réf.&nbsp;: annexe&nbsp;3) · 26/12/2026 <span>Disponible</span></li>
+                <li>Validation et intégration documentaires (CP04.1 / CP05) · 41&nbsp;références <span>Disponible</span></li>
+                <li>Version publique anonymisée <span>Disponible</span></li>
+                <li>Dépôt officiel auprès de la commission PETI et annexes publiques <span>Incident</span></li>
+              </ul>
             </div>
-          </aside>
+            <details class="cs-details mt-4">
+              <summary>Consulter les sources officielles et principales références citées sur cette page</summary>
+              <div class="cs-details-body">
+                <ul class="cs-refs-list">
+                  <li>
+                    <a class="cs-textlink" href="https://eur-lex.europa.eu/legal-content/FR/TXT/PDF/?uri=CELEX:12016E/TXT" target="_blank" rel="noopener noreferrer">TFUE (art.&nbsp;4.2.g, 90, 91.1.c, 153–154, 168.7 et 227) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12016M005" target="_blank" rel="noopener noreferrer">TUE (art.&nbsp;5 · subsidiarité et proportionnalité) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12016P/TXT" target="_blank" rel="noopener noreferrer">Charte des droits fondamentaux (art.&nbsp;44) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://www.europarl.europa.eu/doceo/document/lastrules/RULE-232_FR.html" target="_blank" rel="noopener noreferrer">Règlement du PE (éd.&nbsp;mai 2026, art.&nbsp;232) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02006L0126-20201101" target="_blank" rel="noopener noreferrer">Directive 2006/126/CE (permis de conduire) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://eur-lex.europa.eu/eli/dir/2025/2205/oj/fra" target="_blank" rel="noopener noreferrer">Directive (UE) 2025/2205 (révision des permis) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://eur-lex.europa.eu/eli/dir/2019/1937/oj/fra" target="_blank" rel="noopener noreferrer">Directive (UE) 2019/1937 (protection des lanceurs d’alerte) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra" target="_blank" rel="noopener noreferrer">Règlement (UE) 2016/679 (RGPD) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#datercerabis" hreflang="es" target="_blank" rel="noopener noreferrer">Espagne · RDL 6/2015 (DA 3e&nbsp;bis) (en espagnol) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://www.nik.gov.pl/plik/id,24830,vp,27578.pdf#page=60" hreflang="pl" target="_blank" rel="noopener noreferrer">Pologne · NIK P/20/030 (2021, pp.&nbsp;60–63) (en polonais) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://www.euda.europa.eu/publications/european-drug-report/2026/drug-situation-in-europe-up-to-2026_en" hreflang="en" target="_blank" rel="noopener noreferrer">EUDA · European Drug Report 2026 (en anglais) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://www.cochrane.org/evidence/CD006566_alcohol-and-drug-screening-preventing-injury-among-people-whose-job-involves-driving" hreflang="en" target="_blank" rel="noopener noreferrer">Cochrane · CD006566 (dépistage chez les conducteurs, en anglais) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://www.transportation.gov/odapc/random-testing-rates" hreflang="en" target="_blank" rel="noopener noreferrer">États-Unis · DOT Random Testing Rates 2026 (en anglais) ↗</a>
+                  </li>
+                  <li>
+                    <a class="cs-textlink" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13103.htm" hreflang="pt-BR" target="_blank" rel="noopener noreferrer">Brésil · Lei 13.103/2015 (en portugais) ↗</a>
+                  </li>
+                </ul>
+                <p class="cs-note mt-3">
+                  Note&nbsp;: la liste ci-dessus regroupe des liens publics de référence vérifiés dans la documentation interne de PROJECT CASSANDRA (Annexes&nbsp;1 et 2 et bibliographie de 41&nbsp;fiches). Les fichiers originaux de correspondance privée (D2) demeurent réservés.
+                </p>
+              </div>
+            </details>
+          </div>
+        </section>
         </div>
-      </section>
-      <!-- 4. CADRE EUROPÉEN ET PRÉCÉDENTS COMPARÉS -->
-      <section class="cs-section" id="comparado" aria-labelledby="comparado-titulo">
-        <span class="cs-section-tag">Annexe&nbsp;1 · Fondement juridique</span>
-        <h2 id="comparado-titulo">Cadre européen en vigueur et précédents comparés</h2>
-        <p class="cs-section-lead">
-          Les transports relèvent d’une compétence partagée (art.&nbsp;4.2.g, 90 et 91.1.c&nbsp;TFUE). L’Union encadre l’aptitude médicale de base pour les permis lourds, tandis que plusieurs États membres et pays tiers appliquent des modèles distincts dont l’efficacité et la proportionnalité au niveau de l’UE appellent une évaluation spécifique.
-        </p>
-        <div class="table-responsive" style="border:1px solid var(--cs-line);border-radius:6px;background:#fff;">
-          <table class="table table-striped table-hover align-middle">
-            <thead>
-              <tr>
-                <th scope="col">Juridiction / texte</th>
-                <th scope="col">Champ et calendrier clés</th>
-                <th scope="col">Supervision et observations</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>UE · Directive 2006/126/CE</strong></td>
-                <td>Groupe&nbsp;2 (catégories&nbsp;C et D)&nbsp;: examen médical initial et lors du renouvellement ordinaire (5&nbsp;ans). Validité générale jusqu’au 26/11/2029.</td>
-                <td>N’impose pas de batterie toxicologique uniforme. Distingue l’aptitude au permis de la surveillance en cours d’emploi.</td>
-              </tr>
-              <tr>
-                <td><strong>UE · Directive (UE) 2025/2205</strong></td>
-                <td>En vigueur depuis le 25/11/2025. Distingue l’alcool des drogues et médicaments (annexe&nbsp;III). Transposition générale&nbsp;: 26/11/2028&nbsp;; application générale&nbsp;: 26/11/2029.</td>
-                <td>Art.&nbsp;9.2.j–k dès le 26/11/2027&nbsp;; art.&nbsp;17 dès le 26/11/2028. Rapport d’application prévu au plus tard le 26/11/2030 (ne remplace pas l’évaluation demandée).</td>
-              </tr>
-              <tr>
-                <td><strong>Espagne · DA 3e&nbsp;bis RDL&nbsp;6/2015 / Loi&nbsp;18/2021</strong></td>
-                <td>Mandat réglementaire par décret royal prévoyant des contrôles initiaux, périodiques ou aléatoires (délai de 24&nbsp;mois à compter du 21/03/2022).</td>
-                <td>Inscrit comme action prévue au Plan annuel 2026 de la DGT. Atteste le mandat et la planification&nbsp;; <strong>mise en œuvre opérationnelle non démontrée</strong>.</td>
-              </tr>
-              <tr>
-                <td><strong>Pologne · Loi sur le transport routier</strong></td>
-                <td>Consolidation de 2025 (art.&nbsp;39j et 39k)&nbsp;: sépare l’examen médical et l’évaluation psychologique dans la surveillance professionnelle.</td>
-                <td>Point de comparaison national sur le périmètre des examens&nbsp;; non extrapolable aux autres États membres.</td>
-              </tr>
-              <tr>
-                <td><strong>États-Unis · 49&nbsp;CFR parties&nbsp;382 et 40</strong></td>
-                <td>Conducteurs titulaires d’un permis CDL&nbsp;: pré-embauche, post-accident, soupçon raisonnable, aléatoire sans préavis et reprise d’activité.</td>
-                <td>Taux minimaux FMCSA 2026&nbsp;: <strong>50&nbsp;% drogues / 10&nbsp;% alcool</strong> (sur la moyenne des postes, non en fréquence individuelle). Supervision FMCSA et registre <em>Clearinghouse</em>.</td>
-              </tr>
-              <tr>
-                <td><strong>Brésil · Lei&nbsp;13.103 / CTB art.&nbsp;148-A / Portaria&nbsp;MTE&nbsp;612/2024</strong></td>
-                <td>Permis&nbsp;C, D et E&nbsp;: fenêtre minimale de 90&nbsp;jours (échantillon kératinique), tous les 2&nbsp;ans et 6&nbsp;mois (&lt;70&nbsp;ans). Régime professionnel en vigueur depuis le 26/04/2024 (eSocial depuis le 01/08/2024).</td>
-                <td>Registre RENACH, laboratoires accrédités, contre-analyse et recours administratif sans effet suspensif (§&nbsp;4). Ne mesure pas l’altération instantanée au volant.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <!-- 5. PRÉVENTION AVEC GARANTIES -->
-      <section class="cs-section" id="garantias" aria-labelledby="garantias-titulo">
-        <span class="cs-section-tag">Garde-fous et limites</span>
-        <h2 id="garantias-titulo">Une prévention assortie de garanties juridiques et techniques</h2>
-        <div class="cs-guardrails">
-          <p><strong>Ne pas transformer le citoyen en inspecteur&nbsp;:</strong> face à un danger immédiat sur la route, il convient de contacter le <strong>112</strong> et les autorités compétentes. Un canal d’entreprise demeure complémentaire et ne se substitue jamais aux services d’urgence ni aux forces de police.</p>
-          <p><strong>Présomption d’innocence et contrôle humain&nbsp;:</strong> la réception d’un signalement citoyen ne prouve pas une infraction et ne justifie aucune mesure défavorable sans corroboration objective, réexamen humain et garanties de défense.</p>
-          <p><strong>Rigueur toxicologique et droits des travailleurs&nbsp;:</strong> détecter une exposition, diagnostiquer une dépendance et établir une altération fonctionnelle au volant requièrent des examens distincts. Un éventuel cadre commun doit respecter la proportionnalité, la prise en compte des médicaments prescrits, la confirmation analytique et la révision indépendante.</p>
-          <p><strong>Protection des données (RGPD)&nbsp;:</strong> les contrôles et les canaux exigent une base juridique (art.&nbsp;6), une dérogation spécifique pour les données de santé (art.&nbsp;9) ou relatives aux infractions et condamnations (art.&nbsp;10), la minimisation, la sécurité, l’accès cloisonné selon les fonctions (limitant l’entreprise à la conclusion d’aptitude nécessaire) et une analyse d’impact en cas de risque élevé (art.&nbsp;35).</p>
-        </div>
-      </section>
     </main>
-    <!-- 6. STATUT PETI ET RÉFÉRENCES -->
-    <section class="cs-status cs-section" id="peticion" aria-labelledby="peticion-titulo">
-      <div class="cs-wrap iv-site-main-inner">
-        <div class="cs-status-grid">
-          <div>
-            <p class="cs-status-note">Parlement européen · Commission des pétitions (PETI)</p>
-            <h2 id="peticion-titulo">État d’avancement de la pétition citoyenne</h2>
-            <p>
-              La documentation du dossier est disponible. Un incident est survenu lors de la démarche de dépôt officiel auprès de la commission des pétitions du Parlement européen (PETI), dans le cadre des articles&nbsp;232 et 233 du règlement intérieur du Parlement européen (édition de mai&nbsp;2026, Xe&nbsp;législature). La publication des annexes et la présentation institutionnelle requièrent une confirmation et une autorisation expresses.
-            </p>
-            <p class="cs-source">
-              <a class="cs-textlink" href="https://www.europarl.europa.eu/petitions/fr/home" target="_blank" rel="noopener noreferrer">Portail des pétitions du Parlement européen ↗</a>
-              &nbsp;·&nbsp;
-              <a class="cs-textlink" href="https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_fr.htm" target="_blank" rel="noopener noreferrer">Urgences UE · 112 ↗</a>
-            </p>
-          </div>
-          <ul class="cs-status-list" aria-label="État d’avancement du dossier">
-            <li>Audit de la correspondance CP02 (réf.&nbsp;: annexe&nbsp;3) · 26/12/2026 <span>Disponible</span></li>
-            <li>Validation et intégration documentaires (CP04.1 / CP05) · 41&nbsp;références <span>Disponible</span></li>
-            <li>Version publique anonymisée <span>Disponible</span></li>
-            <li>Dépôt officiel auprès de la commission PETI et annexes publiques <span>Incident</span></li>
-          </ul>
-        </div>
-        <details class="cs-details mt-4">
-          <summary>Consulter les sources officielles et principales références citées sur cette page</summary>
-          <div class="cs-details-body">
-            <ul class="cs-refs-list">
-              <li>
-                <a class="cs-textlink" href="https://eur-lex.europa.eu/legal-content/FR/TXT/PDF/?uri=CELEX:12016E/TXT" target="_blank" rel="noopener noreferrer">TFUE (art.&nbsp;4.2.g, 90, 91.1.c, 153–154, 168.7 et 227) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12016M005" target="_blank" rel="noopener noreferrer">TUE (art.&nbsp;5 · subsidiarité et proportionnalité) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12016P/TXT" target="_blank" rel="noopener noreferrer">Charte des droits fondamentaux (art.&nbsp;44) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://www.europarl.europa.eu/doceo/document/lastrules/RULE-232_FR.html" target="_blank" rel="noopener noreferrer">Règlement du PE (éd.&nbsp;mai 2026, art.&nbsp;232) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02006L0126-20201101" target="_blank" rel="noopener noreferrer">Directive 2006/126/CE (permis de conduire) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://eur-lex.europa.eu/eli/dir/2025/2205/oj/fra" target="_blank" rel="noopener noreferrer">Directive (UE) 2025/2205 (révision des permis) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://eur-lex.europa.eu/eli/dir/2019/1937/oj/fra" target="_blank" rel="noopener noreferrer">Directive (UE) 2019/1937 (protection des lanceurs d’alerte) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra" target="_blank" rel="noopener noreferrer">Règlement (UE) 2016/679 (RGPD) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#datercerabis" hreflang="es" target="_blank" rel="noopener noreferrer">Espagne · RDL 6/2015 (DA 3e&nbsp;bis) (en espagnol) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://www.nik.gov.pl/plik/id,24830,vp,27578.pdf#page=60" hreflang="pl" target="_blank" rel="noopener noreferrer">Pologne · NIK P/20/030 (2021, pp.&nbsp;60–63) (en polonais) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://www.euda.europa.eu/publications/european-drug-report/2026/drug-situation-in-europe-up-to-2026_en" hreflang="en" target="_blank" rel="noopener noreferrer">EUDA · European Drug Report 2026 (en anglais) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://www.cochrane.org/evidence/CD006566_alcohol-and-drug-screening-preventing-injury-among-people-whose-job-involves-driving" hreflang="en" target="_blank" rel="noopener noreferrer">Cochrane · CD006566 (dépistage chez les conducteurs, en anglais) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://www.transportation.gov/odapc/random-testing-rates" hreflang="en" target="_blank" rel="noopener noreferrer">États-Unis · DOT Random Testing Rates 2026 (en anglais) ↗</a>
-              </li>
-              <li>
-                <a class="cs-textlink" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13103.htm" hreflang="pt-BR" target="_blank" rel="noopener noreferrer">Brésil · Lei 13.103/2015 (en portugais) ↗</a>
-              </li>
-            </ul>
-            <p class="cs-note mt-3">
-              Note&nbsp;: la liste ci-dessus regroupe des liens publics de référence vérifiés dans la documentation interne de PROJECT CASSANDRA (Annexes&nbsp;1 et 2 et bibliographie de 41&nbsp;fiches). Les fichiers originaux de correspondance privée (D2) demeurent réservés.
-            </p>
-          </div>
-        </details>
-      </div>
-    </section>
     <footer class="iv-site-footer">
   <div class="iv-site-footer-inner">
     <span class="iv-site-identity">IceVeritas · PROJECT CASSANDRA</span><span class="iv-site-motto">Des données vérifiables face aux affirmations</span>
