@@ -36,15 +36,13 @@
         <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
         <link rel="manifest" href="site.webmanifest">
-        <link href="assets/css/bootstrap.css" rel="stylesheet">
-        <link href="assets/css/iceveritas.css" rel="stylesheet">
-        <link href="assets/css/iv-browser.css" rel="stylesheet">
+        <link rel="stylesheet" href="./assets/css/bootstrap.css">
+        <link rel="stylesheet" href="./assets/css/iceveritas.css">
+        <link rel="stylesheet" href="./assets/css/components.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
         <script defer src="assets/js/iv-browser-merkle.js"></script>
-        <link rel="stylesheet" href="assets/css/site-contact.css">
-      <link rel="stylesheet" href="assets/css/site-layout.css">
     </head>
     <body class="ivb-page iv-site-page">
         <header class="ivb-top iv-site-header">
@@ -87,84 +85,85 @@
                 </div>
             </div>
         </header>
-        <main class="ivb-content ivb-shell iv-site-main iv-site-main-inner">
-            <nav class="ivb-toc" aria-label="Contenido de la página">
-                <a href="#adquisicion" title="Adquisición">Adquisición</a>
-                <a href="#ingesta" title="Ingesta y custodia">Ingesta y custodia</a>
-                <a href="#verificacion" title="Verificación">Verificación</a>
-                <a id="ejemplo" href="/gobernanza/" title="Gobernanza y moderación digital">Gobernanza y moderación digital</a>
-                <a href="#validacion" title="Validación y límites">Validación y límites</a>
-            </nav>
-            <section id="adquisicion" aria-labelledby="ivb-acq-title">
-                <h2 id="ivb-acq-title">Documentar el contenido y su contexto</h2>
-                <p>IV Browser utiliza un entorno Chromium controlado con perfil separado y herramientas gráficas de Linux X11. El operador selecciona qué desea documentar y puede reunir varias adquisiciones bajo un mismo identificador de registro. Cada captura conserva sus propios identificadores y referencias.</p>
-                <div class="ivb-modes">
-                    <article>
-                        <h3>Página completa</h3>
-                        <p>Captura el contenido renderizado de la página, también fuera de la zona inicialmente visible, dentro de los límites del navegador y del mecanismo de captura.</p>
-                    </article>
-                    <article>
-                        <h3>Área seleccionada</h3>
-                        <p>Registra la región elegida dentro del contenido de la página cuando solo interesa un fragmento concreto.</p>
-                    </article>
-                    <article>
-                        <h3>Ventana del navegador</h3>
-                        <p>Documenta la ventana de Chromium en X11, incluyendo los elementos visibles de la interfaz y el contenido mostrado.</p>
-                    </article>
-                    <article>
-                        <h3>Región del escritorio</h3>
-                        <p>Permite adquirir una región de la pantalla en X11. El contexto visible puede abarcar elementos que queden fuera del contenido de una página web.</p>
-                    </article>
-                </div>
-                <div class="ivb-split ivb-context">
-                    <div>
-                        <h3>Artefactos nativos por captura</h3>
-                        <ul>
-                            <li>
-                                <strong>PNG:</strong> representación visual de lo adquirido.
-                            </li>
-                            <li>
-                                <strong>MHTML:</strong> archivo de página y recursos que Chromium consiga conservar.
-                            </li>
-                            <li>
-                                <strong>JSON:</strong> URL, título, fecha declarada, modo de captura, detalles técnicos y huellas de los artefactos.
-                            </li>
-                            <li>
-                                <strong>TXT:</strong> registro documental legible, contexto y observaciones del operador.
-                            </li>
-                        </ul>
-                        <p>El manifiesto de registro v2 indexa los cuatro artefactos con sus huellas SHA-256. Puede incluir múltiples capturas y una firma CMS separada.</p>
+        <main class="ivb-content iv-site-main">
+            <div class="container iv-main-content">
+                <nav class="ivb-toc iv-toc" aria-label="Contenido de la página">
+                    <a href="#adquisicion" title="Adquisición">Adquisición</a>
+                    <a href="#ingesta" title="Ingesta y custodia">Ingesta y custodia</a>
+                    <a href="#verificacion" title="Verificación">Verificación</a>
+                    <a id="ejemplo" href="/gobernanza/" title="Gobernanza y moderación digital">Gobernanza y moderación digital</a>
+                    <a href="#validacion" title="Validación y límites">Validación y límites</a>
+                </nav>
+                <section id="adquisicion" aria-labelledby="ivb-acq-title" class="iv-section iv-panel">
+                    <h2 id="ivb-acq-title" class="iv-section-title">Documentar el contenido y su contexto</h2>
+                    <p>IV Browser utiliza un entorno Chromium controlado con perfil separado y herramientas gráficas de Linux X11. El operador selecciona qué desea documentar y puede reunir varias adquisiciones bajo un mismo identificador de registro. Cada captura conserva sus propios identificadores y referencias.</p>
+                    <div class="ivb-modes">
+                        <article>
+                            <h3>Página completa</h3>
+                            <p>Captura el contenido renderizado de la página, también fuera de la zona inicialmente visible, dentro de los límites del navegador y del mecanismo de captura.</p>
+                        </article>
+                        <article>
+                            <h3>Área seleccionada</h3>
+                            <p>Registra la región elegida dentro del contenido de la página cuando solo interesa un fragmento concreto.</p>
+                        </article>
+                        <article>
+                            <h3>Ventana del navegador</h3>
+                            <p>Documenta la ventana de Chromium en X11, incluyendo los elementos visibles de la interfaz y el contenido mostrado.</p>
+                        </article>
+                        <article>
+                            <h3>Región del escritorio</h3>
+                            <p>Permite adquirir una región de la pantalla en X11. El contexto visible puede abarcar elementos que queden fuera del contenido de una página web.</p>
+                        </article>
                     </div>
-                    <div>
-                        <h3>Contexto DNS e identificación técnica</h3>
-                        <p>La adquisición registra, cuando están disponibles, resultados de resolución y consultas DNS. Esta información permite situar el dominio y documentar las observaciones técnicas durante la adquisición.</p>
-                        <div class="ivb-note">
-                            <p><strong>Distinción importante.</strong> Una IP obtenida mediante DNS no acredita la conexión efectiva del navegador. La hora registrada por el equipo tampoco equivale a una fecha certificada por una autoridad de tiempo.</p>
+                    <div class="ivb-split ivb-context">
+                        <div>
+                            <h3>Archivos nativos por captura</h3>
+                            <ul>
+                                <li>
+                                    <strong>PNG:</strong> representación visual de lo adquirido.
+                                </li>
+                                <li>
+                                    <strong>MHTML:</strong> archivo de página y recursos que Chromium consiga conservar.
+                                </li>
+                                <li>
+                                    <strong>JSON:</strong> URL, título, fecha declarada, modo de captura, detalles técnicos y huellas de los archivos.
+                                </li>
+                                <li>
+                                    <strong>TXT:</strong> registro documental legible, contexto y observaciones del operador.
+                                </li>
+                            </ul>
+                            <p>El manifiesto de registro v2 indexa los cuatro archivos con sus huellas SHA-256. Puede incluir múltiples capturas y una firma CMS separada.</p>
+                        </div>
+                        <div>
+                            <h3>Contexto DNS e identificación técnica</h3>
+                            <p>La adquisición registra, cuando están disponibles, resultados de resolución y consultas DNS. Esta información permite situar el dominio y documentar las observaciones técnicas durante la adquisición.</p>
+                            <div class="ivb-note iv-callout">
+                                <p><strong>Distinción importante.</strong> Una IP obtenida mediante DNS no acredita la conexión efectiva del navegador. La hora registrada por el equipo tampoco equivale a una fecha certificada por una autoridad de tiempo.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
-            <section id="ingesta" aria-labelledby="ivb-ing-title">
-                <h2 id="ivb-ing-title">De la adquisición al expediente portátil</h2>
-                <div class="ivb-split">
-                    <div>
-                        <ol class="ivb-timeline">
-                            <li>
-                                <strong>Incorporación controlada</strong>Ingesta puede ejecutarse como proceso independiente y observar el directorio de adquisición. Comprueba estabilidad, manifiestos y referencias de los archivos antes de incorporarlos.
-                            </li>
-                            <li>
-                                <strong>Preservación de los originales</strong>Las copias de preservación mantienen los bytes del original. Los PNG con metadatos embebidos se guardan por separado y disponen de una huella propia.
-                            </li>
-                            <li>
-                                <strong>Derivados documentales</strong>La conversión PNG a PDF facilita la consulta. El informe de conversión vincula su archivo de origen con el PDF mediante rutas, tamaños y huellas. Un PDF es un derivado, con identidad propia.
-                            </li>
-                            <li>
-                                <strong>Custodia y cierre</strong>La cadena JSONL registra operaciones encadenadas. El manifiesto de ejecución inventaría los archivos y sus relaciones. El cierre exige resolver las discrepancias que impidan finalizar de forma coherente.
-                            </li>
-                        </ol>
-                    </div>
-                    <div class="ivb-tree">
-                        <h3>Estructura de preservación</h3>
+                </section>
+                <section id="ingesta" aria-labelledby="ivb-ing-title" class="iv-section iv-panel">
+                    <h2 id="ivb-ing-title" class="iv-section-title">De la adquisición al expediente portátil</h2>
+                    <div class="ivb-split">
+                        <div>
+                            <ol class="ivb-timeline">
+                                <li>
+                                    <strong>Incorporación controlada</strong>Ingesta puede ejecutarse como proceso independiente y observar el directorio de adquisición. Comprueba estabilidad, manifiestos y referencias de los archivos antes de incorporarlos.
+                                </li>
+                                <li>
+                                    <strong>Preservación de los originales</strong>Las copias de preservación mantienen los bytes del original. Los PNG con metadatos embebidos se guardan por separado y disponen de una huella propia.
+                                </li>
+                                <li>
+                                    <strong>Derivados documentales</strong>La conversión PNG a PDF facilita la consulta. El informe de conversión vincula su archivo de origen con el PDF mediante rutas, tamaños y huellas. Un PDF es un derivado, con identidad propia.
+                                </li>
+                                <li>
+                                    <strong>Custodia y cierre</strong>La cadena JSONL registra operaciones encadenadas. El manifiesto de ejecución inventaría los archivos y sus relaciones. El cierre exige resolver las discrepancias que impidan finalizar de forma coherente.
+                                </li>
+                            </ol>
+                        </div>
+                        <div class="ivb-tree iv-tree">
+                            <h3>Estructura de preservación</h3>
                         <pre>RUN_ID/
 ├── originals/
 │   └── IV-0001/
@@ -184,56 +183,57 @@
 └── proofs/
     ├── merkle_tree_*.json
     └── recibo y token temporal (opcional)</pre>
-                        <small>Esquema ilustrativo de Beta 3. Los nombres exactos dependen del registro, la modalidad y la configuración.</small>
+                            <small>Esquema ilustrativo de Beta 3. Los nombres exactos dependen del registro, la modalidad y la configuración.</small>
+                        </div>
                     </div>
-                </div>
-                <div class="ivb-note">
-                    <p>Las rutas relativas y la separación entre originales, sellados y derivados permiten trasladar el expediente cerrado y repetir las comprobaciones sin depender del directorio inicial de adquisición. Las interrupciones y los estados pendientes se gestionan mediante mecanismos de recuperación; una discrepancia no se convierte en un éxito.</p>
-                </div>
-            </section>
-            <section id="verificacion" aria-labelledby="ivb-ver-title">
-                <h2 id="ivb-ver-title">Verificar propiedades distintas de la evidencia</h2>
-                <p>La evaluación se realiza por capas. Cada mecanismo responde a una pregunta diferente y los resultados se conservan por separado.</p>
-                <div class="ivb-crypto">
-                    <article>
-                        <h3>SHA-256 e inventarios</h3>
-                        <p>Identifican cambios en los bytes y permiten detectar archivos ausentes o modificados al contrastarlos con una referencia fiable. Los manifiestos v2 abarcan los cuatro artefactos nativos por captura.</p>
-                    </article>
-                    <article>
-                        <h3>Árbol de Merkle</h3>
-                        <p>Una raíz criptográfica compromete el conjunto inventariado y el manifiesto de cierre. Las pruebas de inclusión permiten reconstruir la raíz desde una hoja. El cierre independiente comprueba asimismo archivos, inventario y procedencia.</p>
-                    </article>
-                    <article>
-                        <h3>Firma CMS / PKCS#7</h3>
-                        <p>La firma separada del manifiesto vincula sus bytes a una clave de firma. La evaluación X.509 distingue validez matemática, certificado, cadena de confianza, huella del firmante autorizado y evidencia de revocación mediante CRL u OCSP conforme al perfil.</p>
-                    </article>
-                    <article>
-                        <h3>RFC 3161</h3>
-                        <p>Un sello validado vincula la huella del manifiesto de cierre a un instante atestiguado por la TSA. Se verifican el token, la huella (<code class="ivb-term">messageImprint</code>), la política declarada, la firma y la cadena del certificado (incluida su habilitación para sellado de tiempo), además de la solicitud, el estado de la respuesta, el <code class="ivb-term">nonce</code> si se incluyó y la revocación conforme al perfil.</p>
-                    </article>
-                    <article>
-                        <h3>OpenTimestamps y Bitcoin Core</h3>
-                        <p>El verificador temporal puede examinar la vinculación de una prueba OTS con la raíz Merkle y, cuando hay atestaciones Bitcoin, contrastarlas con un nodo configurado. Una prueba vinculada o pendiente todavía no acredita una confirmación blockchain.</p>
-                    </article>
-                    <article>
-                        <h3>Verificación independiente</h3>
-                        <p>Un tercero puede comprobar un expediente trasladado mediante los archivos, manifiestos y pruebas. Las anclas de confianza, políticas y referencias autorizadas deben proceder de un canal independiente de la evidencia que se verifica.</p>
-                    </article>
-                </div>
-                <div class="ivb-note">
-                    <p>El resultado de integridad, la validez de una firma y la existencia del manifiesto en un determinado momento no demuestran por sí solos que una afirmación registrada sea verdadera, quién creó el contenido remoto o el instante exacto en que se produjo. Su interpretación exige contexto y una metodología de custodia adecuada.</p>
-                </div>
-            </section>
-            <section id="validacion" aria-labelledby="ivb-verification-title">
-                <h2 id="ivb-verification-title">Estado técnico de la Beta 3</h2>
-                <p>La validación técnica del software se documenta en los informes de desarrollo del proyecto, disponibles según la versión y el alcance de cada prueba.</p>
-                <h3>Entorno y límites</h3>
-                <p>El entorno de adquisición gráfica ensayado es Linux X11 con Chromium compatible. La portabilidad del expediente permite verificarlo en una instalación independiente; eso no equivale a validar todos los sistemas operativos, navegadores, condiciones de red ni modalidades de almacenamiento. El estado de la Beta 3 no supone una certificación normativa ni una declaración de admisibilidad jurídica, conformidad eIDAS o cualificación de firma o TSA.</p>
-                <h3>Documentación y código</h3>
-                <p>La documentación del proyecto recoge arquitectura, adquisición, configuración, formatos, Ingesta, firma y validación temporal. Consulta el repositorio para conocer las instrucciones de cada versión disponible y sus dependencias.</p>
-                <p><a href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="GigaVeritas Digital Data Suite · GitHub">GigaVeritas Digital Data Suite · GitHub ↗</a></p>
-                <p class="ivb-refnote">Referencia técnica: documentación e informes de desarrollo del proyecto.</p>
-            </section>
+                    <div class="ivb-note iv-callout">
+                        <p>Las rutas relativas y la separación entre originales, sellados y derivados permiten trasladar el expediente cerrado y repetir las comprobaciones sin depender del directorio inicial de adquisición. Las interrupciones y los estados pendientes se gestionan mediante mecanismos de recuperación; una discrepancia no se convierte en un éxito.</p>
+                    </div>
+                </section>
+                <section id="verificacion" aria-labelledby="ivb-ver-title" class="iv-section iv-panel">
+                    <h2 id="ivb-ver-title" class="iv-section-title">Verificar propiedades distintas de la evidencia</h2>
+                    <p>La evaluación se realiza por capas. Cada mecanismo responde a una pregunta diferente y los resultados se conservan por separado.</p>
+                    <div class="ivb-crypto">
+                        <article>
+                            <h3>SHA-256 e inventarios</h3>
+                            <p>Identifican cambios en los bytes y permiten detectar archivos ausentes o modificados al contrastarlos con una referencia fiable. Los manifiestos v2 abarcan los cuatro archivos nativos por captura.</p>
+                        </article>
+                        <article>
+                            <h3>Árbol de Merkle</h3>
+                            <p>Una raíz criptográfica compromete el conjunto inventariado y el manifiesto de cierre. Las pruebas de inclusión permiten reconstruir la raíz desde una hoja. El cierre independiente comprueba asimismo archivos, inventario y procedencia.</p>
+                        </article>
+                        <article>
+                            <h3>Firma CMS / PKCS#7</h3>
+                            <p>La firma separada del manifiesto vincula sus bytes a una clave de firma. La evaluación X.509 distingue validez matemática, certificado, cadena de confianza, huella del firmante autorizado y evidencia de revocación mediante CRL u OCSP conforme al perfil.</p>
+                        </article>
+                        <article>
+                            <h3>RFC 3161</h3>
+                            <p>Un sello validado vincula la huella del manifiesto de cierre a un instante atestiguado por la TSA. Se verifican el token, la huella (<code class="ivb-term">messageImprint</code>), la política declarada, la firma y la cadena del certificado (incluida su habilitación para sellado de tiempo), además de la solicitud, el estado de la respuesta, el <code class="ivb-term">nonce</code> si se incluyó y la revocación conforme al perfil.</p>
+                        </article>
+                        <article>
+                            <h3>OpenTimestamps y Bitcoin Core</h3>
+                            <p>El verificador temporal puede examinar la vinculación de una prueba OTS con la raíz Merkle y, cuando hay atestaciones Bitcoin, contrastarlas con un nodo configurado. Una prueba vinculada o pendiente todavía no acredita una confirmación blockchain.</p>
+                        </article>
+                        <article>
+                            <h3>Verificación independiente</h3>
+                            <p>Un tercero puede comprobar un expediente trasladado mediante los archivos, manifiestos y pruebas. Las anclas de confianza, políticas y referencias autorizadas deben proceder de un canal independiente de la evidencia que se verifica.</p>
+                        </article>
+                    </div>
+                    <div class="ivb-note iv-callout">
+                        <p>El resultado de integridad, la validez de una firma y la existencia del manifiesto en un determinado momento no demuestran por sí solos que una afirmación registrada sea verdadera, quién creó el contenido remoto o el instante exacto en que se produjo. Su interpretación exige contexto y una metodología de custodia adecuada.</p>
+                    </div>
+                </section>
+                <section id="validacion" aria-labelledby="ivb-verification-title" class="iv-section iv-panel">
+                    <h2 id="ivb-verification-title" class="iv-section-title">Estado técnico de la Beta 3</h2>
+                    <p>La validación técnica del software se documenta en los informes de desarrollo del proyecto, disponibles según la versión y el alcance de cada prueba.</p>
+                    <h3>Entorno y límites</h3>
+                    <p>El entorno de adquisición gráfica ensayado es Linux X11 con Chromium compatible. La portabilidad del expediente permite verificarlo en una instalación independiente; eso no equivale a validar todos los sistemas operativos, navegadores, condiciones de red ni modalidades de almacenamiento. El estado de la Beta 3 no supone una certificación normativa ni una declaración de admisibilidad jurídica, conformidad eIDAS o cualificación de firma o TSA.</p>
+                    <h3>Documentación y código</h3>
+                    <p>La documentación del proyecto recoge arquitectura, adquisición, configuración, formatos, Ingesta, firma y validación temporal. Consulta el repositorio para conocer las instrucciones de cada versión disponible y sus dependencias.</p>
+                    <p><a href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="GigaVeritas Digital Data Suite · GitHub">GigaVeritas Digital Data Suite · GitHub ↗</a></p>
+                    <p class="ivb-refnote">Referencia técnica: documentación e informes de desarrollo del proyecto.</p>
+                </section>
+            </div>
         </main>
  <footer class="iv-site-footer">
   <div class="iv-site-footer-inner">
