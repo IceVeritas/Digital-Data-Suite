@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visor documental — ots_bitcoin_core_verify_20261230T215541Z.json</title>
+  <style>
+    :root {
+      --bg: #08131f;
+      --bg-alt: #0d1d2f;
+      --surface: #12263d;
+      --surface-2: #17304d;
+      --border: #254567;
+      --border-soft: #1d3855;
+      --text: #e6f1ff;
+      --text-muted: #9eb4cc;
+      --text-dim: #738da8;
+      --accent: #00d4ff;
+      --accent-soft: rgba(0, 212, 255, 0.14);
+      --ok: #2dd4bf;
+      --ok-soft: rgba(45, 212, 191, 0.14);
+      --warn: #f5a623;
+      --warn-soft: rgba(245, 166, 35, 0.13);
+      --warn-border: rgba(245, 166, 35, 0.45);
+      --muted-badge: #94a3b8;
+      --muted-soft: rgba(148, 163, 184, 0.14);
+      --code-bg: #07101a;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f3f6fa;
+      --bg-alt: #e8eef5;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f1f33;
+      --text-muted: #3b5068;
+      --text-dim: #5e748d;
+      --accent: #0369a1;
+      --accent-soft: rgba(3, 105, 161, 0.10);
+      --ok: #0f766e;
+      --ok-soft: rgba(15, 118, 110, 0.10);
+      --warn: #b45309;
+      --warn-soft: rgba(245, 158, 11, 0.11);
+      --warn-border: rgba(180, 83, 9, 0.35);
+      --muted-badge: #475569;
+      --muted-soft: rgba(100, 116, 139, 0.12);
+      --code-bg: #f1f5f9;
+      --shadow: 0 6px 20px rgba(15, 31, 51, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 20px 60px; }
+    .site-header { background: linear-gradient(135deg, #0b1929 0%, #142b45 65%, #0f253c 100%); color: #e6f1ff; border-bottom: 1px solid #244162; padding: 24px 0 20px; }
+    html[data-theme="light"] .site-header { background: linear-gradient(135deg, #10253c 0%, #142b45 100%); border-bottom-color: #1e3a5f; }
+    .header-inner { max-width: 1260px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .brand-eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #00d4ff; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: #00d4ff; box-shadow: 0 0 10px rgba(0, 212, 255, 0.8); display: inline-block; }
+    .header-title { margin: 0; font-size: clamp(1.2rem, 2.2vw, 1.75rem); font-weight: 750; letter-spacing: -0.015em; word-break: break-word; }
+    .header-meta { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.82rem; color: #b7cae0; }
+    .header-meta span strong { color: #e6f1ff; font-weight: 600; }
+    .header-badges { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn { appearance: none; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 8px; padding: 7px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s, border-color 0.15s, color 0.15s; font-family: var(--font-sans); }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-header { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); color: #e6f1ff; }
+    .btn-header:hover { background: rgba(0, 212, 255, 0.18); border-color: #00d4ff; color: #fff; }
+    .btn-sm { padding: 4px 9px; font-size: 0.76rem; border-radius: 6px; }
+    .btn-active, .filter-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .btn.copied { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em; border: 1px solid transparent; white-space: nowrap; }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(45, 212, 191, 0.38); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(0, 212, 255, 0.38); }
+    .badge-muted { background: var(--muted-soft); color: var(--muted-badge); border-color: rgba(148, 163, 184, 0.32); }
+    .site-header .badge-ok { background: rgba(45, 212, 191, 0.18); color: #5eead4; border-color: rgba(94, 234, 212, 0.4); }
+    .site-header .badge-warn { background: rgba(245, 166, 35, 0.2); color: #fbbf24; border-color: rgba(251, 191, 36, 0.45); }
+    .tabs-bar { position: sticky; top: 0; z-index: 40; background: var(--bg-alt); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); }
+    .tabs-inner { max-width: 1260px; margin: 0 auto; padding: 0 20px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
+    .tab-btn { appearance: none; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--text-muted); padding: 13px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: var(--font-sans); transition: color 0.15s, border-color 0.15s; }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .section { margin-top: 24px; }
+    .section[hidden] { display: none !important; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .section-title { margin: 0; font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+    .section-title .accent-bar { width: 4px; height: 18px; border-radius: 2px; background: var(--accent); display: inline-block; }
+    .section-sub { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+    .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); font-weight: 700; }
+    .kpi-value { margin-top: 6px; font-size: 1.38rem; font-weight: 750; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .kpi-note { margin-top: 5px; font-size: 0.78rem; color: var(--text-muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .alert-banner { background: var(--warn-soft); border: 1px solid var(--warn-border); border-left: 4px solid var(--warn); border-radius: var(--radius); padding: 16px 20px; }
+    .alert-title { margin: 0 0 10px; font-size: 0.94rem; font-weight: 750; color: var(--warn); display: flex; align-items: center; gap: 8px; }
+    .alert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .alert-item { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.82rem; }
+    .alert-item .k { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-dim); margin-bottom: 3px; }
+    .alert-item .v { font-family: var(--font-mono); font-weight: 700; color: var(--text); word-break: break-word; font-size: 0.79rem; }
+    .alert-item .sub { margin-top: 4px; font-size: 0.76rem; color: var(--text-muted); word-break: break-word; }
+    .alert-foot { margin: 0; font-size: 0.83rem; color: var(--text); }
+    .field-label { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); font-weight: 700; margin-bottom: 4px; }
+    .hash-box { background: var(--code-bg); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); padding: 10px 12px; font-family: var(--font-mono); font-size: 0.8rem; word-break: break-all; letter-spacing: 0.015em; color: var(--text); margin: 8px 0 10px; }
+    .table-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--border-soft); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
+    th { background: var(--surface-2); color: var(--text-muted); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; padding: 9px 11px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 8px 11px; border-bottom: 1px solid var(--border-soft); vertical-align: top; word-break: break-word; }
+    tr:last-child td { border-bottom: none; }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .timeline-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+    .tl-node { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); padding: 10px 12px; }
+    .tl-node .t-delta { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--accent); }
+    .tl-node .t-title { font-size: 0.8rem; font-weight: 700; margin-top: 2px; }
+    .tl-node .t-utc { font-family: var(--font-mono); font-size: 0.73rem; color: var(--text-muted); margin-top: 3px; word-break: break-all; }
+    .svg-box { background: var(--code-bg); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); padding: 12px; overflow-x: auto; position: relative; }
+    .svg-box svg { display: block; max-width: 100%; height: auto; }
+    .tooltip { position: fixed; z-index: 100; pointer-events: none; background: #071320; color: #e6f1ff; border: 1px solid #00d4ff; border-radius: 8px; padding: 8px 11px; font-size: 0.77rem; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); max-width: 340px; opacity: 0; transform: translateY(4px); transition: opacity 0.1s ease, transform 0.1s ease; }
+    .tooltip.visible { opacity: 1; transform: translateY(0); }
+    .tooltip .tt-title { font-weight: 700; color: #00d4ff; margin-bottom: 3px; }
+    .tooltip .tt-line { font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.4; word-break: break-all; }
+    .hdr-seg { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+    .seg-box { border-radius: 6px; padding: 5px 8px; font-family: var(--font-mono); font-size: 0.7rem; border: 1px solid var(--border); background: var(--surface-2); }
+    .seg-box strong { display: block; color: var(--accent); font-size: 0.67rem; }
+    .note-inline { margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 7px; padding: 8px 11px; }
+    .note-inline strong { color: var(--text); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .json-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .search-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; min-width: 240px; }
+    .search-input { background: var(--code-bg); border: 1px solid var(--border); color: var(--text); border-radius: 7px; padding: 7px 11px; font-size: 0.84rem; font-family: var(--font-mono); min-width: 220px; flex: 1; max-width: 400px; }
+    .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .json-pre { background: var(--code-bg); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); padding: 14px; margin: 0; overflow: auto; max-height: 620px; font-size: 0.79rem; line-height: 1.5; color: var(--text); tab-size: 2; }
+    .json-line { display: block; padding: 0 4px; border-radius: 3px; }
+    .json-line.hit { background: rgba(245, 166, 35, 0.16); }
+    .json-line.dim { opacity: 0.3; }
+    .j-key { color: #7dd3fc; } .j-str { color: #6ee7b7; } .j-num { color: #fbbf24; } .j-bool { color: #f472b6; } .j-null { color: #94a3b8; font-style: italic; }
+    html[data-theme="light"] .j-key { color: #0369a1; } html[data-theme="light"] .j-str { color: #047857; } html[data-theme="light"] .j-num { color: #b45309; } html[data-theme="light"] .j-bool { color: #be185d; } html[data-theme="light"] .j-null { color: #64748b; }
+    mark.hl { background: #f5a623; color: #08131f; border-radius: 2px; padding: 0 1px; }
+    .footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--border-soft); font-size: 0.78rem; color: var(--text-dim); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    @media print {
+      body { background: #fff !important; color: #0f1f33 !important; }
+      .tabs-bar, .header-actions, .copy-btn, .json-toolbar, .filter-bar { display: none !important; }
+      .section[hidden] { display: block !important; }
+      .card, .kpi-card, .alert-banner { box-shadow: none !important; break-inside: avoid; }
+      .json-pre { max-height: none !important; overflow: visible !important; }
+      .container { max-width: 100%; padding: 0 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <div class="brand-eyebrow"><span class="brand-dot"></span> IceVeritas · Visor de Verificación OpenTimestamps / Bitcoin Core</div>
+        <h1 class="header-title">ots_bitcoin_core_verify_20261230T215541Z.json</h1>
+        <div class="header-meta" id="hdr-meta-line"></div>
+        <div class="header-badges" id="hdr-badges"></div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-header" id="theme-toggle" type="button">Modo Informe (Claro)</button>
+        <button class="btn btn-header" id="print-btn" type="button">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Secciones del visor">
+    <div class="tabs-inner">
+      <button class="tab-btn active" type="button" data-tab="all">Resumen completo</button>
+      <button class="tab-btn" type="button" data-tab="target">Objetivo y Recibo</button>
+      <button class="tab-btn" type="button" data-tab="attestations">Atestaciones Bitcoin</button>
+      <button class="tab-btn" type="button" data-tab="node">Nodo Bitcoin Core</button>
+      <button class="tab-btn" type="button" data-tab="json">JSON Crudo</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="section" data-section="summary" id="sec-kpis">
+      <div class="grid-kpi" id="kpi-grid"></div>
+    </section>
+
+    <section class="section" data-section="summary" id="sec-warnings">
+      <div class="alert-banner">
+        <h2 class="alert-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          Alcance y advertencias de observación registradas en el archivo
+        </h2>
+        <div class="alert-grid" id="warning-grid"></div>
+        <p class="alert-foot">
+          Este informe refleja las comprobaciones ejecutadas localmente contra un nodo Bitcoin Core podado; no incrusta los bytes del archivo <code>.ots</code> ni del archivo <code>target</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" data-section="target" id="sec-target">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Objetivo (<code>target</code>), recibo OpenTimestamps y comprobaciones</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="field-label">Archivo objetivo (target)</div>
+          <div class="mono" style="font-size:0.9rem; font-weight:700; word-break:break-all;" id="target-name"></div>
+          <div class="field-label" style="margin-top:12px;">target_sha256</div>
+          <div class="hash-box" id="target-hash"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-sm copy-btn" type="button" id="copy-target-btn">Copiar target_sha256</button>
+            <span class="badge badge-ok" id="target-match-badge"></span>
+          </div>
+          <div class="note-inline">
+            <strong>Verificación cruzada en la sesión de análisis (30 dic 2026):</strong> la copia adjunta de <code>merkle_tree_20261229T125856Z_d552b4f8_20261229T130850Z.json</code> (129.024 B) registró SHA-256 <code>4e2394a992f4347a6c91fcb360254b13d573bb67038e93f810ac571dd9463b9d</code>, distinto del valor superior.
+          </div>
+        </div>
+        <div class="card">
+          <div class="field-label">Recibo OpenTimestamps (receipt)</div>
+          <div class="mono" style="font-size:0.87rem; font-weight:700; word-break:break-all;" id="receipt-name"></div>
+          <div class="field-label" style="margin-top:10px;">receipt_sha256 (actualizado · <span id="receipt-size"></span>)</div>
+          <div class="hash-box" id="receipt-hash"></div>
+          <button class="btn btn-sm copy-btn" type="button" id="copy-receipt-btn">Copiar receipt_sha256</button>
+          <div class="field-label" style="margin-top:12px;">original_receipt_sha256</div>
+          <div class="hash-box" id="orig-receipt-hash"></div>
+          <button class="btn btn-sm copy-btn" type="button" id="copy-orig-btn">Copiar original_receipt_sha256</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="field-label">Banderas globales de integridad y línea temporal exacta</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador</th><th>Valor literal</th><th>Nota</th></tr></thead>
+            <tbody id="flags-body"></tbody>
+          </table>
+        </div>
+        <div class="field-label" style="margin-top:16px;">Línea temporal desde la 1.ª atestación (bloque 982176) hasta la verificación</div>
+        <div class="timeline-strip" id="timeline-strip"></div>
+      </div>
+    </section>
+
+    <section class="section" data-section="attestations" id="sec-chain">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Cadena de anclaje Bitcoin Core (orden ascendente por altura)</h2>
+        <div class="filter-bar">
+          <button class="btn btn-sm filter-btn active" type="button" data-sort="asc">Orden por altura (asc)</button>
+          <button class="btn btn-sm filter-btn" type="button" data-sort="orig">Orden original JSON</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="svg-box" id="chain-svg-box"></div>
+      </div>
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <div class="field-label">Confirmaciones por bloque (respecto al tip 982.363)</div>
+          <div class="svg-box" id="conf-svg-box" style="margin-top:8px;"></div>
+        </div>
+        <div class="card">
+          <div class="field-label">Transacciones incluidas por bloque (<code>nTx</code>)</div>
+          <div class="svg-box" id="ntx-svg-box" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-section="attestations" id="sec-att-cards">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Detalle criptográfico de las 4 atestaciones y cabeceras (80 bytes)</h2>
+      </div>
+      <div id="attestations-container" style="display:flex; flex-direction:column; gap:16px;"></div>
+    </section>
+
+    <section class="section" data-section="node" id="sec-node">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Estado del nodo Bitcoin Core (<code>bitcoin_core</code>)</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="field-label">Consenso y cadena activa</div>
+          <div class="table-wrap"><table><tbody id="node-chain-body"></tbody></table></div>
+          <div class="field-label" style="margin-top:14px;">bestblockhash</div>
+          <div class="hash-box" id="bestblock-hash"></div>
+          <button class="btn btn-sm copy-btn" type="button" id="copy-best-btn">Copiar bestblockhash</button>
+        </div>
+        <div class="card">
+          <div class="field-label">Almacenamiento, poda y alertas</div>
+          <div class="table-wrap"><table><tbody id="node-disk-body"></tbody></table></div>
+          <div class="field-label" style="margin-top:14px;">Uso respecto a <code>prune_target_size</code> y ventana retenida</div>
+          <div class="svg-box" id="prune-svg-box" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-section="json" id="sec-json">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Inspector JSON Crudo</h2>
+      </div>
+      <div class="card">
+        <div class="json-toolbar">
+          <div class="search-group">
+            <input class="search-input" id="json-search" type="search" placeholder="Buscar en el JSON (ej.: 982176, merkle_root, pruned, PASS)..." aria-label="Buscar en el JSON">
+            <span class="badge badge-muted" id="json-match-count">0 líneas</span>
+            <label style="font-size:0.79rem; color:var(--text-muted); display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="json-only-hits"> Solo líneas coincidentes
+            </label>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm copy-btn" type="button" id="copy-json-btn">Copiar JSON completo</button>
+            <button class="btn btn-sm" type="button" id="download-json-btn">Descargar .json</button>
+          </div>
+        </div>
+        <pre class="json-pre" id="json-pre" tabindex="0"></pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Archivo representado: <code>ots_bitcoin_core_verify_20261230T215541Z.json</code> · Esquema: <code id="ftr-schema"></code></div>
+      <div>Visor local autónomo sin dependencias ni peticiones externas.</div>
+    </footer>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <script>
+    const RAW_OTS = {
+      "schema": "iceveritas.ots_bitcoin_core_verification.v2",
+      "started_utc": "2026-12-30T21:55:41.165249+00:00",
+      "receipt": "merkle_tree_20261229T125856Z_d552b4f8_20261229T130850Z.json.ots",
+      "receipt_sha256": "db0b20cf69d3d329355dc7bf9fa756fcc8462c2b89268114486eed7f04180508",
+      "receipt_size_bytes": 4882,
+      "original_receipt_sha256": "40d358603b118242bb0b8ff7a8101005bc4f81e9f48bed5b576c784f1ddc3ede",
+      "target": "merkle_tree_20261229T125856Z_d552b4f8_20261229T130850Z.json",
+      "target_sha256": "141eb5cce67513c4b022c3e07e5cebd8f4278bebaca517b61cc33882c5f8b6de",
+      "target_digest_match": true,
+      "bitcoin_core": {
+        "chain": "main",
+        "blocks": 982363,
+        "headers": 982363,
+        "bestblockhash": "00000000000000000000d9cc197a7717c665c8c90824607760db834b0a0bdb55",
+        "bits": "170238da",
+        "target": "0000000000000000000238da0000000000000000000000000000000000000000",
+        "difficulty": 126670117964737.3,
+        "time": 1798667231,
+        "mediantime": 1798665082,
+        "verificationprogress": 1,
+        "initialblockdownload": false,
+        "chainwork": "000000000000000000000000000000000000000164c1500cc11668e5720d6448",
+        "size_on_disk": 985873058,
+        "pruned": true,
+        "pruneheight": 981883,
+        "automatic_pruning": true,
+        "prune_target_size": 1048576000,
+        "warnings": []
+      },
+      "expected_block_heights": [982176, 982180, 982183, 982224],
+      "attestations": [
+        {
+          "height": 982224,
+          "status": "VERIFIED",
+          "ots_attestation_valid": true,
+          "ots_attestation_message_hex": "6e58e13ab7045a3ed2a71b8f286489d3e0c275daa9c3b2ed2621936fc68880dc",
+          "blockhash": "000000000000000000011d74d5abdb194d13adf15d5959022644a589d275791c",
+          "blockhash_recalculated": "000000000000000000011d74d5abdb194d13adf15d5959022644a589d275791c",
+          "blockhash_match": true,
+          "block_header_hex": "00005425a81f2f76d7b2415d49a9dbc0d37bb33cc64d3fd14c98010000000000000000006e58e13ab7045a3ed2a71b8f286489d3e0c275daa9c3b2ed2621936fc68880dc924a346bda38021750e7e82e",
+          "merkle_root": "dc8088c66f932126edb2c3a9da75c2e0d38964288f1ba7d23e5a04b73ae1586e",
+          "merkle_root_match": true,
+          "bits": "170238da",
+          "pow_target": "0000000000000000000238da0000000000000000000000000000000000000000",
+          "proof_of_work_valid": true,
+          "active_chain": true,
+          "confirmations": 140,
+          "attested_time_unix": 1798589074,
+          "attested_time_utc": "2026-12-30T00:04:34+00:00",
+          "block_header": {
+            "hash": "000000000000000000011d74d5abdb194d13adf15d5959022644a589d275791c",
+            "confirmations": 140,
+            "height": 982224,
+            "version": 626262016,
+            "versionHex": "25540000",
+            "merkleroot": "dc8088c66f932126edb2c3a9da75c2e0d38964288f1ba7d23e5a04b73ae1586e",
+            "time": 1798589074,
+            "mediantime": 1798584613,
+            "nonce": 787015504,
+            "bits": "170238da",
+            "target": "0000000000000000000238da0000000000000000000000000000000000000000",
+            "difficulty": 126670117964737.3,
+            "chainwork": "00000000000000000000000000000000000000016482c232f8babe8e7bfddc3e",
+            "nTx": 3253,
+            "previousblockhash": "00000000000000000001984cd13f4dc63cb37bd3c0dba9495d41b2d7762f1fa8",
+            "nextblockhash": "0000000000000000000055583fef457aad9fe970cba349957912cecc4f18ed60"
+          }
+        },
+        {
+          "height": 982176,
+          "status": "VERIFIED",
+          "ots_attestation_valid": true,
+          "ots_attestation_message_hex": "99c92b2a1b2118d079029153574258856cc65bd7fe24b178e12fa3139a462083",
+          "blockhash": "000000000000000000007c60bb7547cc184af0f143d3849d3aa18e15625e5041",
+          "blockhash_recalculated": "000000000000000000007c60bb7547cc184af0f143d3849d3aa18e15625e5041",
+          "blockhash_match": true,
+          "block_header_hex": "0080f22311369f5774fec2f61f350ab533c30ab9e463308b019f0000000000000000000099c92b2a1b2118d079029153574258856cc65bd7fe24b178e12fa3139a462083b1b8336bda380217d6812ff7",
+          "merkle_root": "8320469a13a32fe178b124fed75bc66c8558425753910279d018211b2a2bc999",
+          "merkle_root_match": true,
+          "bits": "170238da",
+          "pow_target": "0000000000000000000238da0000000000000000000000000000000000000000",
+          "proof_of_work_valid": true,
+          "active_chain": true,
+          "confirmations": 188,
+          "attested_time_unix": 1798551729,
+          "attested_time_utc": "2026-12-29T13:42:09+00:00",
+          "block_header": {
+            "hash": "000000000000000000007c60bb7547cc184af0f143d3849d3aa18e15625e5041",
+            "confirmations": 188,
+            "height": 982176,
+            "version": 603095040,
+            "versionHex": "23f28000",
+            "merkleroot": "8320469a13a32fe178b124fed75bc66c8558425753910279d018211b2a2bc999",
+            "time": 1798551729,
+            "mediantime": 1798550048,
+            "nonce": 4147085782,
+            "bits": "170238da",
+            "target": "0000000000000000000238da0000000000000000000000000000000000000000",
+            "difficulty": 126670117964737.3,
+            "chainwork": "0000000000000000000000000000000000000001646d283c7c4a0ddd1dcffa9e",
+            "nTx": 4704,
+            "previousblockhash": "000000000000000000009f018b3063e4b90ac333b50a351ff6c2fe74579f3611",
+            "nextblockhash": "000000000000000000007dae385568540b093d273284ba7d056d0b94c84e5beb"
+          }
+        },
+        {
+          "height": 982183,
+          "status": "VERIFIED",
+          "ots_attestation_valid": true,
+          "ots_attestation_message_hex": "8dc4ad4a823f82a708c1a3cde4366f5820e5f546dd1f26406c6d3a168ca604f4",
+          "blockhash": "000000000000000000010c71b233b6732fb6ece95cf80fbda528ce2c81e550b5",
+          "blockhash_recalculated": "000000000000000000010c71b233b6732fb6ece95cf80fbda528ce2c81e550b5",
+          "blockhash_match": true,
+          "block_header_hex": "00204120d8626f0395aa9abc7bab655c079246ac127624864535020000000000000000008dc4ad4a823f82a708c1a3cde4366f5820e5f546dd1f26406c6d3a168ca604f458c7336bda38021764d3f695",
+          "merkle_root": "f404a68c163a6d6c40261fdd46f5e520586f36e4cda3c108a7823f824aadc48d",
+          "merkle_root_match": true,
+          "bits": "170238da",
+          "pow_target": "0000000000000000000238da0000000000000000000000000000000000000000",
+          "proof_of_work_valid": true,
+          "active_chain": true,
+          "confirmations": 181,
+          "attested_time_unix": 1798555480,
+          "attested_time_utc": "2026-12-29T14:44:40+00:00",
+          "block_header": {
+            "hash": "000000000000000000010c71b233b6732fb6ece95cf80fbda528ce2c81e550b5",
+            "confirmations": 181,
+            "height": 982183,
+            "version": 541138944,
+            "versionHex": "20412000",
+            "merkleroot": "f404a68c163a6d6c40261fdd46f5e520586f36e4cda3c108a7823f824aadc48d",
+            "time": 1798555480,
+            "mediantime": 1798552133,
+            "nonce": 2515981156,
+            "bits": "170238da",
+            "target": "0000000000000000000238da0000000000000000000000000000000000000000",
+            "difficulty": 126670117964737.3,
+            "chainwork": "000000000000000000000000000000000000000164704eb06e6fd24c50e15630",
+            "nTx": 7555,
+            "previousblockhash": "00000000000000000002354586247612ac4692075c65ab7bbc9aaa95036f62d8",
+            "nextblockhash": "00000000000000000001ce7446031a9900efd55d0a51fec90df0adbddaade917"
+          }
+        },
+        {
+          "height": 982180,
+          "status": "VERIFIED",
+          "ots_attestation_valid": true,
+          "ots_attestation_message_hex": "3cd7c745c7f66c20e3c3637ee75c2754b832c3a67848cd2aa3bd47b4a7f55b16",
+          "blockhash": "000000000000000000003640b3806fd83b07f9892f987867e0ec06f71a858aff",
+          "blockhash_recalculated": "000000000000000000003640b3806fd83b07f9892f987867e0ec06f71a858aff",
+          "blockhash_match": true,
+          "block_header_hex": "00e00020c9fdcd1cf12cdedf43a0ab104e9d08c7f325d4f3ca49000000000000000000003cd7c745c7f66c20e3c3637ee75c2754b832c3a67848cd2aa3bd47b4a7f55b1654c1336bda380217467d4690",
+          "merkle_root": "165bf5a7b447bda32acd4878a6c332b854275ce77e63c3e3206cf6c745c7d73c",
+          "merkle_root_match": true,
+          "bits": "170238da",
+          "pow_target": "0000000000000000000238da0000000000000000000000000000000000000000",
+          "proof_of_work_valid": true,
+          "active_chain": true,
+          "confirmations": 184,
+          "attested_time_unix": 1798553940,
+          "attested_time_utc": "2026-12-29T14:19:00+00:00",
+          "block_header": {
+            "hash": "000000000000000000003640b3806fd83b07f9892f987867e0ec06f71a858aff",
+            "confirmations": 184,
+            "height": 982180,
+            "version": 536928256,
+            "versionHex": "2000e000",
+            "merkleroot": "165bf5a7b447bda32acd4878a6c332b854275ce77e63c3e3206cf6c745c7d73c",
+            "time": 1798553940,
+            "mediantime": 1798551569,
+            "nonce": 2420538694,
+            "bits": "170238da",
+            "target": "0000000000000000000238da0000000000000000000000000000000000000000",
+            "difficulty": 126670117964737.3,
+            "chainwork": "0000000000000000000000000000000000000001646ef51106a8c7413afe7816",
+            "nTx": 5366,
+            "previousblockhash": "0000000000000000000049caf3d425f3c7089d4e10aba043dfde2cf11ccdfdc9",
+            "nextblockhash": "0000000000000000000126dc7ad92f2b86762218e53b17a6df78c24dc5ba38d3"
+          }
+        }
+      ],
+      "attestations_total": 4,
+      "attestations_verified": 4,
+      "block_heights_match": true,
+      "receipt_unchanged": true,
+      "target_unchanged": true,
+      "original_receipt_unchanged": true,
+      "status": "PASS",
+      "completed_utc": "2026-12-30T21:55:41.607471+00:00"
+    };
+
+    const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    const fmt = (n, d = 2) => Number(n).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmtInt = (n) => Number(n).toLocaleString("es-ES");
+    const unixToIso = (u) => new Date(u * 1000).toISOString().replace(".000Z", "+00:00");
+    const deltaLabel = (ms) => {
+      const s = Math.round(ms / 1000);
+      if (s < 60) return `+${s} s`;
+      if (s < 3600) return `+${Math.floor(s/60)} min ${s%60} s`;
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      return `+${h} h ${m} min`;
+    };
+    function copyText(text, btn, label) {
+      const done = () => { btn.classList.add("copied"); btn.textContent = "Copiado"; setTimeout(() => { btn.classList.remove("copied"); btn.textContent = label; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      else fallbackCopy(text, done);
+    }
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch(e){} document.body.removeChild(ta); cb();
+    }
+
+    const tooltip = document.getElementById("tooltip");
+    function bindTooltips(root) {
+      root.querySelectorAll("[data-tt-title]").forEach((el) => {
+        el.addEventListener("mouseenter", (ev) => {
+          tooltip.innerHTML = `<div class="tt-title">${esc(el.getAttribute("data-tt-title"))}</div><div class="tt-line">${esc(el.getAttribute("data-tt-body"))}</div>`;
+          tooltip.classList.add("visible");
+          tooltip.style.left = Math.min(window.innerWidth - 360, ev.clientX + 14) + "px";
+          tooltip.style.top = (ev.clientY + 14) + "px";
+        });
+        el.addEventListener("mousemove", (ev) => {
+          tooltip.style.left = Math.min(window.innerWidth - 360, ev.clientX + 14) + "px";
+          tooltip.style.top = (ev.clientY + 14) + "px";
+        });
+        el.addEventListener("mouseleave", () => tooltip.classList.remove("visible"));
+      });
+    }
+
+    const bc = RAW_OTS.bitcoin_core;
+    const elapsedMs = Date.parse(RAW_OTS.completed_utc) - Date.parse(RAW_OTS.started_utc);
+    const attAsc = [...RAW_OTS.attestations].sort((a, b) => a.height - b.height);
+    const confMin = Math.min(...attAsc.map(a => a.confirmations));
+    const confMax = Math.max(...attAsc.map(a => a.confirmations));
+
+    document.getElementById("hdr-meta-line").innerHTML =
+      `<span>schema: <strong class="mono">${esc(RAW_OTS.schema)}</strong></span>` +
+      `<span>red: <strong class="mono">${esc(bc.chain)}</strong></span>` +
+      `<span>tip: <strong class="mono">#${fmtInt(bc.blocks)}</strong></span>` +
+      `<span>verificado UTC: <strong class="mono">${esc(RAW_OTS.started_utc)}</strong></span>`;
+    document.getElementById("hdr-badges").innerHTML =
+      `<span class="badge badge-ok">status: ${esc(RAW_OTS.status)}</span>` +
+      `<span class="badge badge-ok">Atestaciones: ${RAW_OTS.attestations_verified}/${RAW_OTS.attestations_total} VERIFIED</span>` +
+      `<span class="badge badge-ok">target_digest_match: ${RAW_OTS.target_digest_match}</span>` +
+      `<span class="badge badge-warn">Nodo podado (pruneheight ${bc.pruneheight})</span>`;
+    document.getElementById("ftr-schema").textContent = RAW_OTS.schema;
+
+    const kpis = [
+      { label: "Veredicto global", value: RAW_OTS.status, note: `block_heights_match: ${RAW_OTS.block_heights_match}` },
+      { label: "Atestaciones verificadas", value: `${RAW_OTS.attestations_verified} / ${RAW_OTS.attestations_total}`, note: `Bloques ${RAW_OTS.expected_block_heights.join(", ")}` },
+      { label: "Confirmaciones", value: `${confMin} – ${confMax}`, note: `Tip activo: #${fmtInt(bc.blocks)}` },
+      { label: "Duración verificación", value: `${fmt(elapsedMs, 2)} ms`, note: "started_utc → completed_utc" },
+      { label: "Anclaje más temprano", value: `#${fmtInt(attAsc[0].height)}`, note: `${attAsc[0].attested_time_utc}` },
+      { label: "Disco Bitcoin Core", value: `${fmt(bc.size_on_disk / 1048576, 2)} MiB`, note: `${fmt(bc.size_on_disk / bc.prune_target_size * 100, 2)} % de prune_target_size` }
+    ];
+    document.getElementById("kpi-grid").innerHTML = kpis.map(k =>
+      `<div class="kpi-card"><div class="kpi-label">${esc(k.label)}</div><div class="kpi-value">${esc(k.value)}</div><div class="kpi-note">${esc(k.note)}</div></div>`
+    ).join("");
+
+    document.getElementById("warning-grid").innerHTML = `
+      <div class="alert-item">
+        <div class="k">Cotejo externo con copia adjunta de merkle_tree_*.json</div>
+        <div class="v">target_sha256: 141eb5cc...f8b6de</div>
+        <div class="sub">Copia recibida en la sesión (129.024 B): <code>4e2394a9...9463b9d</code>. Diferencia factual sin inferir causa.</div>
+      </div>
+      <div class="alert-item">
+        <div class="k">bitcoin_core.pruned</div>
+        <div class="v">true (pruneheight: ${bc.pruneheight})</div>
+        <div class="sub">Las 4 alturas (${attAsc[0].height}–${attAsc[3].height}) superan la altura de poda (+${attAsc[0].height - bc.pruneheight} a +${attAsc[3].height - bc.pruneheight} bloques).</div>
+      </div>
+      <div class="alert-item">
+        <div class="k">receipt_sha256 vs original_receipt_sha256</div>
+        <div class="v">db0b20cf... ≠ 40d35860...</div>
+        <div class="sub">Consistente con la actualización del recibo .ots con pruebas Bitcoin. Ambos con <code>*_unchanged: true</code>.</div>
+      </div>`;
+
+    document.getElementById("target-name").textContent = RAW_OTS.target;
+    document.getElementById("target-hash").textContent = RAW_OTS.target_sha256;
+    document.getElementById("target-match-badge").textContent = `target_digest_match: ${RAW_OTS.target_digest_match}`;
+    document.getElementById("receipt-name").textContent = RAW_OTS.receipt;
+    document.getElementById("receipt-size").textContent = `${fmtInt(RAW_OTS.receipt_size_bytes)} B`;
+    document.getElementById("receipt-hash").textContent = RAW_OTS.receipt_sha256;
+    document.getElementById("orig-receipt-hash").textContent = RAW_OTS.original_receipt_sha256;
+    document.getElementById("copy-target-btn").addEventListener("click", function(){ copyText(RAW_OTS.target_sha256, this, "Copiar target_sha256"); });
+    document.getElementById("copy-receipt-btn").addEventListener("click", function(){ copyText(RAW_OTS.receipt_sha256, this, "Copiar receipt_sha256"); });
+    document.getElementById("copy-orig-btn").addEventListener("click", function(){ copyText(RAW_OTS.original_receipt_sha256, this, "Copiar original_receipt_sha256"); });
+
+    const flags = [
+      ["target_digest_match", String(RAW_OTS.target_digest_match), "Digest del target coincidió al ejecutar la verificación"],
+      ["block_heights_match", String(RAW_OTS.block_heights_match), `Alturas coinciden con [${RAW_OTS.expected_block_heights.join(", ")}]`],
+      ["receipt_unchanged", String(RAW_OTS.receipt_unchanged), "Recibo .ots actualizado inalterado durante la comprobación"],
+      ["original_receipt_unchanged", String(RAW_OTS.original_receipt_unchanged), "Recibo .ots original inalterado"],
+      ["target_unchanged", String(RAW_OTS.target_unchanged), "Archivo objetivo inalterado"]
+    ];
+    document.getElementById("flags-body").innerHTML = flags.map(([k, v, n]) =>
+      `<tr><td class="mono">${esc(k)}</td><td><span class="badge badge-ok">${esc(v)}</span></td><td style="color:var(--text-muted);">${esc(n)}</td></tr>`
+    ).join("");
+
+    const t0 = Date.parse(attAsc[0].attested_time_utc);
+    const tlNodes = attAsc.map(a => ({ delta: deltaLabel(Date.parse(a.attested_time_utc) - t0), title: `Bloque #${a.height} (${a.confirmations} conf.)`, utc: a.attested_time_utc }));
+    tlNodes.push({ delta: deltaLabel(Date.parse(RAW_OTS.started_utc) - t0), title: `Verificación (${fmt(elapsedMs, 2)} ms)`, utc: RAW_OTS.started_utc });
+    document.getElementById("timeline-strip").innerHTML = tlNodes.map(n =>
+      `<div class="tl-node"><div class="t-delta">${esc(n.delta)}</div><div class="t-title">${esc(n.title)}</div><div class="t-utc">${esc(n.utc)}</div></div>`
+    ).join("");
+
+    function renderChainSvg() {
+      const pts = [
+        { label: "pruneheight", sub: `#${bc.pruneheight}`, color: "#f5a623", body: `Límite inferior retenido en disco (pruned: true)` },
+        ...attAsc.map(a => ({ label: `#${a.height}`, sub: `${a.confirmations} conf. · ${a.block_header.nTx} tx`, color: "#2dd4bf", body: `${a.attested_time_utc}\nblockhash: ${a.blockhash}\nnonce: ${a.block_header.nonce}` })),
+        { label: `Tip #${bc.blocks}`, sub: "chain: main", color: "#00d4ff", body: `bestblockhash: ${bc.bestblockhash}` }
+      ];
+      const W = 940, H = 136, padX = 76, step = (W - padX * 2) / (pts.length - 1);
+      const lines = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const x1 = padX + i * step + 60, x2 = padX + (i + 1) * step - 60;
+        let gap = "";
+        if (i === 0) gap = `+${attAsc[0].height - bc.pruneheight} blq`;
+        else if (i < attAsc.length) gap = `+${attAsc[i].height - attAsc[i - 1].height} blq`;
+        else gap = `+${bc.blocks - attAsc[attAsc.length - 1].height} blq`;
+        lines.push(`<line x1="${x1}" y1="68" x2="${x2}" y2="68" stroke="#254567" stroke-width="2" stroke-dasharray="${i===0?'4,4':'0'}"/>`);
+        lines.push(`<text x="${(x1+x2)/2}" y="58" text-anchor="middle" fill="#9eb4cc" font-size="10" font-family="ui-monospace,monospace">${gap}</text>`);
+      }
+      const nodes = pts.map((p, i) => {
+        const cx = padX + i * step;
+        return `<g style="cursor:pointer" data-tt-title="${esc(p.label)}" data-tt-body="${esc(p.body)}">
+          <rect x="${cx-60}" y="38" width="120" height="60" rx="9" fill="#12263d" stroke="${p.color}" stroke-width="1.8"/>
+          <text x="${cx}" y="64" text-anchor="middle" fill="#e6f1ff" font-size="12" font-weight="700" font-family="ui-monospace,monospace">${esc(p.label)}</text>
+          <text x="${cx}" y="82" text-anchor="middle" fill="#9eb4cc" font-size="9.5" font-family="system-ui,sans-serif">${esc(p.sub)}</text>
+        </g>`;
+      });
+      document.getElementById("chain-svg-box").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Cadena de atestaciones Bitcoin">${lines.join("")}${nodes.join("")}</svg>`;
+      bindTooltips(document.getElementById("chain-svg-box"));
+    }
+
+    function renderBarSvg(elId, items, color, unit) {
+      const maxVal = Math.max(...items.map(i => i.val));
+      const W = 500, H = 175, barH = 22, gap = 14, labelW = 80, rightPad = 76;
+      const rows = items.map((it, idx) => {
+        const y = 18 + idx * (barH + gap);
+        const w = Math.max(6, (it.val / maxVal) * (W - labelW - rightPad));
+        return `<g style="cursor:pointer" data-tt-title="#${esc(it.label)}" data-tt-body="${esc(fmtInt(it.val) + ' ' + unit + ' · ' + it.utc)}">
+          <text x="${labelW - 8}" y="${y + 15}" text-anchor="end" fill="#e6f1ff" font-size="11" font-family="ui-monospace,monospace">${esc(it.label)}</text>
+          <rect x="${labelW}" y="${y}" width="${W - labelW - rightPad}" height="${barH}" rx="4" fill="rgba(148,163,184,0.12)"/>
+          <rect x="${labelW}" y="${y}" width="${w}" height="${barH}" rx="4" fill="${color}"/>
+          <text x="${labelW + w + 8}" y="${y + 15}" fill="#9eb4cc" font-size="11" font-family="ui-monospace,monospace">${esc(fmtInt(it.val))}</text>
+        </g>`;
+      }).join("");
+      document.getElementById(elId).innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}">${rows}</svg>`;
+      bindTooltips(document.getElementById(elId));
+    }
+
+    renderChainSvg();
+    renderBarSvg("conf-svg-box", attAsc.map(a => ({ label: String(a.height), val: a.confirmations, utc: a.attested_time_utc })), "#2dd4bf", "confirmaciones");
+    renderBarSvg("ntx-svg-box", attAsc.map(a => ({ label: String(a.height), val: a.block_header.nTx, utc: a.attested_time_utc })), "#00d4ff", "transacciones");
+
+    function renderAttCards(order) {
+      const list = order === "orig" ? RAW_OTS.attestations : attAsc;
+      document.getElementById("attestations-container").innerHTML = list.map((a, idx) => {
+        const bh = a.block_header;
+        const hHex = a.block_header_hex;
+        return `<div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="mono" style="font-size:1.08rem; font-weight:750;">Bloque #${fmtInt(a.height)}</span>
+              <span class="mono" style="font-size:0.8rem; color:var(--text-muted); margin-left:10px;">${esc(a.attested_time_utc)}</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="badge badge-ok">${esc(a.status)}</span>
+              <span class="badge badge-ok">PoW: ${a.proof_of_work_valid}</span>
+              <span class="badge badge-accent">${a.confirmations} confirmaciones</span>
+              <span class="badge badge-muted">${fmtInt(bh.nTx)} nTx</span>
+            </div>
+          </div>
+          <div class="field-label" style="margin-top:12px;">Anatomía de <code>block_header_hex</code> (80 bytes = 160 caracteres hex, little-endian)</div>
+          <div class="hdr-seg">
+            <div class="seg-box"><strong>version (4 B)</strong>${esc(hHex.slice(0,8))}</div>
+            <div class="seg-box"><strong>prevblock (32 B)</strong>${esc(hHex.slice(8,24))}…${esc(hHex.slice(56,72))}</div>
+            <div class="seg-box"><strong>merkle_root LE (32 B)</strong>${esc(hHex.slice(72,88))}…${esc(hHex.slice(120,136))}</div>
+            <div class="seg-box"><strong>time (4 B)</strong>${esc(hHex.slice(136,144))}</div>
+            <div class="seg-box"><strong>bits (4 B)</strong>${esc(hHex.slice(144,152))}</div>
+            <div class="seg-box"><strong>nonce (4 B)</strong>${esc(hHex.slice(152,160))}</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><td class="mono" style="width:220px; color:var(--text-muted);">blockhash</td><td class="mono">${esc(a.blockhash)} <span class="badge badge-ok">match: ${a.blockhash_match}</span></td></tr>
+                <tr><td class="mono" style="color:var(--text-muted);">merkle_root (BE)</td><td class="mono">${esc(a.merkle_root)} <span class="badge badge-ok">match: ${a.merkle_root_match}</span></td></tr>
+                <tr><td class="mono" style="color:var(--text-muted);">ots_attestation_message_hex</td><td class="mono">${esc(a.ots_attestation_message_hex)} <span class="badge badge-ok">valid: ${a.ots_attestation_valid}</span></td></tr>
+                <tr><td class="mono" style="color:var(--text-muted);">version / bits / nonce</td><td class="mono">${bh.version} (<code>${esc(bh.versionHex)}</code>) · bits <code>${esc(a.bits)}</code> · nonce <code>${bh.nonce}</code></td></tr>
+                <tr><td class="mono" style="color:var(--text-muted);">pow_target</td><td class="mono">${esc(a.pow_target)}</td></tr>
+                <tr><td class="mono" style="color:var(--text-muted);">mediantime / chainwork</td><td class="mono">${bh.mediantime} (${esc(unixToIso(bh.mediantime))}) · <code>${esc(bh.chainwork)}</code></td></tr>
+                <tr><td class="mono" style="color:var(--text-muted);">previousblockhash</td><td class="mono">${esc(bh.previousblockhash)}</td></tr>
+                <tr><td class="mono" style="color:var(--text-muted);">nextblockhash</td><td class="mono">${esc(bh.nextblockhash)}</td></tr>
+                <tr><td class="mono" style="color:var(--text-muted);">block_header_hex (160 hex)</td><td class="mono" style="font-size:0.74rem;">${esc(hHex)} <button class="btn btn-sm copy-btn" style="margin-left:6px;" type="button" data-copy-hdr="${idx}">Copiar</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+      }).join("");
+      document.querySelectorAll("[data-copy-hdr]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = (order === "orig" ? RAW_OTS.attestations : attAsc)[Number(btn.getAttribute("data-copy-hdr"))];
+          copyText(item.block_header_hex, btn, "Copiar");
+        });
+      });
+    }
+    renderAttCards("asc");
+    document.querySelectorAll(".filter-btn[data-sort]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn[data-sort]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderAttCards(btn.getAttribute("data-sort"));
+      });
+    });
+
+    document.getElementById("node-chain-body").innerHTML = [
+      ["chain", `<code>${esc(bc.chain)}</code>`],
+      ["blocks / headers", `<code class="num">${fmtInt(bc.blocks)} / ${fmtInt(bc.headers)}</code>`],
+      ["bits / target", `<code class="mono">${esc(bc.bits)}</code> · <code class="mono" style="font-size:0.72rem;">${esc(bc.target)}</code>`],
+      ["difficulty", `<code class="num">${esc(bc.difficulty)}</code>`],
+      ["time (UTC)", `<code class="mono">${bc.time} (${esc(unixToIso(bc.time))})</code>`],
+      ["mediantime (UTC)", `<code class="mono">${bc.mediantime} (${esc(unixToIso(bc.mediantime))})</code>`],
+      ["verificationprogress", `<span class="badge badge-ok">${bc.verificationprogress * 100}%</span> (IBD: <code>${bc.initialblockdownload}</code>)`],
+      ["chainwork", `<code class="mono" style="font-size:0.74rem;">${esc(bc.chainwork)}</code>`]
+    ].map(([k, v]) => `<tr><td class="mono" style="width:170px; color:var(--text-muted);">${esc(k)}</td><td>${v}</td></tr>`).join("");
+    document.getElementById("bestblock-hash").textContent = bc.bestblockhash;
+    document.getElementById("copy-best-btn").addEventListener("click", function(){ copyText(bc.bestblockhash, this, "Copiar bestblockhash"); });
+
+    const diskPct = bc.size_on_disk / bc.prune_target_size * 100;
+    document.getElementById("node-disk-body").innerHTML = [
+      ["pruned", `<span class="badge badge-warn">${bc.pruned}</span> (automatic_pruning: <code>${bc.automatic_pruning}</code>)`],
+      ["pruneheight", `<code class="num">${fmtInt(bc.pruneheight)}</code> (${fmtInt(bc.blocks - bc.pruneheight)} bloques retenidos)`],
+      ["size_on_disk", `<code class="num">${fmtInt(bc.size_on_disk)} B (${fmt(bc.size_on_disk / 1048576, 2)} MiB)</code>`],
+      ["prune_target_size", `<code class="num">${fmtInt(bc.prune_target_size)} B (${fmt(bc.prune_target_size / 1048576, 2)} MiB)</code>`],
+      ["warnings", `<code class="mono">${esc(JSON.stringify(bc.warnings))}</code>`]
+    ].map(([k, v]) => `<tr><td class="mono" style="width:170px; color:var(--text-muted);">${esc(k)}</td><td>${v}</td></tr>`).join("");
+
+    document.getElementById("prune-svg-box").innerHTML = `<svg viewBox="0 0 480 68" width="480" role="img" aria-label="Uso de disco de poda">
+      <rect x="10" y="18" width="460" height="22" rx="6" fill="rgba(148,163,184,0.16)" stroke="#254567"/>
+      <rect x="10" y="18" width="${(460 * diskPct / 100).toFixed(1)}" height="22" rx="6" fill="#00d4ff"/>
+      <text x="10" y="56" fill="#9eb4cc" font-size="10.5" font-family="ui-monospace,monospace">0 MiB</text>
+      <text x="240" y="56" text-anchor="middle" fill="#e6f1ff" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">${fmt(diskPct, 2)} % ocupado (${fmt(bc.size_on_disk/1048576, 2)} / 1.000,00 MiB)</text>
+      <text x="470" y="56" text-anchor="end" fill="#9eb4cc" font-size="10.5" font-family="ui-monospace,monospace">1.000 MiB</text>
+    </svg>`;
+
+    const rawJsonText = JSON.stringify(RAW_OTS, null, 2);
+    const jsonLines = rawJsonText.split("\n");
+    function highlightJsonLine(line, term) {
+      let html = esc(line).replace(
+        /(&quot;(?:\\.|[^&]|&(?!quot;))*?&quot;)(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g,
+        (m, str, colon, kw, num) => str ? (colon ? `<span class="j-key">${str}</span>${colon}` : `<span class="j-str">${str}</span>`) : kw ? (kw === "null" ? `<span class="j-null">${kw}</span>` : `<span class="j-bool">${kw}</span>`) : num ? `<span class="j-num">${num}</span>` : m
+      );
+      if (term) {
+        const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+        html = html.replace(/(>[^<]*<|^[^<]*|[^>]*$)/g, seg => (seg.startsWith("<") && seg.endsWith(">")) ? seg : seg.replace(re, m => `<mark class="hl">${m}</mark>`));
+      }
+      return html;
+    }
+    function renderJsonView() {
+      const term = document.getElementById("json-search").value.trim();
+      const onlyHits = document.getElementById("json-only-hits").checked;
+      let hits = 0;
+      const out = jsonLines.map(line => {
+        const hit = term ? line.toLowerCase().includes(term.toLowerCase()) : false;
+        if (hit) hits++;
+        if (term && onlyHits && !hit) return "";
+        return `<span class="${term ? (hit ? "json-line hit" : "json-line dim") : "json-line"}">${highlightJsonLine(line, term)}</span>`;
+      }).filter(Boolean).join("\n");
+      document.getElementById("json-pre").innerHTML = out || `<span style="color:var(--text-dim);">Sin líneas coincidentes.</span>`;
+      const badge = document.getElementById("json-match-count");
+      if (!term) { badge.textContent = `${jsonLines.length} líneas`; badge.className = "badge badge-muted"; }
+      else { badge.textContent = `${hits} línea${hits===1?"":"s"} coincidente${hits===1?"":"s"}`; badge.className = hits > 0 ? "badge badge-warn" : "badge badge-muted"; }
+    }
+    renderJsonView();
+    document.getElementById("json-search").addEventListener("input", renderJsonView);
+    document.getElementById("json-only-hits").addEventListener("change", renderJsonView);
+    document.getElementById("copy-json-btn").addEventListener("click", function(){ copyText(rawJsonText, this, "Copiar JSON completo"); });
+    document.getElementById("download-json-btn").addEventListener("click", () => {
+      const blob = new Blob([rawJsonText], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "ots_bitcoin_core_verify_20261230T215541Z.json";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    });
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll("section[data-section]");
+    tabBtns.forEach(btn => btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      tabBtns.forEach(b => b.classList.remove("active")); btn.classList.add("active");
+      sections.forEach(sec => { sec.hidden = (target !== "all" && sec.getAttribute("data-section") !== target); });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }));
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeBtn.textContent = isDark ? "Modo Forense (Oscuro)" : "Modo Informe (Claro)";
+    });
+    document.getElementById("print-btn").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>
