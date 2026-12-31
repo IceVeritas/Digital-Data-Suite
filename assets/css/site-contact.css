@@ -1,0 +1,223 @@
+/* Identidad y enlaces de contacto de las páginas públicas de IceVeritas. */
+.iv-site-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+
+.iv-site-bar .ice-veritas-logo {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.iv-contact-brand img {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.iv-contact-icons {
+  display: flex;
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+}
+
+.iv-site-bar > .iv-contact-icons,
+.iv-site-bar .cs-top-actions > .iv-contact-icons {
+  margin-inline-start: auto;
+}
+
+.iv-site-bar .iv-contact-icons a.iv-contact-link {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  color: #e6edf7;
+  text-decoration: none;
+}
+
+.iv-contact-icons svg {
+  display: block;
+  inline-size: 20px;
+  block-size: 20px;
+  fill: currentColor;
+}
+
+/* Navegación común del encabezado. */
+.iv-header-tools,
+.iv-header-tools .iv-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+}
+
+.iv-header-tools {
+  gap: .25rem .75rem;
+  max-inline-size: 100%;
+}
+
+.iv-common-header .iv-header-tools :is(.iv-languages a, .iv-home-link),
+.iv-common-header > a.iv-cassandra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  min-block-size: 24px;
+  padding-inline: .4rem;
+  text-decoration: none;
+}
+
+.iv-header-tools .iv-languages a {
+  min-inline-size: 36px;
+  border-radius: .3rem;
+}
+
+.iv-common-header .iv-header-tools .iv-languages a[aria-current="page"] {
+  color: #0b1030;
+  background-color: #a0f4fc;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.iv-common-header .iv-header-tools .iv-home-link {
+  white-space: nowrap;
+}
+
+.iv-common-header > a.iv-cassandra {
+  display: block;
+  padding: .5rem .85rem;
+  border: 1px solid #70829f;
+  border-radius: .3rem;
+}
+
+.iv-cassandra small {
+  display: block;
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+.iv-common-header :is(.iv-home-link, .iv-languages a, .iv-cassandra):hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.iv-common-header a:focus-visible,
+.iv-home .iv-site-header a:focus-visible,
+.iv-home .iv-site-footer a:focus-visible {
+  outline: 3px solid #a0f4fc;
+  outline-offset: 3px;
+}
+
+.iv-skip {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: .5rem;
+  inset-inline-start: .5rem;
+  padding: .75rem;
+  color: #0b1030;
+  background: #a0f4fc;
+}
+
+.iv-skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.iv-skip:focus-visible {
+  outline: 3px solid #0b1030;
+  outline-offset: 3px;
+}
+
+.iv-annex-header,
+.iv-site-footer {
+  color: #d3deec;
+  background: #0b1030;
+}
+
+.iv-annex-header {
+  padding-block: .75rem;
+  border-bottom: 2px solid #2692b4;
+}
+
+.iv-annex-header .iv-contact-brand {
+  color: #f4fbff;
+}
+
+.iv-site-footer {
+  padding-block: 1.15rem;
+  border-top: 1px solid #293451;
+  font: 500 .9rem/1.5 "JetBrains Mono", Consolas, monospace;
+}
+
+.iv-site-footer-inner {
+  width: min(calc(100% - 2rem), 1140px);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.iv-site-identity {
+  color: #eef5ff;
+}
+
+.iv-site-motto {
+  margin-inline-start: 1rem;
+}
+
+.iv-site-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .15rem 1.15rem;
+  margin-block-start: .35rem;
+}
+
+.iv-site-footer .iv-site-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  color: #e6edf7;
+  text-underline-offset: .25em;
+}
+
+.iv-site-bar .iv-contact-icons a.iv-contact-link:is(:hover, :focus-visible),
+.iv-site-footer .iv-site-links a:is(:hover, :focus-visible) {
+  color: #8df9fc;
+}
+
+.iv-contact-icons a:focus-visible,
+.iv-site-links a:focus-visible {
+  outline: 2px solid #8df9fc;
+  outline-offset: -2px;
+}
+
+.iv-projects > .iv-projects-title {
+  margin-inline: auto;
+}
+
+.iv-gobernanza .ivb-hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 575px) {
+  .iv-site-motto {
+    display: block;
+    margin-inline-start: 0;
+  }
+
+  .iv-site-footer .iv-site-links a {
+    min-block-size: 44px;
+  }
+}
+
+@media print {
+  .iv-annex-header,
+  .iv-annex-footer,
+  .iv-contact-icons {
+    display: none;
+  }
+}

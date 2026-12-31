@@ -1,0 +1,35 @@
+PROJECT CASSANDRA
+Manifiesto público SHA-256
+Expediente ante la Comisión de Peticiones del Parlamento Europeo
+Generación: 2026-12-27 00:06:04 UTC
+
+PDF del expediente
+02_Peticion_PETI_ES.pdf | 190621 bytes | Firma y sello verificados
+819c51617683a33d3b12dcd435879db8cc8814157586e1db2d5ecc88ca44089c
+Sello RFC 3161: 2026-12-26 23:44:05.851 UTC
+05_Anexo_Juridico.pdf | 233863 bytes | Firma y sello verificados
+0e32ac73ca51beccdaeb2c8550265f12dbd2459724254717b238fdaefcd59a9a
+Sello RFC 3161: 2026-12-26 23:44:06.487 UTC
+06_Anexo_Cientifico.pdf | 254448 bytes | Firma y sello verificados
+ed0973a62ad95ef0446239197263eae29ab342ce7d55bc022c2497343a563dc1
+Sello RFC 3161: 2026-12-26 23:44:06.548 UTC
+Anexo_03_Consulta_Empresarial.pdf | 546637 bytes | Firma y sello verificados
+880b0d06c661a67a17a3de71cb6cb7abed41ab02b4e8dc8d2e8923383da5dad6
+Sello RFC 3161: 2026-12-26 23:44:06.595 UTC
+09_Bibliografia.pdf | 200446 bytes | Bibliografía sin firma
+fcce9e306cafec24d87f7dc2a78326d1bddc2aef068b977f48749665d5b46578
+
+Validación técnica
+Integridad criptográfica. En cada PDF firmado se verificó la firma CAdES separada sobre los rangos de bytes de la revisión firmada. Los cuatro archivos incluyen una revisión posterior con certificados y datos OCSP en el DSS. El cotejo estructural no detectó cambios en los objetos anteriores salvo la adición del DSS al catálogo. Los SHA-256 de este manifiesto cubren el archivo final completo.
+Cadena y revocación. Los cuatro firmantes coinciden con el certificado público aportado. Windows validó sus cadenas al tiempo del sello y no devolvió errores de revocación, tanto al tiempo del sello como en la comprobación actual. También validó la cadena y revocación del certificado de sellado al tiempo indicado en el token.
+Sello de tiempo. En cada firma se verificó el token RFC 3161 y su vínculo criptográfico con la firma. Los instantes UTC figuran junto a cada PDF.
+Condición cualificada conforme a eIDAS. El certificado contiene declaraciones de certificado cualificado para firma electrónica y de dispositivo cualificado. El servicio emisor de Evrotrust figura en la lista de confianza de la UE. La comprobación no incluye una validación cualificada integral con una política eIDAS conforme al artículo 32.
+Lista de confianza de la UE (servicio emisor): https://eidas.ec.europa.eu/efda/trust-services/browse/eidas/tls/tl/BG/tsp/7/service/25
+Reglamento eIDAS, artículo 32: https://eur-lex.europa.eu/eli/reg/2014/910
+
+Trazabilidad documental
+SHA-256 del manifiesto original de los 63 archivos EML.
+d96ac1531bca453327e1a3522bf9f7feaf0a4d0b559c9451792f10a1bc0c3bfd
+
+Firma del manifiesto
+Campo reservado para la firma electrónica cualificada del autor. El manifiesto se entrega sin firma.

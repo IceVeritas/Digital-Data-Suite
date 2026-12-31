@@ -16,8 +16,6 @@ env/
 .idea/
 .DS_Store
 Thumbs.db
-
+_pgbackup
 # Local runtime / evidence artifacts
 *.log
-/_pgbackup
-/Educacion

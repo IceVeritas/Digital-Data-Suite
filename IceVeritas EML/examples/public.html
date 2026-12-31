@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informe público Merkle — 20261228T201020Z_7d9c627b</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1c2430;
+      --muted: #5c6778;
+      --border: #dfe4ec;
+      --accent: #1d4ed8;
+      --ok-bg: #e7f6ec;
+      --ok-tx: #146c38;
+      --err-bg: #fdecec;
+      --err-tx: #9f1d1d;
+      --neu-bg: #eef1f5;
+      --neu-tx: #475467;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 18px 48px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.35rem; margin: 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-tx); }
+    .badge.err { background: var(--err-bg); color: var(--err-tx); }
+    .badge.neutral { background: var(--neu-bg); color: var(--neu-tx); }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px 18px;
+      font-size: 0.86rem;
+    }
+    .meta-item label {
+      display: block;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .mono { font-family: var(--mono); word-break: break-all; font-size: 0.8rem; }
+    .note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #f0f4ff;
+      border-left: 3px solid var(--accent);
+      font-size: 0.85rem;
+      border-radius: 4px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .stat .val { font-size: 1.3rem; font-weight: 700; }
+    .stat .lbl { font-size: 0.78rem; color: var(--muted); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toolbar input, .toolbar select {
+      font-size: 0.9rem;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .toolbar input { flex: 1; min-width: 220px; }
+    .count { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f9fafb; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+    tr.proof-row td { background: #f8fafc; padding: 12px 16px; }
+    button.btn {
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button.btn:hover { background: #f1f5f9; }
+    .proof-list { margin: 6px 0 0; padding-left: 18px; }
+    .proof-list li { margin-bottom: 4px; font-family: var(--mono); font-size: 0.78rem; word-break: break-all; }
+    .role-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--neu-bg);
+      color: var(--neu-tx);
+    }
+    .role-tag.MANIFEST_CSV { background: #e8f0fe; color: #1d4ed8; }
+    footer {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media print {
+      .toolbar button, .btn { display: none !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title-row">
+        <h1>Informe público de integridad Merkle</h1>
+        <div class="badges">
+          <span class="badge ok">Pruebas Merkle OK (11/11)</span>
+          <span class="badge ok">CSV SHA-256 verificado</span>
+        </div>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-item"><label>Esquema</label><span class="mono">iceveritas.eml_merkle_public.v1</span></div>
+        <div class="meta-item"><label>Run ID</label><span class="mono">20261228T201020Z_7d9c627b</span></div>
+        <div class="meta-item"><label>Generado (UTC)</label><span class="mono">2026-12-28T20:10:21.388559Z</span></div>
+        <div class="meta-item"><label>Algoritmo</label><span>SHA-256 (RFC 6962: 0x00 leaf / 0x01 node)</span></div>
+        <div class="meta-item"><label>Raíz Merkle</label><span class="mono">e0e62a1daece21dbaec64b899ede40cc374040ec2fd98de92f468dae01487234</span></div>
+        <div class="meta-item"><label>SHA-256 JSON de Merkle</label><span class="mono">dac6da435dad9ca6ff838e095e10fc5802b8f5cbedf08a5870c854f3387669df</span></div>
+        <div class="meta-item"><label>SHA-256 CSV declarado</label><span class="mono">073cdcc098d7889ca53c6be1dedaed16160e7047d6865e22a3267602216868e1</span></div>
+        <div class="meta-item"><label>SHA-256 CSV comprobado</label><span class="mono">073cdcc098d7889ca53c6be1dedaed16160e7047d6865e22a3267602216868e1</span></div>
+      </div>
+      <div class="note">Las cabeceras Date y Authentication-Results son informativas y no prueban por sí mismas autenticidad criptográfica ni fecha real de envío.</div>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><div class="val">11</div><div class="lbl">Hojas totales</div></div>
+      <div class="stat"><div class="val">10</div><div class="lbl">Entradas EML</div></div>
+      <div class="stat"><div class="val">1</div><div class="lbl">Manifiesto CSV</div></div>
+      <div class="stat"><div class="val">4</div><div class="lbl">Profundidad del árbol</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Filtrar por ref, SHA-256 o leaf hash...">
+        <select id="roleFilter">
+          <option value="ALL">Todos los roles</option>
+          <option value="EML">Solo EML</option>
+          <option value="MANIFEST_CSV">Solo MANIFEST_CSV</option>
+        </select>
+        <button class="btn" id="btnPrint" type="button">Imprimir / PDF</button>
+        <span class="count" id="rowCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Ref</th>
+              <th>Rol</th>
+              <th>SHA-256</th>
+              <th>Leaf hash</th>
+              <th>Prueba</th>
+              <th>Metadatos CSV</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Vista de presentación estática generada desde el JSON público. Para acreditar existencia anterior a una fecha se requiere anclaje temporal externo (RFC 3161 y/o OpenTimestamps) sobre el JSON o su raíz Merkle.
+    </footer>
+  </div>
+
+  <script>
+    const ENTRIES = [{"ref": "EML-0001", "role": "EML", "sha256": "24b4a228ddf70f45a835fa776ec824859fe421ecb370e9f06e278dba4b594c56", "leaf_index": 0, "leaf_hash": "8e181e8defd6bf309187ba196d1737d31ae05ede660b3963a4f3cd50c4fc94f7", "proof_ok": true, "proof": [{"position": "right", "hash": "58356eec6b8eb5962969dbfd38e0a730c915584f9688716a5095baf3c98ca0d3"}, {"position": "right", "hash": "e4cd757d89c17b47fe19995d5e8e9ff6c0751f6f87bd058a720fbc357adf4b39"}, {"position": "right", "hash": "6492109a115d81aec189743abe833acef271d3edb8c04a9168b591bac8cc90fd"}, {"position": "right", "hash": "b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07"}], "extra": {"ref": "EML-0001", "tipo_sugerido": "POSIBLE_CONSULTA_INICIAL", "extension": ".eml", "tamano_bytes": "276", "sha256": "24b4a228ddf70f45a835fa776ec824859fe421ecb370e9f06e278dba4b594c56", "duplicado_sha256": "NO", "adjuntos_count": "0", "tiene_cabecera_dkim": "NO", "estado": "OK"}}, {"ref": "EML-0002", "role": "EML", "sha256": "b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc", "leaf_index": 1, "leaf_hash": "58356eec6b8eb5962969dbfd38e0a730c915584f9688716a5095baf3c98ca0d3", "proof_ok": true, "proof": [{"position": "left", "hash": "8e181e8defd6bf309187ba196d1737d31ae05ede660b3963a4f3cd50c4fc94f7"}, {"position": "right", "hash": "e4cd757d89c17b47fe19995d5e8e9ff6c0751f6f87bd058a720fbc357adf4b39"}, {"position": "right", "hash": "6492109a115d81aec189743abe833acef271d3edb8c04a9168b591bac8cc90fd"}, {"position": "right", "hash": "b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07"}], "extra": {"ref": "EML-0002", "tipo_sugerido": "POSIBLE_RESPUESTA", "extension": ".eml", "tamano_bytes": "287", "sha256": "b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc", "duplicado_sha256": "SI", "adjuntos_count": "0", "tiene_cabecera_dkim": "NO", "estado": "OK"}}, {"ref": "EML-0003", "role": "EML", "sha256": "63175686642152dac8a83b6eb665601d65148b99b1e64b708a759a852e15ebef", "leaf_index": 2, "leaf_hash": "b98f64ca2832b7f7aa44b3a9fa9d3bb165e9f0e570e659d21d2eb74465128736", "proof_ok": true, "proof": [{"position": "right", "hash": "58356eec6b8eb5962969dbfd38e0a730c915584f9688716a5095baf3c98ca0d3"}, {"position": "left", "hash": "743c79cdec0751d4d1daf2847873a411e183dc81aafc97bbc6775c904f1e73ef"}, {"position": "right", "hash": "6492109a115d81aec189743abe833acef271d3edb8c04a9168b591bac8cc90fd"}, {"position": "right", "hash": "b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07"}], "extra": {"ref": "EML-0003", "tipo_sugerido": "POSIBLE_CONSULTA_INICIAL", "extension": ".eml", "tamano_bytes": "471", "sha256": "63175686642152dac8a83b6eb665601d65148b99b1e64b708a759a852e15ebef", "duplicado_sha256": "NO", "adjuntos_count": "1", "tiene_cabecera_dkim": "NO", "estado": "OK"}}, {"ref": "EML-0004", "role": "EML", "sha256": "b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc", "leaf_index": 3, "leaf_hash": "58356eec6b8eb5962969dbfd38e0a730c915584f9688716a5095baf3c98ca0d3", "proof_ok": true, "proof": [{"position": "left", "hash": "b98f64ca2832b7f7aa44b3a9fa9d3bb165e9f0e570e659d21d2eb74465128736"}, {"position": "left", "hash": "743c79cdec0751d4d1daf2847873a411e183dc81aafc97bbc6775c904f1e73ef"}, {"position": "right", "hash": "6492109a115d81aec189743abe833acef271d3edb8c04a9168b591bac8cc90fd"}, {"position": "right", "hash": "b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07"}], "extra": {"ref": "EML-0004", "tipo_sugerido": "POSIBLE_RESPUESTA", "extension": ".eml", "tamano_bytes": "287", "sha256": "b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc", "duplicado_sha256": "SI", "adjuntos_count": "0", "tiene_cabecera_dkim": "NO", "estado": "OK"}}, {"ref": "EML-0005", "role": "EML", "sha256": "9c721c3fc4e9c9854b7c73fc28ce405121d233af80e283645c83ecebf5a75832", "leaf_index": 4, "leaf_hash": "f3b6d0f841929b6b5499a047d2913d6a95d532dd577c565f8b6a1791cd359a77", "proof_ok": true, "proof": [{"position": "right", "hash": "d9eee82d320682e3d533d272d1d9ba721d44b3a6bffa9560a50c4a1554f14561"}, {"position": "right", "hash": "af70a1c851de5aab38ca90df527d0eaa930f33abe7f6472227cbecf410668153"}, {"position": "left", "hash": "5627d7d43710bd2fb9ca91cf63bec213ef0885c4773e2adbd800695e51c84147"}, {"position": "right", "hash": "b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07"}], "extra": {"ref": "EML-0005", "tipo_sugerido": "POSIBLE_CONSULTA_INICIAL", "extension": ".eml", "tamano_bytes": "266", "sha256": "9c721c3fc4e9c9854b7c73fc28ce405121d233af80e283645c83ecebf5a75832", "duplicado_sha256": "NO", "adjuntos_count": "0", "tiene_cabecera_dkim": "SI", "estado": "OK"}}, {"ref": "EML-0006", "role": "EML", "sha256": "840ebe7ccf6705bfe840fd51a01cc24ebfdd07183cb3b4329380d6db780e4072", "leaf_index": 5, "leaf_hash": "d9eee82d320682e3d533d272d1d9ba721d44b3a6bffa9560a50c4a1554f14561", "proof_ok": true, "proof": [{"position": "left", "hash": "f3b6d0f841929b6b5499a047d2913d6a95d532dd577c565f8b6a1791cd359a77"}, {"position": "right", "hash": "af70a1c851de5aab38ca90df527d0eaa930f33abe7f6472227cbecf410668153"}, {"position": "left", "hash": "5627d7d43710bd2fb9ca91cf63bec213ef0885c4773e2adbd800695e51c84147"}, {"position": "right", "hash": "b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07"}], "extra": {"ref": "EML-0006", "tipo_sugerido": "POSIBLE_CONSULTA_INICIAL", "extension": ".eml", "tamano_bytes": "179", "sha256": "840ebe7ccf6705bfe840fd51a01cc24ebfdd07183cb3b4329380d6db780e4072", "duplicado_sha256": "NO", "adjuntos_count": "0", "tiene_cabecera_dkim": "NO", "estado": "OK"}}, {"ref": "EML-0007", "role": "EML", "sha256": "1e201db0381326b2efdec65697aa3850f9f4483ca1e1d0df5fdc6f158cad67b8", "leaf_index": 6, "leaf_hash": "72f13ffc827a545f1676c14a024835d0905105caa0ad85793e9a1b3c3ae93297", "proof_ok": true, "proof": [{"position": "right", "hash": "6a74ad109aefe93a33108409f908522c40ac9470fb19645f38cacd00c2c58262"}, {"position": "left", "hash": "4b7453d723719598187b7239aefbecd96f0a2b4004ac83ad4719ab3d4426c954"}, {"position": "left", "hash": "5627d7d43710bd2fb9ca91cf63bec213ef0885c4773e2adbd800695e51c84147"}, {"position": "right", "hash": "b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07"}], "extra": {"ref": "EML-0007", "tipo_sugerido": "POSIBLE_CONSULTA_INICIAL", "extension": ".eml", "tamano_bytes": "204", "sha256": "1e201db0381326b2efdec65697aa3850f9f4483ca1e1d0df5fdc6f158cad67b8", "duplicado_sha256": "NO", "adjuntos_count": "0", "tiene_cabecera_dkim": "NO", "estado": "OK"}}, {"ref": "EML-0008", "role": "EML", "sha256": "1741f93fb89e4f597cde2c8b4c1c704058b4d3cf71b1ea12788f09e25fdb8acf", "leaf_index": 7, "leaf_hash": "6a74ad109aefe93a33108409f908522c40ac9470fb19645f38cacd00c2c58262", "proof_ok": true, "proof": [{"position": "left", "hash": "72f13ffc827a545f1676c14a024835d0905105caa0ad85793e9a1b3c3ae93297"}, {"position": "left", "hash": "4b7453d723719598187b7239aefbecd96f0a2b4004ac83ad4719ab3d4426c954"}, {"position": "left", "hash": "5627d7d43710bd2fb9ca91cf63bec213ef0885c4773e2adbd800695e51c84147"}, {"position": "right", "hash": "b8bc1a2abb434bf42a942490d2c2f985ef157971ba27706c7d5afbb5d6df9d07"}], "extra": {"ref": "EML-0008", "tipo_sugerido": "POSIBLE_CONSULTA_INICIAL", "extension": ".eml", "tamano_bytes": "218", "sha256": "1741f93fb89e4f597cde2c8b4c1c704058b4d3cf71b1ea12788f09e25fdb8acf", "duplicado_sha256": "NO", "adjuntos_count": "0", "tiene_cabecera_dkim": "NO", "estado": "OK"}}, {"ref": "EML-0009", "role": "EML", "sha256": "665774d17c56573c03563cf49847e343c4f56ab4c0b7fcaee5e2b6a8144de65c", "leaf_index": 8, "leaf_hash": "307ad6564ca1897d59a5a33191b1e1db6088b254cfb393e06fc4f47e36ac4678", "proof_ok": true, "proof": [{"position": "right", "hash": "f5b3cd4ccd3a5d17771c48cdbbf69cf1ad68b8c5f02d396aca83edfde52a189c"}, {"position": "right", "hash": "314f3e420459776487f5e9c5bc32fd11c11345c89cfd0ef141bb22baf173478c"}, {"position": "right", "hash": "83342c1d4c83c5d89cbf7e96f6367dc322e38702acc58ffb7fbfe1171d9b9987"}, {"position": "left", "hash": "cdf18c1f253b5d80464f7cc425e9ee68fc78da04507c725b692a61ada807d0f2"}], "extra": {"ref": "EML-0009", "tipo_sugerido": "POSIBLE_CONSULTA_INICIAL", "extension": ".eml", "tamano_bytes": "269", "sha256": "665774d17c56573c03563cf49847e343c4f56ab4c0b7fcaee5e2b6a8144de65c", "duplicado_sha256": "NO", "adjuntos_count": "0", "tiene_cabecera_dkim": "NO", "estado": "OK"}}, {"ref": "EML-0010", "role": "EML", "sha256": "a67f62b73bc0e7db7b5e57127e8cfa16a8fff680de80fcf2c4c515b53a71a9ef", "leaf_index": 9, "leaf_hash": "f5b3cd4ccd3a5d17771c48cdbbf69cf1ad68b8c5f02d396aca83edfde52a189c", "proof_ok": true, "proof": [{"position": "left", "hash": "307ad6564ca1897d59a5a33191b1e1db6088b254cfb393e06fc4f47e36ac4678"}, {"position": "right", "hash": "314f3e420459776487f5e9c5bc32fd11c11345c89cfd0ef141bb22baf173478c"}, {"position": "right", "hash": "83342c1d4c83c5d89cbf7e96f6367dc322e38702acc58ffb7fbfe1171d9b9987"}, {"position": "left", "hash": "cdf18c1f253b5d80464f7cc425e9ee68fc78da04507c725b692a61ada807d0f2"}], "extra": {"ref": "EML-0010", "tipo_sugerido": "POSIBLE_CONSULTA_INICIAL", "extension": ".eml", "tamano_bytes": "220", "sha256": "a67f62b73bc0e7db7b5e57127e8cfa16a8fff680de80fcf2c4c515b53a71a9ef", "duplicado_sha256": "NO", "adjuntos_count": "0", "tiene_cabecera_dkim": "NO", "estado": "OK"}}, {"ref": "__PUBLIC_MANIFEST_CSV__", "role": "MANIFEST_CSV", "sha256": "073cdcc098d7889ca53c6be1dedaed16160e7047d6865e22a3267602216868e1", "leaf_index": 10, "leaf_hash": "26e9bd80b46119faaa062a5661e35ad2f143bd7f96f5342c206148907a58fa8c", "proof_ok": true, "proof": [{"position": "right", "hash": "26e9bd80b46119faaa062a5661e35ad2f143bd7f96f5342c206148907a58fa8c"}, {"position": "left", "hash": "0aad564adb2dad7a3a695078b1951ee490246095cfdfc142889a57c866871336"}, {"position": "right", "hash": "83342c1d4c83c5d89cbf7e96f6367dc322e38702acc58ffb7fbfe1171d9b9987"}, {"position": "left", "hash": "cdf18c1f253b5d80464f7cc425e9ee68fc78da04507c725b692a61ada807d0f2"}], "extra": {}}];
+    const HAS_CSV = true;
+    const tbody = document.getElementById("tbody");
+    const qInput = document.getElementById("q");
+    const roleFilter = document.getElementById("roleFilter");
+    const rowCount = document.getElementById("rowCount");
+    const expanded = new Set();
+
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+    function shortHash(h) {
+      return h.length > 20 ? h.slice(0, 12) + "…" + h.slice(-8) : h;
+    }
+
+    function el(tag, attrs = {}, children = []) {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "text") node.textContent = v;
+        else if (k === "class") node.className = v;
+        else node.setAttribute(k, v);
+      }
+      for (const c of children) node.appendChild(c);
+      return node;
+    }
+
+    function copyText(text, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const old = btn.textContent;
+          btn.textContent = "Copiado";
+          setTimeout(() => btn.textContent = old, 1200);
+        });
+      }
+    }
+
+    function render() {
+      const q = qInput.value.trim().toLowerCase();
+      const role = roleFilter.value;
+      const filtered = ENTRIES.filter(e => {
+        if (role !== "ALL" && e.role !== role) return false;
+        if (!q) return true;
+        return (
+          e.ref.toLowerCase().includes(q) ||
+          e.sha256.toLowerCase().includes(q) ||
+          e.leaf_hash.toLowerCase().includes(q)
+        );
+      });
+
+      rowCount.textContent = `${filtered.length} de ${ENTRIES.length} entradas`;
+      tbody.innerHTML = "";
+
+      for (const e of filtered) {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", { text: String(e.leaf_index) }));
+        tr.appendChild(el("td", { class: "mono", text: e.ref }));
+
+        const tdRole = document.createElement("td");
+        tdRole.appendChild(el("span", { class: "role-tag " + e.role, text: e.role }));
+        tr.appendChild(tdRole);
+
+        const tdSha = document.createElement("td");
+        tdSha.appendChild(el("span", { class: "mono", title: e.sha256, text: shortHash(e.sha256) }));
+        const btnCopySha = el("button", { class: "btn", type: "button", text: "Copiar" });
+        btnCopySha.style.marginLeft = "6px";
+        btnCopySha.addEventListener("click", () => copyText(e.sha256, btnCopySha));
+        tdSha.appendChild(btnCopySha);
+        tr.appendChild(tdSha);
+
+        tr.appendChild(el("td", { class: "mono", title: e.leaf_hash, text: shortHash(e.leaf_hash) }));
+
+        const tdProof = document.createElement("td");
+        const statusBadge = el("span", {
+          class: "badge " + (e.proof_ok ? "ok" : "err"),
+          text: e.proof_ok ? "OK" : "FALLO"
+        });
+        const toggleBtn = el("button", {
+          class: "btn",
+          type: "button",
+          text: expanded.has(e.leaf_index) ? "Ocultar" : `Ver (${e.proof.length})`
+        });
+        toggleBtn.style.marginLeft = "6px";
+        toggleBtn.addEventListener("click", () => {
+          if (expanded.has(e.leaf_index)) expanded.delete(e.leaf_index);
+          else expanded.add(e.leaf_index);
+          render();
+        });
+        tdProof.appendChild(statusBadge);
+        tdProof.appendChild(toggleBtn);
+        tr.appendChild(tdProof);
+
+        if (HAS_CSV) {
+          const parts = Object.entries(e.extra || {})
+            .filter(([k]) => !["ref", "Referencia", "sha256"].includes(k))
+            .map(([k, v]) => `${k}: ${v}`);
+          tr.appendChild(el("td", { text: parts.join(" | ") || "—" }));
+        }
+
+        tbody.appendChild(tr);
+
+        if (expanded.has(e.leaf_index)) {
+          const ptr = el("tr", { class: "proof-row" });
+          const ptd = el("td", { colspan: HAS_CSV ? "7" : "6" });
+          ptd.appendChild(el("strong", { text: `Detalle completo — ${e.ref} (índice ${e.leaf_index})` }));
+          ptd.appendChild(el("div", { class: "mono", text: "SHA-256: " + e.sha256 }));
+          ptd.appendChild(el("div", { class: "mono", text: "Leaf hash: " + e.leaf_hash }));
+          const ol = el("ol", { class: "proof-list" });
+          for (const step of e.proof) {
+            ol.appendChild(el("li", { text: `[${step.position}] ${step.hash}` }));
+          }
+          ptd.appendChild(ol);
+          ptr.appendChild(ptd);
+          tbody.appendChild(ptr);
+        }
+      }
+    }
+
+    qInput.addEventListener("input", render);
+    roleFilter.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
