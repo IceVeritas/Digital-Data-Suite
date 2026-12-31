@@ -19,3 +19,4 @@ Thumbs.db
 _pgbackup
 # Local runtime / evidence artifacts
 *.log
+/Educacion
