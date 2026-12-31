@@ -21,3 +21,5 @@ _pgbackup
 *.log
 /Educacion
 /_pginfo
+
+pinegrow.json
