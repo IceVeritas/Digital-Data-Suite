@@ -20,3 +20,4 @@ _pgbackup
 # Local runtime / evidence artifacts
 *.log
 /Educacion
+_pginfo/fonts.json
