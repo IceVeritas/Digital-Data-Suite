@@ -29,15 +29,13 @@
         <link rel="alternate" hreflang="fr" href="https://icedux.com/fr/">
         <link rel="alternate" hreflang="x-default" href="https://icedux.com/">
         <link rel="canonical" href="https://icedux.com/">
-        <link href="./assets/css/bootstrap.css" rel="stylesheet">
-        <link href="./assets/css/iceveritas.css" rel="stylesheet">
+        <link rel="stylesheet" href="./assets/css/bootstrap.css">
+        <link rel="stylesheet" href="./assets/css/iceveritas.css">
+        <link rel="stylesheet" href="./assets/css/components.css">
         <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/favicon-16x16.png">
         <link rel="manifest" href="./site.webmanifest">
-        <link rel="stylesheet" href="./assets/css/iv-browser.css">
-        <link rel="stylesheet" href="./assets/css/site-contact.css">
-        <link rel="stylesheet" href="./assets/css/site-layout.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
@@ -76,70 +74,82 @@
                             </div>
         </header>
         <main tabindex="-1" id="iv-browser" aria-labelledby="ivb-title" class="iv-site-main">
-            <div class="ivb-wrap iv-site-main-inner">
-                <div class="ivb-intro">
-                    <section aria-labelledby="ivb-title">
-                        <h2 id="ivb-title"><img src="./assets/img/logo/iceveritas_isotipo_transparente_92_92.png" width="64" height="64" alt="">IV Browser</h2>
-                        <p class="ivb-lead">Captura una página web y conserva un registro que puedas verificar después.</p>
+            <div class="container iv-main-content">
+                <div class="row g-4 align-items-center iv-section">
+                    <section class="col-12 col-lg-6 iv-prose" aria-labelledby="ivb-title">
+                        <h2 class="iv-content-title" id="ivb-title"><img src="./assets/img/logo/iceveritas_isotipo_transparente_92_92.png" width="64" height="64" alt="">IV Browser</h2>
+                        <p class="iv-lead">Captura una página web y conserva un registro que puedas verificar después.</p>
                         <p class="ivb-summary">IV Browser es una aplicación de escritorio que reúne la captura, la URL de origen y los datos de la sesión en un expediente digital. Si la página cambia o desaparece, puedes comprobar si los archivos que guardaste siguen intactos.</p>
-                        <div class="ivb-links">
-                            <a class="ivb-git" href="/iv-browser" target="_blank" rel="noopener noreferrer" title="IV Browser - Conocer Mas">Conocer Mas<span aria-hidden="true">↗</span></a>
+                        <div class="iv-actions">
+                            <a class="iv-action" href="/iv-browser" target="_blank" rel="noopener noreferrer" title="IV Browser - Conocer Mas">Conocer Mas<span aria-hidden="true">↗</span></a>
                             <a href="#ivb-proceso" title="Cómo funciona">Cómo funciona <span aria-hidden="true">↓</span></a>
                         </div>
                     </section>
-                    <section class="ivb-lab" aria-labelledby="ivb-demo">
-                        <h2 id="ivb-demo">Prueba de integridad · SHA-256</h2>
-                        <p id="ivb-hint">Cambia una letra o cifra del texto de ejemplo y observa cómo cambia su huella digital.</p>
-                        <input id="ivb-text" type="text" aria-label="Texto de ejemplo" aria-describedby="ivb-hint" value="El plazo vence el 15 de mayo." maxlength="160" autocomplete="off" spellcheck="false" readonly>
-                        <div class="ivb-graph" aria-hidden="true" hidden></div>
-                        <code class="ivb-hash" aria-label="Huella SHA-256"><span>f6e441f6404d17ffe8f0ec2611257d1b</span><span>836ad752a0221e6cea45a446fb2cf381</span></code>
-                        <div class="ivb-tools">
-                            <span class="ivb-state" role="status">Huella original</span>
-                            <button type="button" hidden>Cambiar cifra</button>
+                    <section class="col-12 col-lg-6" aria-labelledby="ivb-demo">
+                        <div class="ivb-lab iv-panel">
+                            <h2 id="ivb-demo">Prueba de integridad · SHA-256</h2>
+                            <p id="ivb-hint">Cambia una letra o cifra del texto de ejemplo y observa cómo cambia su huella digital.</p>
+                            <input id="ivb-text" type="text" aria-label="Texto de ejemplo" aria-describedby="ivb-hint" value="El plazo vence el 15 de mayo." maxlength="160" autocomplete="off" spellcheck="false" readonly>
+                            <div class="ivb-graph" aria-hidden="true" hidden></div>
+                            <code class="ivb-hash" aria-label="Huella SHA-256"><span>f6e441f6404d17ffe8f0ec2611257d1b</span><span>836ad752a0221e6cea45a446fb2cf381</span></code>
+                            <div class="ivb-tools">
+                                <span class="ivb-state" role="status">Huella original</span>
+                                <button type="button" hidden>Cambiar cifra</button>
+                            </div>
+                            <noscript>Activa JavaScript para modificar el ejemplo.</noscript>
                         </div>
-                        <noscript>Activa JavaScript para modificar el ejemplo.</noscript>
                     </section>
                 </div>
-                <section class="ivb-work" id="ivb-proceso" aria-labelledby="ivb-steps">
-                    <h2 class="iv-doc mb-4" id="ivb-steps">Documentar → Registrar → Preservar</h2>
-                    <div class="ivb-flow">
-                        <section>
-                            <h3>Captura web</h3>
-                            <p>Guarda el contenido que estás examinando junto con la dirección de la página y la fecha de captura.</p>
+                <section class="iv-section iv-panel" id="ivb-proceso" aria-labelledby="ivb-steps">
+                    <h2 class="iv-section-title" id="ivb-steps">Documentar → Registrar → Preservar</h2>
+                    <div class="row g-4">
+                        <section class="col-12 col-md-4">
+                            <div class="iv-step iv-prose">
+                                <h3>Captura web</h3>
+                                <p>Guarda el contenido que estás examinando junto con la dirección de la página y la fecha de captura.</p>
+                            </div>
                         </section>
-                        <section>
-                            <h3>Registro de archivos</h3>
-                            <p>IV Browser calcula la huella SHA-256 de cada archivo y la anota en un manifiesto que permite identificarlo dentro del expediente.</p>
+                        <section class="col-12 col-md-4">
+                            <div class="iv-step iv-prose">
+                                <h3>Registro de archivos</h3>
+                                <p>IV Browser calcula la huella SHA-256 de cada archivo y la anota en un manifiesto que permite identificarlo dentro del expediente.</p>
+                            </div>
                         </section>
-                        <section>
-                            <h3>Verificación posterior</h3>
-                            <p>Vuelve a calcular las huellas y compáralas con las del manifiesto original para detectar qué archivos han cambiado.</p>
+                        <section class="col-12 col-md-4">
+                            <div class="iv-step iv-prose">
+                                <h3>Verificación posterior</h3>
+                                <p>Vuelve a calcular las huellas y compáralas con las del manifiesto original para detectar qué archivos han cambiado.</p>
+                            </div>
                         </section>
                     </div>
-                    <details>
+                    <details class="iv-disclosure iv-prose">
                         <summary>¿Qué demuestra una huella digital?</summary>
                         <p>Si la huella de un archivo coincide con la que conservaste en un registro fiable, tienes evidencia de que su contenido se mantiene intacto. Esa coincidencia por sí sola no acredita quién publicó la página, cuándo lo hizo ni si lo publicado era cierto.</p>
                         <p>En el ejemplo, el navegador calcula la huella del texto en tu equipo. Cada barra representa un dígito hexadecimal de la huella, en el mismo orden.</p>
                     </details>
                 </section>
+                <section class="iv-section" id="proyectos" aria-labelledby="proyectos-titulo">
+                    <h2 class="iv-section-title" id="proyectos-titulo">PROYECTOS EN MARCHA</h2>
+                    <div class="row g-4">
+                        <article aria-labelledby="cassandra-titulo" class="col-12 col-lg-6">
+                            <div class="iv-panel iv-prose h-100">
+                                <h3 class="mb-3" id="cassandra-titulo" lang="en">PROJECT CASSANDRA</h3>
+                                <p>Iniciativa independiente de investigación y participación ciudadana orientada a reforzar la seguridad vial en el transporte profesional por carretera.</p>
+                                <p class="mt-3">El proyecto combina investigación jurídica y científica, metodología OSINT, consulta empresarial y tecnologías de preservación y verificación documental para fundamentar propuestas de intervención normativa europea.</p>
+                                <div class="iv-actions"><a href="/cassandra/es/" hreflang="es" title="Conocer Project Cassandra">Conocer Project Cassandra</a></div>
+                            </div>
+                        </article>
+                        <article id="gobernanza" aria-labelledby="gobernanza-titulo" class="col-12 col-lg-6">
+                            <div class="iv-panel iv-prose h-100">
+                                <h3 class="mb-3" id="gobernanza-titulo">GOBERNANZA Y MODERACIÓN DIGITAL</h3>
+                                <p>Primer expediente previsto para publicación. La investigación examina la gobernanza y la moderación de comentarios en cuentas institucionales españolas en X.</p>
+                                <p class="mt-3">La documentación del expediente, su inventario y sus pruebas de verificación se incorporarán cuando estén preparados para publicación.</p>
+                                <div class="iv-actions"><a href="/gobernanza/" hreflang="es" title="Conocer el proyecto">Conocer el proyecto</a></div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
             </div>
-            <section class="iv-projects" id="proyectos" aria-labelledby="proyectos-titulo">
-                <h2 class="ivb-wrap iv-projects-title iv-site-main-inner" id="proyectos-titulo">PROYECTOS EN MARCHA</h2>
-                <div class="ivb-wrap iv-projects-grid iv-site-main-inner">
-                    <article aria-labelledby="cassandra-titulo">
-                        <h3 class="mb-3" id="cassandra-titulo" lang="en">PROJECT CASSANDRA</h3>
-                        <p>Iniciativa independiente de investigación y participación ciudadana orientada a reforzar la seguridad vial en el transporte profesional por carretera.</p>
-                        <p class="mt-3">El proyecto combina investigación jurídica y científica, metodología OSINT, consulta empresarial y tecnologías de preservación y verificación documental para fundamentar propuestas de intervención normativa europea.</p>
-                        <div class="ivb-links"><a href="/cassandra/es/" hreflang="es" title="Conocer Project Cassandra">Conocer Project Cassandra</a></div>
-                    </article>
-                    <article id="gobernanza" aria-labelledby="gobernanza-titulo">
-                        <h3 class="mb-3" id="gobernanza-titulo">GOBERNANZA Y MODERACIÓN DIGITAL</h3>
-                        <p>Primer expediente previsto para publicación. La investigación examina la gobernanza y la moderación de comentarios en cuentas institucionales españolas en X.</p>
-                        <p class="mt-3">La documentación del expediente, su inventario y sus pruebas de verificación se incorporarán cuando estén preparados para publicación.</p>
-                        <div class="ivb-links"><a href="/gobernanza/" hreflang="es" title="Conocer el proyecto">Conocer el proyecto</a></div>
-                    </article>
-                </div>
-            </section>
             <script>
                 (() => {
                     const lab = document.querySelector('#iv-browser .ivb-lab');
