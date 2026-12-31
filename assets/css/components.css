@@ -1,0 +1,2129 @@
+/* IceDux · Navegación, tablas y módulos especializados.
+   Las variantes de los anexos conservan su propio ámbito y sus reglas de impresión. */
+
+/* IV Browser · cabecera original, incluidos los ajustes para pantallas táctiles. */
+.ivb-page {background:#f8fafc;color:#101a36}
+.ivb-page .ivb-top,.ivb-page .ivb-content,.ivb-page .ivb-foot {--ink:#0c1534;--teal:#08656d;--line:#cbd8e1;--mono:"JetBrains Mono",Consolas,monospace;font-family:Inter,system-ui,sans-serif}
+.ivb-page .ivb-shell {width:min(92%,1140px);margin-inline:auto}
+.ivb-page .ivb-top {background:#0b1030;color:#f5fbff;border-bottom:4px solid #99eff8;padding:1.2rem 0 3.2rem}
+.ivb-page .ivb-nav {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:1.35rem;border-bottom:1px solid #36425b}
+.ivb-page .ivb-brand {display:inline-flex;align-items:center;gap:.8rem;color:#fff;text-decoration:none;font:600 .94rem/1.4 var(--mono)}
+.ivb-page .ivb-brand img {width:40px;height:40px;object-fit:contain}
+.ivb-page .ivb-top a:not(.ivb-brand) {color:#a1edf8;text-underline-offset:.25em}
+.ivb-page .ivb-hero {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(1.6rem,6vw,5rem);align-items:end;padding-top:2.5rem}
+.ivb-page .ivb-hero h1 {font:700 clamp(2.4rem,5vw,4.2rem)/1.07 var(--mono);letter-spacing:-.06em;margin:0 0 .9rem;color:#fff}
+.ivb-page .ivb-hero-sub {color:#a1edf8;font:500 clamp(1.15rem,2.1vw,1.55rem)/1.4 var(--mono);margin-bottom:1.2rem}
+.ivb-page .ivb-hero p {color:#d7e3ed;line-height:1.7;max-width:62ch}
+.ivb-page .ivb-edition {font:.85rem/1.5 var(--mono)!important;color:#a1edf8!important;letter-spacing:.015em}
+.ivb-page .ivb-hero-summary {border-left:2px solid #77dce8;padding-left:1.3rem;margin:0}
+.ivb-page .ivb-hero-summary dt {color:#98ebf6;font:600 .85rem/1.4 var(--mono);margin-top:.85rem}
+.ivb-page .ivb-hero-summary dd {color:#eef5ff;margin:.3rem 0 .8rem;font-size:.98rem}
+.ivb-page :focus-visible {outline:3px solid #1e99b1;outline-offset:3px}
+.ivb-page [hidden] {display:none!important}
+@media (max-width: 991.98px) {
+    .ivb-page .ivb-hero,
+    .ivb-page .ivb-split {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 1.75rem;
+    }
+
+    .ivb-page .ivb-hero {
+        padding-top: 2rem;
+    }
+
+    .ivb-page .ivb-hero-summary {
+        border-left: 0;
+        border-top: 2px solid #77dce8;
+        padding-left: 0;
+        padding-top: 1rem;
+    }
+
+    .ivb-page .ivb-top {
+        padding-bottom: 2.25rem;
+    }
+}
+@media (max-width: 767.98px) {
+    .ivb-page .ivb-crypto,
+    .ivb-page .ivb-modes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ivb-page .ivb-top {
+        padding-bottom: 2rem;
+    }
+}
+@media (max-width: 575.98px) {
+    .ivb-page .ivb-shell,
+    #iv-browser .ivb-wrap {
+        width: min(94%, 1140px);
+    }
+
+    .ivb-page .ivb-nav {
+        padding-bottom: 1rem;
+        gap: 0.5rem 1rem;
+    }
+
+    .ivb-page .ivb-hero h1 {
+        font-size: clamp(2rem, 9vw, 2.75rem);
+    }
+
+    .ivb-page .ivb-hero-sub {
+        font-size: 1.05rem;
+    }
+
+    .ivb-page .ivb-modes article,
+    .ivb-page .ivb-crypto article {
+        padding: 1rem;
+    }
+
+    .ivb-page .ivb-tree pre {
+        font-size: 0.78rem;
+        line-height: 1.55;
+    }
+
+}
+@media (hover: none) and (pointer: coarse) {
+    .ivb-page .ivb-nav a,
+    .ivb-page .ivb-toc a,
+    .ivb-page .ivb-proof button,
+    #iv-browser .ivb-git,
+    #iv-browser .ivb-lab button {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* Project Cassandra · consultas, datos, anexos y PETI. */
+body.cassandra-page {
+  --cs-navy: #0b1030;
+  --cs-navy-2: #12294a;
+  --cs-ink: #101c38;
+  --cs-teal: #006a72;
+  --cs-teal-line: #007b84;
+  --cs-cyan: var(--iv-accent, #8df9fc);
+  --cs-cyan-soft: #a0f4fc;
+  --cs-alert: #9a3412;
+  --cs-alert-bg: #fff7ed;
+  --cs-alert-border: #fdba74;
+  --cs-warn-bar: #d97706;
+  --cs-text: #070707;
+  --cs-band: #e8f1f5;
+  --cs-no-resp-bar: #1e293b;
+  --cs-ack-bar: #64748b;
+  --cs-auto-bar: #0284c7;
+  --cs-hum-bar: #0d9488;
+  --cs-hum-part-bar: #059669;
+  --cs-muted: #526174;
+  --cs-line: #d5dfe6;
+  --cs-bg: #f8fafc;
+  --cs-card-tint: #edf4f6;
+  --cs-mono: var(--iv-font-mono, 'JetBrains Mono', Consolas, monospace);
+  --cs-sans: var(--iv-font-primary, 'Inter', system-ui, sans-serif);
+  margin: 0;
+  color: var(--cs-ink);
+  background: var(--cs-bg);
+  font: 1rem/1.65 var(--cs-sans);
+  text-align: left;
+}
+
+.cassandra-page * {
+  box-sizing: border-box;
+}
+
+.cassandra-page h1,
+.cassandra-page h2,
+.cassandra-page h3,
+.cassandra-page h4,
+.cassandra-page p {
+  text-align: left;
+  margin: 0;
+  color: inherit;
+}
+
+.cassandra-page p + p {
+  margin-top: .85rem;
+}
+
+.cassandra-page .cs-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--cs-cyan);
+  color: var(--cs-navy);
+  padding: .6rem 1rem;
+  font: 600 .88rem/1.4 var(--cs-mono);
+  z-index: 1000;
+}
+
+.cassandra-page .cs-skip:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.cassandra-page .cs-wrap {
+  width: min(calc(100% - 2.5rem), 1140px);
+  margin-inline: auto;
+}
+
+/* Tablas de datos sobre la superficie clara del expediente. */
+.cassandra-page main .table,
+.cassandra-page details .table {
+  --bs-table-color: var(--cs-ink);
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--cs-line);
+  --bs-table-hover-color: var(--cs-ink);
+  --bs-table-hover-bg: #eef4f7;
+  --bs-table-striped-color: var(--cs-ink);
+  --bs-table-striped-bg: #f1f5f9;
+  color: var(--cs-ink);
+  font-size: .92rem;
+  margin-bottom: 0;
+}
+
+.cassandra-page main .table thead th {
+  background: var(--cs-navy);
+  color: #f8fafc;
+  border-bottom: 2px solid var(--cs-cyan);
+  font: 600 .8rem/1.35 var(--cs-mono);
+  letter-spacing: .02em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.cassandra-page main .table tbody td {
+  vertical-align: middle;
+  color: var(--cs-text);
+}
+
+.cassandra-page main .table tfoot td {
+  background: #e2ecf0;
+  color: var(--cs-ink);
+  font-weight: 600;
+  border-top: 2px solid var(--cs-navy);
+}
+
+.cassandra-page .cs-table-box {
+  border: 1px solid var(--cs-line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* Cabecera de Cassandra. */
+.cassandra-page .cs-header {
+  color: #eef5ff;
+  background: linear-gradient(125deg, var(--cs-navy) 35%, var(--cs-navy-2) 100%);
+  border-bottom: 4px solid #2692b4;
+  padding: 1.5rem 0 clamp(2.4rem, 5vw, 4.4rem);
+}
+
+.cassandra-page .cs-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(1.75rem, 3.8vw, 3.2rem);
+}
+
+.cassandra-page .cs-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cassandra-page .cs-brand {
+  margin-bottom: 0;
+  color: #e4edf7;
+}
+
+.cassandra-page .cs-brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+}
+
+.cassandra-page .cs-home {
+  color: #c8d6e8;
+  font: 500 .84rem/1.5 var(--cs-mono);
+  text-decoration: none;
+}
+
+.cassandra-page .cs-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .25rem .6rem;
+  border: 1px solid #425a78;
+  border-radius: 4px;
+  font: 600 .76rem/1.4 var(--cs-mono);
+  color: var(--cs-cyan-soft);
+  background: rgba(141, 249, 252, 0.08);
+}
+
+.cassandra-page .cs-kicker {
+  font: 500 .8rem/1.5 var(--cs-mono);
+  letter-spacing: .09em;
+  color: var(--cs-cyan-soft);
+  margin-bottom: .5rem;
+  text-transform: uppercase;
+}
+
+.cassandra-page .cs-header h1 {
+  font: 600 clamp(2.45rem, 6.8vw, 4.9rem)/1.06 var(--cs-mono);
+  letter-spacing: -.070em;
+  color: #fff;
+  margin: 0 0 .9rem;
+  text-wrap: balance;
+}
+
+.cassandra-page .cs-intro {
+  max-width: 780px;
+  color: #c5d3e6;
+  font-size: 1.02rem;
+  margin-top: 1rem;
+  text-wrap: pretty;
+}
+
+.cassandra-page .cs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem .85rem;
+  margin-top: 1.7rem;
+  align-items: center;
+}
+
+.cassandra-page .cs-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--cs-navy);
+  background: var(--cs-cyan-soft);
+  border: 1px solid var(--cs-cyan-soft);
+  padding: .66rem 1rem;
+  border-radius: 4px;
+  font: 600 .84rem/1.45 var(--cs-mono);
+  transition: background-color var(--iv-transition-fast), border-color var(--iv-transition-fast);
+}
+
+.cassandra-page .cs-btn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--cs-navy);
+  text-decoration: none;
+}
+
+.cassandra-page .cs-btn-secondary {
+  background: transparent;
+  color: #e3edf6;
+  border-color: #7c95af;
+}
+
+.cassandra-page .cs-btn-secondary:hover {
+  background: #12294a;
+  border-color: #c3d6e8;
+  color: #fff;
+}
+
+.cassandra-page .cs-hero-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.45rem;
+  border-top: 1px solid rgba(141, 249, 252, 0.25);
+}
+
+.cassandra-page .cs-hero-kpi strong {
+  display: block;
+  font: 700 clamp(1.5rem, 3vw, 2.2rem)/1.12 var(--cs-mono);
+  color: #fff;
+  letter-spacing: -.04em;
+}
+
+.cassandra-page .cs-hero-kpi.cs-hero-kpi-alert strong {
+  color: #fde68a;
+}
+
+.cassandra-page .cs-hero-kpi span {
+  display: block;
+  font-size: .82rem;
+  color: #c5d3e6;
+  margin-top: .25rem;
+  line-height: 1.4;
+}
+
+/* Secciones dentro del contenedor documental. */
+.cassandra-page .cs-annex-sheet > .cs-section {
+  padding-block: 2rem;
+  scroll-margin-top: 1rem;
+  border-top: 1px solid var(--cs-line);
+}
+.cassandra-page .cs-annex-sheet > .cs-section:last-of-type { padding-bottom: 0; }
+
+.cassandra-page .cs-section-tag {
+  display: inline-block;
+  font: 600 .75rem/1.3 var(--cs-mono);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--cs-teal);
+  margin-bottom: .5rem;
+}
+
+.cassandra-page .iv-site-main .iv-section-title {
+  color: var(--iv-link);
+  margin-bottom: 1.25rem;
+  letter-spacing: normal;
+}
+.cassandra-page .cs-section-lead {
+  max-width: 88ch;
+  color: var(--cs-text);
+  margin-bottom: 1.65rem;
+}
+
+.cassandra-page .cs-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cassandra-page :is(.cs-card, .cs-proposal, .cs-guardrail-item) {
+  background: #fff;
+  border: 1px solid var(--cs-line);
+  border-top: 3px solid var(--cs-teal-line);
+  border-radius: 6px;
+  padding: clamp(1.25rem, 2.5vw, 1.9rem);
+  min-width: 0;
+}
+
+.cassandra-page :is(.cs-card, .cs-proposal, .cs-guardrail-item) h3 {
+  font: 650 1.125rem/1.4 var(--iv-font);
+  color: var(--cs-ink);
+  margin-bottom: .75rem;
+  text-wrap: balance;
+}
+
+.cassandra-page .cs-card p,
+.cassandra-page .cs-card li {
+  color: var(--cs-text);
+}
+
+.cassandra-page .cs-card ul,
+.cassandra-page .cs-card ol {
+  padding-left: 1.25rem;
+  margin: .9rem 0 0;
+}
+
+.cassandra-page .cs-card li {
+  margin: .45rem 0;
+  padding-left: .15rem;
+}
+
+.cassandra-page .cs-card li::marker {
+  color: var(--cs-teal);
+  font-weight: 600;
+}
+
+.cassandra-page .cs-card-label {
+  display: inline-block;
+  font: 600 .74rem/1.2 var(--cs-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--cs-teal);
+  background: #e6f4f5;
+  border: 1px solid #b8dcdf;
+  border-radius: 4px;
+  padding: .25rem .5rem;
+  margin-bottom: .75rem;
+}
+
+.cassandra-page .cs-lit-list {
+  font-size: .9rem;
+}
+
+/* Bloque de 6 elementos del marco europeo común */
+.cassandra-page .cs-elements-title {
+  font: 600 1.08rem/1.4 var(--cs-mono);
+  color: var(--cs-ink);
+  margin: 2rem 0 .45rem;
+}
+
+.cassandra-page .cs-elements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .9rem;
+  margin-top: 1.35rem;
+}
+
+.cassandra-page .cs-element {
+  background: #fff;
+  border: 1px solid var(--cs-line);
+  border-left: 3px solid var(--cs-navy);
+  border-radius: 4px;
+  padding: .9rem 1rem;
+}
+
+.cassandra-page .cs-element strong {
+  display: block;
+  font: 700 .75rem/1.3 var(--cs-mono);
+  color: var(--cs-teal);
+  letter-spacing: .06em;
+  margin-bottom: .25rem;
+}
+
+.cassandra-page .cs-element span {
+  font-size: .92rem;
+  color: var(--cs-text);
+  line-height: 1.45;
+}
+
+/* Panel destacado de la consulta CP02 y cuota 94,64 % */
+.cassandra-page .cs-cp02-hero {
+  background: var(--cs-navy);
+  color: #f4fbff;
+  border-radius: 8px;
+  padding: clamp(1.35rem, 2.8vw, 2.2rem);
+  border: 1px solid #293451;
+  margin-bottom: 1.5rem;
+}
+
+.cassandra-page .cs-cp02-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: center;
+}
+
+.cassandra-page .cs-big-ratio {
+  font: 700 clamp(2.8rem, 6.2vw, 4.4rem)/1.02 var(--cs-mono);
+  letter-spacing: -.06em;
+  color: #fde68a;
+  margin-bottom: .35rem;
+}
+
+.cassandra-page .cs-big-ratio-title {
+  font: 600 1.14rem/1.4 var(--cs-sans);
+  color: #fff;
+  margin-bottom: .45rem;
+}
+
+.cassandra-page .cs-big-ratio-sub {
+  font-size: .94rem;
+  color: #cbd5e1;
+  max-width: 58ch;
+}
+
+.cassandra-page .cs-cp02-substats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem;
+}
+
+.cassandra-page .cs-dark-stat {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #33425f;
+  border-radius: 6px;
+  padding: .9rem 1rem;
+}
+
+.cassandra-page .cs-dark-stat strong {
+  display: block;
+  font: 700 clamp(1.4rem, 2.6vw, 1.95rem)/1.12 var(--cs-mono);
+  color: var(--cs-cyan-soft);
+}
+
+.cassandra-page .cs-dark-stat span {
+  display: block;
+  font-size: .82rem;
+  color: #cbd5e1;
+  margin-top: .25rem;
+  line-height: 1.4;
+}
+
+/* Barra segmentada accesible (n = 56) */
+.cassandra-page .cs-dist-wrap {
+  margin-top: 1.55rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #2d3d5c;
+}
+
+.cassandra-page .cs-dist-caption {
+  font: 600 .8rem/1.4 var(--cs-mono);
+  color: #e2e8f0;
+  margin-bottom: .65rem;
+  letter-spacing: .02em;
+}
+
+.cassandra-page .cs-stacked-bar {
+  display: flex;
+  width: 100%;
+  height: 28px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid #475569;
+}
+
+.cassandra-page .cs-seg {
+  height: 100%;
+  display: block;
+}
+
+.cassandra-page .cs-seg-none { background: #475569; }
+.cassandra-page .cs-seg-ack { background: #94a3b8; }
+.cassandra-page .cs-seg-auto { background: #38bdf8; }
+.cassandra-page .cs-seg-hum { background: #2dd4bf; }
+.cassandra-page .cs-seg-part { background: #4ade80; }
+
+.cassandra-page .cs-seg-w-91-071 { width: 91.071%; }
+.cassandra-page .cs-seg-w-1-786 { width: 1.786%; }
+.cassandra-page .cs-seg-w-3-571 { width: 3.571%; }
+
+.cassandra-page .cs-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.2rem;
+  margin-top: .85rem;
+  list-style: none;
+  padding: 0;
+  font-size: .82rem;
+  color: #dbeafe;
+}
+
+.cassandra-page .cs-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.cassandra-page .cs-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.cassandra-page .cs-dist-equation {
+  font: 500 .8rem/1.5 var(--cs-mono);
+  color: #fde68a;
+  margin-top: .75rem;
+}
+
+/* Nota cautelar */
+.cassandra-page .cs-caution {
+  background: var(--cs-alert-bg);
+  border: 1px solid var(--cs-alert-border);
+  border-left: 4px solid var(--cs-warn-bar);
+  border-radius: 4px;
+  padding: 1rem 1.2rem;
+  margin-top: 1.35rem;
+  font-size: .92rem;
+  color: #431407;
+}
+
+.cassandra-page .cs-caution strong {
+  color: var(--cs-alert);
+}
+
+/* Desplegables accesibles */
+.cassandra-page details.cs-details {
+  background: #fff;
+  border: 1px solid var(--cs-line);
+  border-radius: 6px;
+  margin-top: 1.2rem;
+  padding: .2rem 1.25rem;
+}
+
+.cassandra-page details.cs-details summary {
+  cursor: pointer;
+  font: 600 .94rem/1.5 var(--cs-mono);
+  color: var(--cs-ink);
+  padding: .85rem 0;
+  list-style: list-item;
+}
+
+.cassandra-page details.cs-details summary:hover {
+  color: var(--cs-teal);
+}
+
+.cassandra-page .cs-details-body {
+  padding: .4rem 0 1.25rem;
+  border-top: 1px solid var(--cs-line);
+}
+
+/* Mini barras en tablas de países y fechas */
+.cassandra-page .cs-bar-cell {
+  width: 110px;
+  min-width: 72px;
+}
+
+.cassandra-page .cs-mini-bar {
+  display: block;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--cs-teal-line);
+}
+
+.cassandra-page .cs-bar-w-100 { width: 100.0%; }
+.cassandra-page .cs-bar-w-77-8 { width: 77.8%; }
+.cassandra-page .cs-bar-w-65-2 { width: 65.2%; }
+.cassandra-page .cs-bar-w-47-8 { width: 47.8%; }
+.cassandra-page .cs-bar-w-44-4 { width: 44.4%; }
+.cassandra-page .cs-bar-w-33-3 { width: 33.3%; }
+.cassandra-page .cs-bar-w-22-2 { width: 22.2%; }
+.cassandra-page .cs-bar-w-13 { width: 13.0%; }
+.cassandra-page .cs-bar-w-11-1 { width: 11.1%; }
+.cassandra-page .cs-bar-w-4-3 { width: 4.3%; }
+
+/* Tarjetas de evidencia y NIK */
+.cassandra-page .cs-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.cassandra-page .cs-audit {
+  background: var(--cs-card-tint);
+  border: 1px solid var(--cs-line);
+  border-top: 3px solid var(--cs-navy);
+  border-radius: 6px;
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+
+.cassandra-page .cs-audit h3,
+.cassandra-page .cs-market h3 {
+  font: 600 1.16rem/1.38 var(--cs-mono);
+  color: var(--cs-ink);
+  margin-bottom: .75rem;
+}
+
+.cassandra-page .cs-big-figure {
+  display: block;
+  font: 700 clamp(1.9rem, 4.5vw, 2.9rem)/1.08 var(--cs-mono);
+  color: var(--cs-teal);
+  letter-spacing: -.05em;
+  margin: .65rem 0 .3rem;
+}
+
+.cassandra-page .cs-stats-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  margin: 1rem 0 1.1rem;
+  padding-block: .95rem;
+  border-block: 1px solid var(--cs-line);
+}
+
+.cassandra-page .cs-stat-mini strong {
+  display: block;
+  font: 700 clamp(1.2rem, 2.4vw, 1.55rem)/1.18 var(--cs-mono);
+  color: var(--cs-ink);
+}
+
+.cassandra-page .cs-stat-mini span {
+  display: block;
+  font-size: .8rem;
+  color: var(--cs-muted);
+  line-height: 1.4;
+  margin-top: .2rem;
+}
+
+.cassandra-page .cs-note {
+  font-size: .85rem;
+  color: var(--cs-muted);
+  line-height: 1.55;
+}
+
+.cassandra-page .cs-source {
+  font-size: .85rem;
+  margin-top: .95rem;
+}
+
+.cassandra-page .cs-nik-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: .75rem;
+}
+
+.cassandra-page .cs-nik-box {
+  background: #fff;
+  border: 1px solid #c6d7df;
+  border-radius: 5px;
+  padding: 1rem 1.1rem;
+}
+
+.cassandra-page .cs-nik-lead {
+  margin-top: .45rem;
+}
+
+.cassandra-page .cs-nik-tag {
+  font: 600 .74rem/1.3 var(--cs-mono);
+  color: var(--cs-navy);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.cassandra-page .cs-textlink {
+  color: var(--cs-teal);
+  font-weight: 600;
+  text-underline-offset: .22em;
+}
+
+/* Índice documental de la petición */
+.cs-documents :is(p, h3, .cs-status-list) {
+  max-width: 78ch;
+  overflow-wrap: anywhere;
+}
+
+.cs-documents article {
+  margin-top: 1.65rem;
+}
+
+.cs-documents article + article {
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--cs-line);
+}
+
+.cs-documents article h3 {
+  margin-bottom: .75rem;
+  font: 650 1.2rem/1.4 var(--iv-font);
+}
+
+.cs-documents .cs-btn {
+  border-color: var(--cs-navy);
+}
+
+.cs-documents .cs-btn:hover {
+  background: var(--cs-navy);
+  color: white;
+  border-color: var(--cs-navy);
+}
+
+.cs-documents a:focus-visible {
+  outline: 3px solid var(--cs-navy);
+  outline-offset: 4px;
+}
+
+/* Garantías */
+.cassandra-page .cs-guardrails {
+  border-left: 4px solid var(--cs-teal-line);
+  background: #fff;
+  border-top: 1px solid var(--cs-line);
+  border-right: 1px solid var(--cs-line);
+  border-bottom: 1px solid var(--cs-line);
+  border-radius: 0 6px 6px 0;
+  padding: 1.25rem 1.5rem;
+  max-width: 92ch;
+  color: var(--cs-text);
+}
+
+.cassandra-page .cs-guardrails p + p {
+  margin-top: .75rem;
+}
+
+/* Estado PETI y referencias siempre abiertas (sin .cs-status, fondo blanco) */
+.cassandra-page .cs-status-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(1.3rem, 3.8vw, 3rem);
+  align-items: start;
+}
+
+.cassandra-page .cs-status-note {
+  font: 600 .8rem/1.5 var(--cs-mono);
+  color: var(--cs-teal);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: .5rem;
+}
+
+.cassandra-page .cs-status-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #bfd2dc;
+}
+
+.cassandra-page .cs-status-list li {
+  border-bottom: 1px solid #bfd2dc;
+  padding: .82rem 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: .92rem;
+  color: var(--cs-ink);
+}
+
+.cassandra-page .cs-status-list span {
+  overflow-wrap: anywhere;
+  max-inline-size: 100%;
+  color: var(--cs-teal);
+  font: 600 .8rem/1.4 var(--cs-mono);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.cassandra-page .cs-refs-panel {
+  background: #fff;
+  border: 1px solid var(--cs-line);
+  border-radius: 6px;
+  padding: .2rem 1.25rem;
+}
+
+.cassandra-page .cs-refs-title {
+  font: 600 .94rem/1.5 var(--cs-mono);
+  color: var(--cs-ink);
+  padding: .85rem 0;
+}
+
+.cassandra-page .cs-refs-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem 1.4rem;
+  padding-left: 1.2rem;
+  margin: 0;
+  font-size: .88rem;
+}
+
+.cassandra-page .cs-refs-list li {
+  color: var(--cs-text);
+}
+
+/* Footer */
+.cassandra-page .cs-footer {
+  background: var(--cs-navy);
+  color: #c5d3e6;
+  padding: 1.5rem 0;
+  font: 500 .82rem/1.65 var(--cs-mono);
+  border-top: 1px solid var(--iv-border, #293451);
+}
+
+.cassandra-page .cs-footer .cs-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cassandra-page .cs-footer a {
+  color: #e4edf7;
+  text-decoration: none;
+}
+
+.cassandra-page a:focus-visible,
+.cassandra-page summary:focus-visible {
+  outline: 3px solid #1baacc;
+  outline-offset: 3px;
+}
+
+.cassandra-page a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* Responsive Project Cassandra */
+@media (max-width: 991.98px) {
+  .cassandra-page .cs-hero-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cassandra-page .cs-elements-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cassandra-page .cs-cp02-grid,
+  .cassandra-page .cs-evidence,
+  .cassandra-page .cs-status-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .cassandra-page .cs-columns,
+  .cassandra-page .cs-refs-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cassandra-page .cs-wrap {
+    width: min(calc(100% - 2rem), 680px);
+  }
+
+  .cassandra-page .cs-elements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cassandra-page .cs-stats-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cassandra-page .cs-cp02-substats {
+    grid-template-columns: 1fr;
+  }
+
+  .cassandra-page .cs-stats-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .cassandra-page .cs-status-list li {
+    flex-direction: column;
+    gap: .25rem;
+  }
+
+  .cassandra-page .cs-status-list span {
+    text-align: left;
+  }
+
+  .cassandra-page .cs-brand img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .cassandra-page .cs-bar-cell { min-width: 70px; }
+}
+
+.cassandra-page .table-responsive {
+  overscroll-behavior-x: contain;
+}
+
+/* Texto de los bloques documentales sobre fondos claros. */
+.cassandra-page:has(.iv-common-header) :is(.iv-site-main, .cs-status-grid) {
+  --cs-sans: var(--iv-font);
+  --cs-text: var(--iv-ink);
+  --cs-muted: #0c1433;
+  --cs-teal: #132b30;
+  --cs-alert: #402500;
+}
+
+.cassandra-page:has(.iv-common-header) .iv-site-main :is(.cs-card, .cs-note) code {
+  color: #402500;
+}
+
+.cassandra-page:has(.iv-common-header) .iv-site-main .text-danger {
+  --bs-danger-rgb: 64, 37, 0;
+}
+
+.cassandra-page:has(.iv-common-header) .cs-textlink {
+  color: #132b30;
+}
+
+.cassandra-page:has(.iv-common-header) .cs-note {
+  color: #0c1433;
+}
+
+.cassandra-page .cs-header:has(.iv-common-header) {
+  --cs-cyan-soft: #b5fcfe;
+}
+
+.cassandra-page .iv-common-header .ice-veritas-logo {
+  background-color: #162541;
+}
+
+.cassandra-page .cs-header:has(.iv-common-header) :is(.cs-intro, .cs-hero-kpi span),
+.cassandra-page:has(.iv-common-header) .cs-dark-stat span {
+  color: #eef5ff;
+}
+
+.cassandra-page .cs-header:has(.iv-common-header) .cs-hero-kpi-alert strong {
+  color: #fff0b5;
+}
+.cassandra-page .cs-proposal-goal { margin-bottom: 1rem; }
+.cassandra-page .cs-proposal-dl { margin: 0; }
+.cassandra-page .cs-subblock { margin-block-start: 1.75rem; }
+.cassandra-page .cs-subblock > h3 { margin-bottom: .65rem; }
+.cassandra-page .cs-trace-box { margin-top: 1rem; }
+.cassandra-page .cs-status-grid h2 { margin-bottom: 1rem; }
+.cassandra-page main :is(.cs-status-grid, .cs-evidence, .cs-cp02-grid) > * { min-inline-size: 0; }
+.cassandra-page .iv-panel :is(.cs-big-figure, .cs-note, .cs-source) { overflow-wrap: anywhere; }
+.cassandra-page .iv-site-main a:focus-visible { outline-color: var(--iv-link); }
+:where(html.iv-cassandra-fr) {
+  .cassandra-page .cs-btn-secondary:hover {
+    background: #233b58;
+    border-color: #c3d6e8;
+    color: #fff;
+  }
+}
+
+/* Anexo español. */
+:where(html.iv-annex-es) {
+  body.cassandra-page {
+    --cs-hum-bg: #e6f4f5;
+    --cs-hum-border: #0d9488;
+    --cs-auto-bg: #e0f2fe;
+    --cs-auto-border: #0284c7;
+    --cs-mono: 'JetBrains Mono', Consolas, monospace;
+    --cs-sans: var(--cs-mono);
+  }
+  /* Cabecera de navegación */
+  .cassandra-page .cs-header {
+    color: #eef5ff;
+    background: var(--cs-navy);
+    border-bottom: 1px solid #293451;
+  }
+  .cassandra-page .cs-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+  }
+  .cassandra-page .cs-top-actions {
+    display: flex;
+    align-items: center;
+    gap: .75rem 1rem;
+    flex-wrap: wrap;
+  }
+  .cassandra-page .cs-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .625rem;
+    text-decoration: none;
+    margin-bottom: 0;
+    color: #e4edf7;
+    font: 500 .875rem/1.35 var(--cs-mono);
+  }
+  .cassandra-page .cs-brand img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    display: block;
+  }
+  .cassandra-page .cs-lang-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: .25rem .6rem;
+    border: 1px solid #425a78;
+    border-radius: 4px;
+    font: 600 .76rem/1.4 var(--cs-mono);
+    color: var(--cs-cyan-soft);
+    background: rgba(141, 249, 252, 0.08);
+  }
+
+  /* Portada documental */
+
+  .cassandra-page .cs-kicker {
+    padding: .6rem .9rem;
+    margin-bottom: 1.2rem;
+    border-radius: 4px;
+    background: #eceff1;
+    color: var(--cs-navy);
+    font: 600 .78rem/1.45 var(--cs-mono);
+    letter-spacing: .05em;
+  }
+  .cassandra-page .cs-annex-sheet h1 {
+    font: 600 clamp(1.35rem, 2.45vw, 2.15rem)/1.3 var(--cs-mono);
+    letter-spacing: .01em;
+    color: var(--cs-navy);
+    margin-bottom: .65rem;
+    text-wrap: balance;
+  }
+  .cassandra-page .cs-annex-subtitle {
+    max-width: 82ch;
+    color: var(--cs-muted);
+    font: italic 400 .9rem/1.55 var(--cs-mono);
+  }
+  .cassandra-page .cs-intro {
+    margin-top: 1.15rem;
+    padding: .9rem 1rem;
+    border-left: 4px solid #142b45;
+    border-radius: 0 4px 4px 0;
+    background: #f4f7fa;
+    color: var(--cs-text);
+    font-size: .9rem;
+  }
+  .cassandra-page .cs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+    align-items: center;
+  }
+  .cassandra-page .cs-btn {
+    display: inline-block;
+    padding: .4rem .65rem;
+    border: 1px solid var(--cs-line);
+    border-radius: 4px;
+    background: #f4f7fa;
+    color: var(--cs-navy);
+    font: 600 .8rem/1.45 var(--cs-mono);
+    text-decoration: none;
+  }
+  .cassandra-page .cs-btn-secondary { background: #fff; }
+  .cassandra-page .cs-btn:is(:hover, :focus-visible) {
+    background: var(--cs-card-tint);
+    color: var(--cs-teal);
+  }
+  .cassandra-page .cs-overview-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .75rem;
+    margin-block: 1.25rem 1.5rem;
+  }
+  .cassandra-page .cs-overview-kpi {
+    padding: .75rem;
+    border: 1px solid var(--cs-line);
+    border-radius: 4px;
+  }
+  .cassandra-page .cs-overview-kpi strong {
+    display: block;
+    font: 600 clamp(1.05rem, 2vw, 1.6rem)/1.25 var(--cs-mono);
+    color: var(--cs-navy);
+  }
+  .cassandra-page .cs-overview-kpi-alert strong { color: var(--cs-teal); }
+  .cassandra-page .cs-overview-kpi span {
+    display: block;
+    margin-top: .25rem;
+    color: var(--cs-muted);
+    font-size: .8rem;
+    line-height: 1.45;
+  }
+  /* Marcas de respuesta en tabla de 56 registros */
+  .cassandra-page tr.row-hum {
+    background: var(--cs-hum-bg) !important;
+    box-shadow: inset 4px 0 0 var(--cs-hum-border);
+  }
+  .cassandra-page tr.row-auto {
+    background: var(--cs-auto-bg) !important;
+    box-shadow: inset 4px 0 0 var(--cs-auto-border);
+  }
+  .cassandra-page .cs-badge {
+    display: inline-block;
+    font: 600 .72rem/1.2 var(--cs-mono);
+    padding: .2rem .45rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .cassandra-page .cs-badge-hum {
+    background: #ccfbf1;
+    color: #132b30;
+    border: 1px solid #5eead4;
+  }
+  .cassandra-page .cs-badge-auto {
+    background: #e0f2fe;
+    color: #0c1433;
+    border: 1px solid #7dd3fc;
+  }
+  .cassandra-page .cs-quote-box {
+    background: var(--cs-card-tint);
+    border-left: 4px solid var(--cs-navy);
+    border-radius: 0 6px 6px 0;
+    padding: 1.1rem 1.4rem;
+    margin-top: 1.25rem;
+    font-style: italic;
+    color: var(--cs-ink);
+    font-size: 1.02rem;
+  }
+  .cassandra-page .cs-legend-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+    margin-top: .85rem;
+    font-size: .86rem;
+    color: var(--cs-text);
+    align-items: center;
+  }
+  .cassandra-page .cs-swatch-inline {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: .35rem;
+  }
+  /* Presentación del anexo de consulta empresarial. */
+  .cassandra-page .cs-swatch-auto { background:var(--cs-auto-border); }
+  .cassandra-page .cs-swatch-human { background:var(--cs-hum-border); }
+  .cassandra-page .cs-summary-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .cassandra-page .cs-summary-title {
+    font: 600 .98rem/1.4 var(--cs-mono);
+    color: var(--cs-ink);
+    margin-bottom: .65rem;
+  }
+  .cassandra-page .cs-response-title {
+    font: 600 1.05rem/1.4 var(--cs-mono);
+    color: var(--cs-ink);
+    margin: 1.6rem 0 .65rem;
+  }
+  .cassandra-page .cs-summary-intro {
+    margin-bottom: 1.25rem;
+    color: var(--cs-muted);
+    font-size: .94rem;
+  }
+  .cassandra-page .cs-note-offset { margin-top:1.35rem; }
+  @media (max-width: 991.98px) {
+    .cassandra-page .cs-overview-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}
+
+/* Anexo búlgaro. */
+:where(html.iv-annex-bg) {
+  &:root {
+    --navy: #142b45;
+    --navy-dark: #0B1030;
+    --accent: #132b30;
+    --human: #103139;
+    --human-bg: #f0fdfa;
+    --auto: #402500;
+    --auto-bg: #fffbeb;
+    --border: #d8e1eb;
+    --bg-soft: #f4f7fa;
+    --text: #1e293b;
+    --muted: #142b45;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    background: #eef2f6;
+  }
+  .page {
+    background: #ffffff;
+    border-radius: 6px;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #eceff1;
+    color: var(--navy-dark);
+    padding: .6rem .9rem;
+    border-radius: 4px;
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  h1 {
+    font-size: 26px;
+    color: var(--navy-dark);
+    margin: 0 0 8px 0;
+    line-height: 1.25;
+  }
+  .subtitle {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--muted);
+    margin: 0 0 20px 0;
+  }
+  .synthesis {
+    background: var(--bg-soft);
+    border-left: 4px solid var(--navy);
+    padding: 14px 18px;
+    font-size: 13.5px;
+    margin-bottom: 22px;
+    border-radius: 0 4px 4px 0;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--navy);
+    border-radius: 4px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .kpi-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy-dark);
+    line-height: 1.2;
+  }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 4px;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .index-bar {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    border-radius: 4px;
+    margin-bottom: 24px;
+  }
+  h2 { margin-block-start: 2rem; }
+  p {
+    font-size: 1rem;
+    margin: 0 0 .85rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 16px 0;
+    font-size: .92rem;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid var(--navy);
+  }
+  td {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  tr.row-human { background: var(--human-bg) !important; }
+  tr.row-human td:first-child { border-left: 4px solid var(--human); font-weight: 700; }
+  tr.row-auto { background: var(--auto-bg) !important; }
+  tr.row-auto td:first-child { border-left: 4px solid var(--auto); font-weight: 700; }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 14px 0 18px 0;
+  }
+  .info-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 15px;
+    font-size: 13px;
+  }
+  .info-box strong {
+    display: block;
+    color: var(--navy);
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .elements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px 0;
+  }
+  .quote-box {
+    background: var(--navy-dark);
+    color: #f8fafc;
+    padding: 16px 22px;
+    border-radius: 4px;
+    font-style: italic;
+    font-size: 14.5px;
+    text-align: center;
+    margin: 20px 0;
+  }
+  .note-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .dot-human { background: var(--human); }
+  .dot-auto { background: var(--auto); }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+  .footer-bar {
+    margin-top: 28px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .badge-human {
+    display: inline-block;
+    background: var(--human);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .badge-auto {
+    display: inline-block;
+    background: var(--auto);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  @media print {
+    body { background: #fff; }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      max-width: 100%;
+      padding: 20px;
+    }
+    h2 { page-break-after: avoid; }
+    table { page-break-inside: auto; }
+    tr { page-break-inside: avoid; }
+  }
+
+  /* Estilos de presentación del anexo búlgaro. */
+  .note-spaced { margin-top: 12px; }
+  .caption-small { font-size: 11.5px; color: var(--muted); }
+  .caption-muted { font-size: 12.5px; color: var(--muted); }
+  .caption-emphasis {
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .chrono-seq { width: 6%; }
+  .chrono-company { width: 36%; }
+  .chrono-country { width: 20%; }
+  .chrono-date { width: 24%; }
+  .chrono-ref { width: 14%; }
+  .summary-total { background: #eef2f6; font-weight: 700; }
+
+  @media screen {
+    .table-responsive {
+      max-inline-size: 100%;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+    }
+
+    .table-responsive:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .kpi-card,
+    .note-box,
+    .topbar,
+    .footer-bar {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  @media screen and (max-width: 760px) {
+    .topbar,
+    .footer-bar {
+      flex-wrap: wrap;
+      gap: .5rem 1rem;
+    }
+
+    .kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .two-col,
+    .summary-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .elements-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* El documento conserva un panel de lectura propio dentro del ancho común. */
+  @media screen {
+    .iv-bg-annex h1 {
+      font-size: clamp(1.35rem, 2.45vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: .01em;
+      text-wrap: balance;
+    }
+
+    .iv-bg-annex .synthesis {
+      line-height: 1.6;
+    }
+
+    .iv-annex-header .iv-contact-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .625rem;
+      padding: .5rem .75rem;
+      background: #172541;
+      border: 1px solid #293451;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .iv-annex-header .iv-contact-brand:is(:hover, :focus-visible) {
+      border-color: #8df9fc;
+    }
+  }
+
+  @media screen {
+    .iv-bg-annex .table-responsive > table {
+      overflow-wrap: normal;
+    }
+  }
+
+  /* Este anexo usa la medida de la cabecera sin incorporar Bootstrap. */
+  .iv-bg-annex .iv-main-content {
+    width: 100%;
+    max-width: var(--iv-header-shell);
+    padding-inline: .75rem;
+    margin-inline: auto;
+  }
+}
+
+:where(html:not(.iv-publication)) {
+  /* Identidad y enlaces de contacto de las páginas públicas de IceVeritas. */
+  .iv-site-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+  }
+
+  .iv-site-bar .ice-veritas-logo {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .iv-contact-brand img {
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  .iv-contact-icons {
+    display: flex;
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+  }
+
+  .iv-site-bar > .iv-contact-icons,
+  .iv-site-bar .cs-top-actions > .iv-contact-icons {
+    margin-inline-start: auto;
+  }
+
+  .iv-site-bar .iv-contact-icons a.iv-contact-link {
+    display: grid;
+    place-items: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    color: #e6edf7;
+    text-decoration: none;
+  }
+
+  .iv-contact-icons svg {
+    display: block;
+    inline-size: 20px;
+    block-size: 20px;
+    fill: currentColor;
+  }
+
+  /* Navegación común del encabezado. */
+  .iv-header-tools,
+  .iv-header-tools .iv-languages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem;
+  }
+
+  .iv-header-tools {
+    gap: .25rem .75rem;
+    max-inline-size: 100%;
+  }
+
+  .iv-common-header .iv-header-tools :is(.iv-languages a, .iv-home-link),
+  .iv-common-header > a.iv-cassandra {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.45;
+    min-block-size: 24px;
+    padding-inline: .4rem;
+    text-decoration: none;
+  }
+
+  .iv-header-tools .iv-languages a {
+    min-inline-size: 36px;
+    border-radius: .3rem;
+  }
+
+  .iv-common-header .iv-header-tools .iv-languages a[aria-current="page"] {
+    color: #0b1030;
+    background-color: #a0f4fc;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .iv-common-header .iv-header-tools .iv-home-link {
+    white-space: nowrap;
+  }
+
+  .iv-common-header > a.iv-cassandra {
+    display: block;
+    padding: .5rem .85rem;
+    border: 1px solid #70829f;
+    border-radius: .3rem;
+  }
+
+  .iv-cassandra small {
+    display: block;
+    font-size: .875rem;
+    font-weight: 400;
+  }
+
+  .iv-common-header :is(.iv-home-link, .iv-languages a, .iv-cassandra):hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .iv-common-header a:focus-visible,
+  .iv-home .iv-site-header a:focus-visible,
+  .iv-home .iv-site-footer a:focus-visible {
+    outline: 3px solid #a0f4fc;
+    outline-offset: 3px;
+  }
+
+  .iv-skip {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: .5rem;
+    inset-inline-start: .5rem;
+    padding: .75rem;
+    color: #0b1030;
+    background: #a0f4fc;
+  }
+
+  .iv-skip:not(:focus) {
+    clip-path: inset(50%);
+  }
+
+  .iv-skip:focus-visible {
+    outline: 3px solid #0b1030;
+    outline-offset: 3px;
+  }
+
+  .iv-annex-header,
+  .iv-site-footer {
+    color: #d3deec;
+    background: #0b1030;
+  }
+
+  .iv-annex-header {
+    padding-block: .75rem;
+    border-bottom: 2px solid #2692b4;
+  }
+
+  .iv-annex-header .iv-contact-brand {
+    color: #f4fbff;
+  }
+
+  .iv-site-footer {
+    padding-block: 1.15rem;
+    border-top: 1px solid #293451;
+    font: 500 .9rem/1.5 "JetBrains Mono", Consolas, monospace;
+  }
+
+  .iv-site-footer-inner {
+    width: min(calc(100% - 2rem), 1140px);
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+
+  .iv-site-identity {
+    color: #eef5ff;
+  }
+
+  .iv-site-motto {
+    margin-inline-start: 1rem;
+  }
+
+  .iv-site-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .15rem 1.15rem;
+    margin-block-start: .35rem;
+  }
+
+  .iv-site-footer .iv-site-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 36px;
+    color: #e6edf7;
+    text-underline-offset: .25em;
+  }
+
+  .iv-site-bar .iv-contact-icons a.iv-contact-link:is(:hover, :focus-visible),
+  .iv-site-footer .iv-site-links a:is(:hover, :focus-visible) {
+    color: #8df9fc;
+  }
+
+  .iv-contact-icons a:focus-visible,
+  .iv-site-links a:focus-visible {
+    outline: 2px solid #8df9fc;
+    outline-offset: -2px;
+  }
+
+  .iv-gobernanza .ivb-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (max-width: 575px) {
+    .iv-site-motto {
+      display: block;
+      margin-inline-start: 0;
+    }
+
+    .iv-site-footer .iv-site-links a {
+      min-block-size: 44px;
+    }
+  }
+
+  @media print {
+    .iv-annex-header,
+    .iv-annex-footer,
+    .iv-contact-icons {
+      display: none;
+    }
+  }
+
+  /* Cabeceras, pies y puntos de corte comunes. */
+  @media screen {
+    .iv-site-page {
+      --iv-page-mono: "JetBrains Mono", monospace;
+      --iv-header-shell: 100%;
+      --iv-main-shell: 1140px;
+      --iv-main-padding: clamp(1.75rem, 4vw, 4rem);
+      --iv-title-size: calc(1.425rem + 2.1vw);
+      --iv-title-spacing: .04em;
+      --iv-title-leading: 1.2;
+      margin: 0;
+      font-family: var(--iv-page-mono);
+    }
+
+    .iv-site-page.cassandra-page {
+      --cs-sans: var(--iv-page-mono);
+    }
+
+    .iv-site-page .iv-site-header {
+      padding-block: clamp(1.75rem, 4vw, 2.5rem);
+      margin-block: 0;
+    }
+
+    .iv-site-page .iv-site-header > .iv-site-container {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: var(--iv-header-shell);
+      margin-inline: auto;
+      padding-inline: 15px;
+    }
+
+    .iv-site-page .iv-site-header,
+    .iv-site-page .iv-site-footer {
+      font-family: var(--iv-page-mono);
+    }
+
+    /* Identidad común del encabezado, independiente de la fuente de la página. */
+    body.iv-site-page .iv-site-bar a.ice-veritas-logo {
+      font-family: var(--iv-font-mono, var(--iv-page-mono));
+      font-weight: 400;
+      color: var(--iv-text, #fff);
+      padding-inline: 1.5rem;
+      margin-block: 0;
+      flex-wrap: nowrap;
+      text-decoration: none;
+    }
+
+    .iv-site-page .iv-site-bar .ice-veritas-logo img {
+      width: 46px;
+      height: 46px;
+      flex: none;
+      object-fit: contain;
+    }
+
+    .iv-site-page h1.iv-site-title {
+      font-family: var(--iv-page-mono);
+      font-size: var(--iv-title-size);
+      font-weight: 500;
+      line-height: var(--iv-title-leading);
+      letter-spacing: var(--iv-title-spacing);
+      overflow-wrap: anywhere;
+    }
+
+    .iv-site-page .iv-site-footer {
+      margin-block: 0;
+      padding-block: 1.15rem;
+    }
+
+    /* Las tablas y el código conservan su propio espacio de desplazamiento. */
+    .iv-site-page :is(.iv-site-bar, .iv-site-main) {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  @media screen and (min-width: 576px) {
+    .iv-site-page { --iv-header-shell: 540px; }
+  }
+
+  @media screen and (min-width: 768px) {
+    .iv-site-page { --iv-header-shell: 720px; }
+  }
+
+  @media screen and (min-width: 992px) {
+    .iv-site-page { --iv-header-shell: 960px; }
+  }
+
+  @media screen and (min-width: 1200px) {
+    .iv-site-page { --iv-header-shell: 1140px; --iv-title-size: 3rem; }
+  }
+
+  @media screen and (min-width: 1400px) {
+    .iv-site-page { --iv-header-shell: 1320px; }
+  }
+
+  @media screen and (max-width: 991.98px) {
+    .iv-site-page { --iv-title-size: clamp(1.65rem, 4vw, 2.25rem); }
+  }
+
+  @media screen and (max-width: 900px) {
+    .iv-site-page { --iv-main-shell: 660px; }
+  }
+
+  @media screen and (max-width: 767.98px) {
+    .iv-site-page { --iv-title-spacing: .025em; }
+  }
+
+  @media screen and (max-width: 575.98px) {
+    .iv-site-page {
+      --iv-title-size: clamp(1.375rem, 6vw, 1.75rem);
+      --iv-title-spacing: .02em;
+      --iv-title-leading: 1.25;
+    }
+  }
+
+  /* La fila de navegación se ajusta al ancho disponible, incluidos los anexos. */
+  .iv-site-page .iv-site-bar.iv-common-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1rem;
+  }
+
+  .iv-common-header > .iv-header-tools {
+    margin-inline-start: auto;
+  }
+
+  .iv-site-header > .iv-site-container.iv-annex-bar {
+    width: min(91%, 1140px);
+    max-width: none;
+  }
+
+  .cassandra-page:has(.iv-common-header) .cs-columns > * {
+    min-inline-size: 0;
+  }
+
+  .cassandra-page:has(.iv-common-header) .table-responsive {
+    position: relative;
+    max-inline-size: 100%;
+  }
+
+  @media (max-width: 575.98px) {
+    .iv-common-header > .iv-header-tools {
+      margin-inline-start: 0;
+    }
+  }
+}
+
+/* Solo la demostración SHA-256. Los selectores ivb-* también son contratos del script. */
+.ivb-lab {
+  --iv-focus: var(--iv-cyan);
+  --iv-demo-field: #16223e;
+  --iv-demo-changed: #ffde9e;
+  background: var(--iv-night);
+  color: var(--iv-on-dark);
+  border-color: var(--iv-night);
+}
+.ivb-lab h2 { font: 650 1.125rem/1.4 var(--iv-mono); }
+.ivb-lab input {
+  display: block;
+  inline-size: 100%;
+  padding: .65rem .75rem;
+  border: 1px solid #91a2bc;
+  border-radius: .3rem;
+  background: var(--iv-demo-field);
+  color: var(--iv-paper);
+  font: inherit;
+}
+.ivb-lab [hidden] { display: none; }
+.ivb-graph {
+  display: flex;
+  align-items: end;
+  gap: clamp(1px, .1vw, 2px);
+  block-size: 3.25rem;
+  margin-block: 1.1rem .7rem;
+  color: var(--iv-cyan);
+}
+.ivb-graph span { flex: 1; background: currentColor; }
+.ivb-hash {
+  display: block;
+  color: var(--iv-cyan);
+  font: 500 clamp(.8rem, 1.1vw, .95rem)/1.5 var(--iv-mono);
+  overflow-wrap: anywhere;
+}
+.ivb-hash span { display: block; }
+.ivb-state { color: var(--iv-cyan); font: 500 .875rem/1.5 var(--iv-mono); }
+.ivb-lab[data-changed] :is(.ivb-graph, .ivb-hash, .ivb-state) {
+  color: var(--iv-demo-changed);
+}
+.ivb-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-block-start: .9rem;
+  padding-block-start: .75rem;
+  border-block-start: 1px solid var(--iv-dark-border);
+}
+.ivb-tools button {
+  min-block-size: 44px;
+  padding: .4rem .7rem;
+  border: 1px solid #91a2bc;
+  border-radius: .3rem;
+  background: transparent;
+  color: var(--iv-paper);
+  font: 500 .875rem/1.5 var(--iv-mono);
+}
+.ivb-tools button:hover { background: var(--iv-demo-field); text-decoration: underline; }
+
+/* Bloques de adquisición, expedientes y verificación. */
+.ivb-modes,
+.ivb-crypto,
+.ivb-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+.ivb-split { margin-block-start: 1.5rem; }
+.ivb-modes article,
+.ivb-crypto article {
+  border-block-start: 1px solid var(--iv-border);
+  padding-block-start: 1rem;
+}
+.ivb-modes p,
+.ivb-crypto p { margin-bottom: 0; }
+.ivb-note { margin-block-start: 1.25rem; }
+.ivb-tree h3 { margin: 0 0 1rem; color: var(--iv-cyan); }
+.ivb-tree pre {
+  margin: 0;
+  padding-bottom: .35rem;
+  font: inherit;
+  color: var(--iv-cyan);
+  white-space: pre;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  overscroll-behavior-x: contain;
+}
+.ivb-tree small {
+  display: block;
+  margin-top: 1rem;
+  color: var(--iv-on-dark);
+  font: .9rem/1.5 var(--iv-font);
+}
+.ivb-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ivb-timeline li {
+  position: relative;
+  border-inline-start: 2px solid #77c4cd;
+  padding: 0 0 1.25rem 1.15rem;
+}
+.ivb-timeline li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -.36rem;
+  inset-block-start: .45rem;
+  inline-size: .6rem;
+  block-size: .6rem;
+  background: var(--iv-link);
+  border-radius: 50%;
+}
+.ivb-timeline strong { display: block; margin-block-end: .25rem; }
+.ivb-term { background: var(--iv-canvas); padding: .05em .3em; }
+.ivb-refnote { font-size: .9rem; }
+.ivb-content > .iv-main-content > .iv-section > h3 { margin-block-start: 1.5rem; }
+@media (max-width: 767.98px) {
+  .ivb-split, .ivb-modes, .ivb-crypto { gap: 1rem; }
+}
+
+/* Tablas documentales de Bootstrap. */
+.iv-table {
+  --bs-table-color: var(--iv-ink);
+  --bs-table-bg: var(--iv-paper);
+  --bs-table-border-color: var(--iv-border);
+  --bs-table-striped-color: var(--iv-ink);
+  --bs-table-striped-bg: var(--iv-canvas);
+  --bs-table-hover-color: var(--iv-ink);
+  --bs-table-hover-bg: var(--iv-canvas);
+  margin-block-end: 0;
+}
+.iv-table > thead > tr > th {
+  --bs-table-color: var(--iv-on-dark);
+  --bs-table-bg: var(--iv-night);
+}
+.iv-site-page .table-responsive { max-inline-size: 100%; }
+.iv-table caption {
+  caption-side: top;
+  color: var(--iv-ink);
+  font-weight: 600;
+  padding-block-end: .5rem;
+}
+.table-responsive { min-inline-size: 0; }
+.iv-site-main .table-responsive:focus-visible { outline-offset: -3px; }
