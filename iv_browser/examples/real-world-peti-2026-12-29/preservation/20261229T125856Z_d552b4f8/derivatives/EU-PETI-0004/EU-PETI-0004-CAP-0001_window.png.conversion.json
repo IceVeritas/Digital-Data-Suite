@@ -1,0 +1,19 @@
+{
+  "capture_id": "EU-PETI-0004-CAP-0001",
+  "converter_version": "1.4.0b3",
+  "derived_pdf": {
+    "relative_path": "EU-PETI-0004/EU-PETI-0004-CAP-0001_window.pdf",
+    "sha256": "96ff6a68ae6c68c73e66f3eab5c4d75de4af813550085e26c3d33d49391aaf87",
+    "size_bytes": 141984
+  },
+  "generated_at_utc": "2026-12-29T13:03:32.305689Z",
+  "record_id": "EU-PETI-0004",
+  "schema": "iceveritas.png_pdf_derivative.v1",
+  "source_png": {
+    "relative_path": "EU-PETI-0004/EU-PETI-0004-CAP-0001_window.png",
+    "sha256": "a70e5e45c9e41fafafa27bc1ac210937d1e368237d597039636d987f2ff8e458",
+    "size_bytes": 138692
+  },
+  "source_sha256": "a70e5e45c9e41fafafa27bc1ac210937d1e368237d597039636d987f2ff8e458",
+  "status": "CONVERTED"
+}

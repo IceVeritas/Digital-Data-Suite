@@ -1,0 +1,417 @@
+{
+  "checked_utc": "2026-12-30T21:27:24.619935+00:00",
+  "run_id": "20261229T125856Z_d552b4f8",
+  "captures_per_record": {
+    "EU-PETI-0002": 1,
+    "EU-PETI-0004": 1,
+    "EU-PETI-0007": 1,
+    "EU-PETI-0006": 1,
+    "EU-PETI-0001": 3,
+    "EU-PETI-0005": 1,
+    "EU-PETI-0003": 1
+  },
+  "artifact_digests_checked": 36,
+  "record_signatures": "SIGNATURE_MISSING",
+  "matched_acquisition_files": 61,
+  "inventory_files": 72,
+  "custody_events": {
+    "PREPARED": 70,
+    "VERIFIED": 70
+  },
+  "chain_head_sha256": "e0bd43a5bed153e2d4a07af6dc3cfe50dc462810fdb0314c1cc8a5618da84b35",
+  "manifest_sha256": "3473b334216344016243a5e70a736eaf730472e6143e90dcf8763708325255a5",
+  "rfc3161": "IMPRINT_ONLY",
+  "merkle_root": "8cc06ef021251a7f1ed3affbfc26bd647b2914bfd906658eb15a22e32a0b5952",
+  "proofs": 73,
+  "merkle_file_sha256": "141eb5cce67513c4b022c3e07e5cebd8f4278bebaca517b61cc33882c5f8b6de",
+  "ots": {
+    "OTS_Verification_20261230T205331Z": {
+      "receipt_sha256": "db0b20cf69d3d329355dc7bf9fa756fcc8462c2b89268114486eed7f04180508",
+      "file_sha256": "141eb5cce67513c4b022c3e07e5cebd8f4278bebaca517b61cc33882c5f8b6de",
+      "pending": 4,
+      "bitcoin_blocks": [
+        982176,
+        982180,
+        982183,
+        982224
+      ],
+      "archived_bitcoin_verified": false,
+      "archived_returncodes": {
+        "bitcoin_core": 1,
+        "upgrade": 0,
+        "verify": 1,
+        "ots_info": 0
+      }
+    }
+  },
+  "bitcoin_core": "NOT_CHECKED",
+  "file_comparison": [
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0001.meta.json",
+      "location": "originals",
+      "sha256": "490efdb60662fb0ec2092bed0a4f884ff76541d29a1d5bcf95461f7ad0c281c5",
+      "size": 9252
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0001.mhtml",
+      "location": "originals",
+      "sha256": "f27745b14476a2c1c37757e314f6090544458c005394665542ef751622a97e1d",
+      "size": 739146
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0001_window.pdf",
+      "location": "derivatives",
+      "sha256": "6139da623d47c10c3a0f45d6bf271c3da6b50a94d1ffd0f30046bc1f4112fafa",
+      "size": 186599
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0001_window.png",
+      "location": "originals",
+      "sha256": "ae477799311d90956dda93a2c0594da852ad4da6b7f3053a7eb947b281c654a3",
+      "size": 185033
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0001_window.png.conversion.json",
+      "location": "derivatives",
+      "sha256": "0b5b0eacf81412fd02204c3377335dc4fc51fc366405c48a8bcced87d2df34d4",
+      "size": 723
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0002.meta.json",
+      "location": "originals",
+      "sha256": "8665edd47b1c82994e7a752db3e70fed17cc071900036ae96ad286ebf20336b1",
+      "size": 11468
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0002.mhtml",
+      "location": "originals",
+      "sha256": "807216c4aa39316f3289d5c10298475d419e57616eaf87f75626ddff977d9180",
+      "size": 739146
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0002_window.pdf",
+      "location": "derivatives",
+      "sha256": "624ceb009c4532f4cfffcf66f9b7744766bbc50e9f106fe386105326ec9558d3",
+      "size": 191141
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0002_window.png",
+      "location": "originals",
+      "sha256": "501bff608a7affe998a2131fe7f5faf54f6a65f3fd81a95e59fdc97788da0804",
+      "size": 186397
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0002_window.png.conversion.json",
+      "location": "derivatives",
+      "sha256": "3c0418add74fa899b9c66bc87120d5d632ac0ce72f5e126f554f4e99f7a9c6e4",
+      "size": 723
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0003.meta.json",
+      "location": "originals",
+      "sha256": "f8268a2812ff5adc84fac118564c39358d53e4b4cb197cb0a1f02476b6c5104e",
+      "size": 9650
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0003.mhtml",
+      "location": "originals",
+      "sha256": "0eec504a8c70b17c20294da5a05db750f97466692d855332826a61672f36652c",
+      "size": 741312
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0003_window.pdf",
+      "location": "derivatives",
+      "sha256": "4a259c5e6c2255d56ea67da5825361aaf45d1496e75a45b43dd7956ce6dba006",
+      "size": 154772
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0003_window.png",
+      "location": "originals",
+      "sha256": "2783a6ea6cd7c26c7df05d15a8bf73fe6f79e007944ede0bb8e64131e633971c",
+      "size": 151234
+    },
+    {
+      "path": "EU-PETI-0001/EU-PETI-0001-CAP-0003_window.png.conversion.json",
+      "location": "derivatives",
+      "sha256": "f3e9f3bea87fd06c3309ba21552c1624460e9ccd8d21e0d28ff9195f73e1afa6",
+      "size": 723
+    },
+    {
+      "path": "EU-PETI-0001/EVIDENCE_EU-PETI-0001-CAP-0001.txt",
+      "location": "originals",
+      "sha256": "d5f9228b051f26ca6ba7ee9feb0a42c1638b26fcedfb7010978372fa4fe2bcd8",
+      "size": 8005
+    },
+    {
+      "path": "EU-PETI-0001/EVIDENCE_EU-PETI-0001-CAP-0002.txt",
+      "location": "originals",
+      "sha256": "d51f5c85f95e1f3ed13639913fa301eea7e0fe1facedd2d8c82d0a9ea92e6049",
+      "size": 10190
+    },
+    {
+      "path": "EU-PETI-0001/EVIDENCE_EU-PETI-0001-CAP-0003.txt",
+      "location": "originals",
+      "sha256": "ced5aa671d015ee7cca8a167ca37166f7c20f182336ca5891d4ca89e87499cc2",
+      "size": 8386
+    },
+    {
+      "path": "EU-PETI-0001/manifest.json",
+      "location": "originals",
+      "sha256": "d1a9bd8905c13a20ec0d0593fc4738dd840f6a0f7de181667030fb65bb162635",
+      "size": 31996
+    },
+    {
+      "path": "EU-PETI-0002/EU-PETI-0002-CAP-0001.meta.json",
+      "location": "originals",
+      "sha256": "348a37a8b7d937448e776bf5a186a095a77782f227d778454be78a20fef47e9f",
+      "size": 9426
+    },
+    {
+      "path": "EU-PETI-0002/EU-PETI-0002-CAP-0001.mhtml",
+      "location": "originals",
+      "sha256": "115217a2d67359a9e9c0cb6e1f4d554b7a3820630291e7dbeaea84f347d345a5",
+      "size": 741312
+    },
+    {
+      "path": "EU-PETI-0002/EU-PETI-0002-CAP-0001_window.pdf",
+      "location": "derivatives",
+      "sha256": "15c5557c4d8362f905b2aed90451e73b4db46f6b514eb7293d009a56d1239617",
+      "size": 155202
+    },
+    {
+      "path": "EU-PETI-0002/EU-PETI-0002-CAP-0001_window.png",
+      "location": "originals",
+      "sha256": "f74494f69a2adfda6da5eb482ecee3247e84a29d720fbbaf86fb76417594b8b4",
+      "size": 152701
+    },
+    {
+      "path": "EU-PETI-0002/EU-PETI-0002-CAP-0001_window.png.conversion.json",
+      "location": "derivatives",
+      "sha256": "2fc1498182326c444f828b9755e71a33529abfa77f0576fa00799a6fac194358",
+      "size": 723
+    },
+    {
+      "path": "EU-PETI-0002/EVIDENCE_EU-PETI-0002-CAP-0001.txt",
+      "location": "originals",
+      "sha256": "77dd1a74e85481341e4c3ac24204ce139facbc7a99b06382e36a1c4a8b298e17",
+      "size": 8161
+    },
+    {
+      "path": "EU-PETI-0002/manifest.json",
+      "location": "originals",
+      "sha256": "69286b1f4faa6a64f47d1e9ac277dd50304176768a7138bbbed938498d34ac73",
+      "size": 10802
+    },
+    {
+      "path": "EU-PETI-0003/EU-PETI-0003-CAP-0001.meta.json",
+      "location": "originals",
+      "sha256": "4b58ac8be4380dcaab6b068054497b188f55b19a7addab08181bc5139168c27b",
+      "size": 9640
+    },
+    {
+      "path": "EU-PETI-0003/EU-PETI-0003-CAP-0001.mhtml",
+      "location": "originals",
+      "sha256": "979ea2f18a0fd06f2a76edfea2fc2b8ea6e778c1b660d6994270b16688422805",
+      "size": 751518
+    },
+    {
+      "path": "EU-PETI-0003/EU-PETI-0003-CAP-0001_window.pdf",
+      "location": "derivatives",
+      "sha256": "8313e518c03e5a4475355efee2d4c8e555808104f10fe0347f87b46ff69a7320",
+      "size": 141329
+    },
+    {
+      "path": "EU-PETI-0003/EU-PETI-0003-CAP-0001_window.png",
+      "location": "originals",
+      "sha256": "7bbb5f839090bc63d4376a1010421adac620cb28e43166a320679589bbfcb165",
+      "size": 140051
+    },
+    {
+      "path": "EU-PETI-0003/EU-PETI-0003-CAP-0001_window.png.conversion.json",
+      "location": "derivatives",
+      "sha256": "d5b68e3abf5af2cb4565c696b80fd2b0e40f2f5be76675ec1ce443a5e7096c38",
+      "size": 723
+    },
+    {
+      "path": "EU-PETI-0003/EVIDENCE_EU-PETI-0003-CAP-0001.txt",
+      "location": "originals",
+      "sha256": "1a327aeb1844d73c2f08d34a46cff80816826fcb89bca1afef1982f88e2a6657",
+      "size": 8375
+    },
+    {
+      "path": "EU-PETI-0003/manifest.json",
+      "location": "originals",
+      "sha256": "d4c16b13de8e378501b68d05098d12b14717ab60b6cef006d6bb272029fdea5b",
+      "size": 11022
+    },
+    {
+      "path": "EU-PETI-0004/EU-PETI-0004-CAP-0001.meta.json",
+      "location": "originals",
+      "sha256": "6ea5b03ca2f29b0f8f0ed0a3b28a69944f106e3da3622b81f1ebbdeb20c4c3d7",
+      "size": 9621
+    },
+    {
+      "path": "EU-PETI-0004/EU-PETI-0004-CAP-0001.mhtml",
+      "location": "originals",
+      "sha256": "2ff1a55287b6789e01b8b4b0d493f8fa86c9b25509a59337d9de309b880eec9e",
+      "size": 751981
+    },
+    {
+      "path": "EU-PETI-0004/EU-PETI-0004-CAP-0001_window.pdf",
+      "location": "derivatives",
+      "sha256": "96ff6a68ae6c68c73e66f3eab5c4d75de4af813550085e26c3d33d49391aaf87",
+      "size": 141984
+    },
+    {
+      "path": "EU-PETI-0004/EU-PETI-0004-CAP-0001_window.png",
+      "location": "originals",
+      "sha256": "a70e5e45c9e41fafafa27bc1ac210937d1e368237d597039636d987f2ff8e458",
+      "size": 138692
+    },
+    {
+      "path": "EU-PETI-0004/EU-PETI-0004-CAP-0001_window.png.conversion.json",
+      "location": "derivatives",
+      "sha256": "4db6eb697a817eb537e58d595ae9c119fd13e32cd018ec58cedf5f6ab49e9504",
+      "size": 723
+    },
+    {
+      "path": "EU-PETI-0004/EVIDENCE_EU-PETI-0004-CAP-0001.txt",
+      "location": "originals",
+      "sha256": "dbb5ef22d4e203b373ccf983a2237a61c5a96b2f7344a8db0e0faaa85a6fd40e",
+      "size": 8356
+    },
+    {
+      "path": "EU-PETI-0004/manifest.json",
+      "location": "originals",
+      "sha256": "37621073dcd6d2134555c5b345bc2a68e924eae4ada1058b8b954416ee83b095",
+      "size": 10990
+    },
+    {
+      "path": "EU-PETI-0005/EU-PETI-0005-CAP-0001.meta.json",
+      "location": "originals",
+      "sha256": "462f8c72f24bf741d94afa9138ed5b5e7536aa34ad2934b31923a4eacc1fadcf",
+      "size": 9517
+    },
+    {
+      "path": "EU-PETI-0005/EU-PETI-0005-CAP-0001.mhtml",
+      "location": "originals",
+      "sha256": "ced95bf5f98b009c37f49833a622341a5f65524af35e573271455b7f834c9d3d",
+      "size": 750832
+    },
+    {
+      "path": "EU-PETI-0005/EU-PETI-0005-CAP-0001_window.pdf",
+      "location": "derivatives",
+      "sha256": "55afb69a6a816b4028622030f1e5aa3b300a38159005d94bb7357629d323b901",
+      "size": 134653
+    },
+    {
+      "path": "EU-PETI-0005/EU-PETI-0005-CAP-0001_window.png",
+      "location": "originals",
+      "sha256": "6312d70fabf5853b725f9153db006041dccdb8da2d1d109c98787d9c927b6017",
+      "size": 131730
+    },
+    {
+      "path": "EU-PETI-0005/EU-PETI-0005-CAP-0001_window.png.conversion.json",
+      "location": "derivatives",
+      "sha256": "149b0a5e035b760f3c907639f357b8215d128dfb7bc62f91c247cbd1c94576eb",
+      "size": 723
+    },
+    {
+      "path": "EU-PETI-0005/EVIDENCE_EU-PETI-0005-CAP-0001.txt",
+      "location": "originals",
+      "sha256": "7bd0b4bfcb6a69e7cff7f04c37191e8ba755864232a83d680b0f78e8a77df46c",
+      "size": 8252
+    },
+    {
+      "path": "EU-PETI-0005/manifest.json",
+      "location": "originals",
+      "sha256": "96a3076cba86cd763abd991af15e7594481209ed834fa9494871ae0c4df70d65",
+      "size": 10911
+    },
+    {
+      "path": "EU-PETI-0006/EU-PETI-0006-CAP-0001.meta.json",
+      "location": "originals",
+      "sha256": "6d5698170f17bacc3f1fdbe0eb176a149093af083649eba2338f81ad17f53b23",
+      "size": 9525
+    },
+    {
+      "path": "EU-PETI-0006/EU-PETI-0006-CAP-0001.mhtml",
+      "location": "originals",
+      "sha256": "f1e3a76452f1292318c0230e99e1409a822efd69bf40a171018c649c51b7f868",
+      "size": 750832
+    },
+    {
+      "path": "EU-PETI-0006/EU-PETI-0006-CAP-0001_window.pdf",
+      "location": "derivatives",
+      "sha256": "e1cd24af98d30cb35fddaa10fef3e179f80bdea64fb4b217e8f2af59a5d89964",
+      "size": 134880
+    },
+    {
+      "path": "EU-PETI-0006/EU-PETI-0006-CAP-0001_window.png",
+      "location": "originals",
+      "sha256": "633503ca8216a4083e332bd427614919e34e5d72450c1b7b94b70a3f991344ab",
+      "size": 132686
+    },
+    {
+      "path": "EU-PETI-0006/EU-PETI-0006-CAP-0001_window.png.conversion.json",
+      "location": "derivatives",
+      "sha256": "a2cbe544849a0736c22343b0d341767f4ecf13197782ccb5dcd059b343624a81",
+      "size": 723
+    },
+    {
+      "path": "EU-PETI-0006/EVIDENCE_EU-PETI-0006-CAP-0001.txt",
+      "location": "originals",
+      "sha256": "3129f4782d282cc015089bcaa88b6d97041834e7061123c5e926949511b6b778",
+      "size": 8260
+    },
+    {
+      "path": "EU-PETI-0006/manifest.json",
+      "location": "originals",
+      "sha256": "16bbc944e7a036c8a711d755a0f410bfd7105d66c2856a699a8cb0243d3de101",
+      "size": 10919
+    },
+    {
+      "path": "EU-PETI-0007/EU-PETI-0007-CAP-0001.meta.json",
+      "location": "originals",
+      "sha256": "843648f8e559169aba72bf48dbb518a8a052792595dda449a99c4912cc197aee",
+      "size": 9924
+    },
+    {
+      "path": "EU-PETI-0007/EU-PETI-0007-CAP-0001.mhtml",
+      "location": "originals",
+      "sha256": "e11884669a085bfeee110df833159b737f5d645c21d5e48d3eb92e446deba1e7",
+      "size": 742475
+    },
+    {
+      "path": "EU-PETI-0007/EU-PETI-0007-CAP-0001_window.pdf",
+      "location": "derivatives",
+      "sha256": "06fa3e3aefc0eee5f06cb29375c9246b78bf11f323d81651ed565bf039f45189",
+      "size": 159859
+    },
+    {
+      "path": "EU-PETI-0007/EU-PETI-0007-CAP-0001_window.png",
+      "location": "originals",
+      "sha256": "b5523d525d319b8658e4834d77b3f72f2ddc243183f3ed45bcdd8fba2d2b749b",
+      "size": 157188
+    },
+    {
+      "path": "EU-PETI-0007/EU-PETI-0007-CAP-0001_window.png.conversion.json",
+      "location": "derivatives",
+      "sha256": "505a3e552c1736a5a7aebd32c18616b36f8a78d37d15459736149f0d71688e1e",
+      "size": 723
+    },
+    {
+      "path": "EU-PETI-0007/EVIDENCE_EU-PETI-0007-CAP-0001.txt",
+      "location": "originals",
+      "sha256": "9bda1dfba85a7ccb6f74d57fc5c7a68d2041aff8f4e47580619b5355487d70bf",
+      "size": 8654
+    },
+    {
+      "path": "EU-PETI-0007/manifest.json",
+      "location": "originals",
+      "sha256": "cfad77fefbe2a68b70ed68f60bc304617f9471b8612a4ffad696a5fc5a8f48e2",
+      "size": 10962
+    }
+  ],
+  "scope": "Offline checks of the operational PETI case. Historical exit codes refer to the archived upgrade run."
+}

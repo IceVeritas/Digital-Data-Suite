@@ -19,12 +19,4 @@ Thumbs.db
 _pgbackup
 # Local runtime / evidence artifacts
 *.log
-/tmp_*
-/old_*
-tmp_*
-!tmp_*/
-old_*
-!old_*/
-_pginfo
-pinegrow.json
-IceVeritas EML/IceVeritas-EML_v1.0.0.zip.sha256
+/Educacion

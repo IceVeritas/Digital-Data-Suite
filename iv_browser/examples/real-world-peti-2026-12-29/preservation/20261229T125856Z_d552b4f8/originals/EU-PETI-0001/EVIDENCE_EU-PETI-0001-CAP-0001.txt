@@ -1,0 +1,294 @@
+RECORD_ID: EU-PETI-0001
+CAPTURE_ID: EU-PETI-0001-CAP-0001
+CAPTURE_TYPE: window
+CAPTURE_UTC: 2026-12-29T13:00:08.434659Z
+SOURCE_URL: https://www.europarl.europa.eu/petitions/es/petition/readit
+PAGE_TITLE: Inicio | PETI | Comisiones | Parlamento Europeo
+REMOTE_IP: 99.86.109.76
+REMOTE_IP_SOURCE: legacy system DNS lookup; not an observed browser connection
+CONNECTION_OBSERVATION: NOT_OBSERVED
+DNS_INTELLIGENCE_JSON:
+{
+  "completed_at_utc": "2026-12-29T13:00:08.809073Z",
+  "connection_observation": {
+    "ip": null,
+    "method": null,
+    "status": "NOT_OBSERVED"
+  },
+  "dnssec_validation": "NOT_PERFORMED",
+  "duration_ms": 374.392,
+  "errors": [
+    {
+      "code": "NODATA",
+      "message": "No hay datos para este tipo de registro.",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "AAAA",
+      "type": "NoAnswer"
+    },
+    {
+      "code": "NODATA",
+      "message": "No hay datos para este tipo de registro.",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "MX",
+      "type": "NoAnswer"
+    },
+    {
+      "code": "NODATA",
+      "message": "No hay datos para este tipo de registro.",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "TXT",
+      "type": "NoAnswer"
+    },
+    {
+      "code": "NODATA",
+      "message": "No hay datos para este tipo de registro.",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "CAA",
+      "type": "NoAnswer"
+    },
+    {
+      "code": "NODATA",
+      "message": "No hay datos para este tipo de registro.",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "SRV",
+      "type": "NoAnswer"
+    }
+  ],
+  "hostname": "www.europarl.europa.eu",
+  "legacy_resolution": {
+    "error": null,
+    "status": "RESOLVED"
+  },
+  "legacy_resolved_remote_ip": "99.86.109.76",
+  "queried_at_utc": "2026-12-29T13:00:08.434685Z",
+  "records": {
+    "A": {
+      "answers": [
+        {
+          "address": "99.86.109.34"
+        },
+        {
+          "address": "99.86.109.128"
+        },
+        {
+          "address": "99.86.109.79"
+        },
+        {
+          "address": "99.86.109.76"
+        }
+      ],
+      "duration_ms": 10.908,
+      "error": null,
+      "queried_at_utc": "2026-12-29T13:00:08.435103Z",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "A",
+      "status": "ANSWER",
+      "ttl_seconds": 37
+    },
+    "AAAA": {
+      "answers": [],
+      "duration_ms": 34.904,
+      "error": {
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro.",
+        "type": "NoAnswer"
+      },
+      "queried_at_utc": "2026-12-29T13:00:08.446044Z",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "AAAA",
+      "status": "NODATA",
+      "ttl_seconds": null
+    },
+    "CAA": {
+      "answers": [],
+      "duration_ms": 28.46,
+      "error": {
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro.",
+        "type": "NoAnswer"
+      },
+      "queried_at_utc": "2026-12-29T13:00:08.605981Z",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "CAA",
+      "status": "NODATA",
+      "ttl_seconds": null
+    },
+    "CNAME": {
+      "answers": [
+        {
+          "target": "d1lmik9x9wq9ee.cloudfront.net."
+        }
+      ],
+      "duration_ms": 8.419,
+      "error": null,
+      "queried_at_utc": "2026-12-29T13:00:08.480980Z",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "CNAME",
+      "status": "ANSWER",
+      "ttl_seconds": 36
+    },
+    "MX": {
+      "answers": [],
+      "duration_ms": 34.013,
+      "error": {
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro.",
+        "type": "NoAnswer"
+      },
+      "queried_at_utc": "2026-12-29T13:00:08.489428Z",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "MX",
+      "status": "NODATA",
+      "ttl_seconds": null
+    },
+    "NS": {
+      "answers": [
+        {
+          "target": "ns-1919.awsdns-47.co.uk."
+        },
+        {
+          "target": "ns-665.awsdns-19.net."
+        },
+        {
+          "target": "ns-1492.awsdns-58.org."
+        },
+        {
+          "target": "ns-315.awsdns-39.com."
+        }
+      ],
+      "duration_ms": 38.458,
+      "error": null,
+      "queried_at_utc": "2026-12-29T13:00:08.523477Z",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "NS",
+      "status": "ANSWER",
+      "ttl_seconds": 21600
+    },
+    "PTR": {
+      "queries": [
+        {
+          "answers": [
+            {
+              "target": "server-99-86-109-34.cdg52.r.cloudfront.net."
+            }
+          ],
+          "duration_ms": 32.725,
+          "error": null,
+          "queried_at_utc": "2026-12-29T13:00:08.673208Z",
+          "query_name": "34.109.86.99.in-addr.arpa.",
+          "record_type": "PTR",
+          "status": "ANSWER",
+          "ttl_seconds": 12292
+        },
+        {
+          "answers": [
+            {
+              "target": "server-99-86-109-128.cdg52.r.cloudfront.net."
+            }
+          ],
+          "duration_ms": 31.609,
+          "error": null,
+          "queried_at_utc": "2026-12-29T13:00:08.706019Z",
+          "query_name": "128.109.86.99.in-addr.arpa.",
+          "record_type": "PTR",
+          "status": "ANSWER",
+          "ttl_seconds": 20910
+        },
+        {
+          "answers": [
+            {
+              "target": "server-99-86-109-79.cdg52.r.cloudfront.net."
+            }
+          ],
+          "duration_ms": 30.246,
+          "error": null,
+          "queried_at_utc": "2026-12-29T13:00:08.737704Z",
+          "query_name": "79.109.86.99.in-addr.arpa.",
+          "record_type": "PTR",
+          "status": "ANSWER",
+          "ttl_seconds": 21600
+        },
+        {
+          "answers": [
+            {
+              "target": "server-99-86-109-76.cdg52.r.cloudfront.net."
+            }
+          ],
+          "duration_ms": 40.991,
+          "error": null,
+          "queried_at_utc": "2026-12-29T13:00:08.768030Z",
+          "query_name": "76.109.86.99.in-addr.arpa.",
+          "record_type": "PTR",
+          "status": "ANSWER",
+          "ttl_seconds": 21600
+        }
+      ],
+      "status": "RESOLVED"
+    },
+    "SOA": {
+      "answers": [
+        {
+          "expire": 1209600,
+          "minimum": 86400,
+          "mname": "ns-665.awsdns-19.net.",
+          "refresh": 7200,
+          "retry": 900,
+          "rname": "awsdns-hostmaster.amazon.com.",
+          "serial": 1
+        }
+      ],
+      "duration_ms": 6.275,
+      "error": null,
+      "queried_at_utc": "2026-12-29T13:00:08.561965Z",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "SOA",
+      "status": "ANSWER",
+      "ttl_seconds": 60
+    },
+    "SRV": {
+      "answers": [],
+      "duration_ms": 38.626,
+      "error": {
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro.",
+        "type": "NoAnswer"
+      },
+      "queried_at_utc": "2026-12-29T13:00:08.634477Z",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "SRV",
+      "status": "NODATA",
+      "ttl_seconds": null
+    },
+    "TXT": {
+      "answers": [],
+      "duration_ms": 37.677,
+      "error": {
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro.",
+        "type": "NoAnswer"
+      },
+      "queried_at_utc": "2026-12-29T13:00:08.568268Z",
+      "query_name": "www.europarl.europa.eu.",
+      "record_type": "TXT",
+      "status": "NODATA",
+      "ttl_seconds": null
+    }
+  },
+  "resolver": {
+    "lifetime_seconds": 1.5,
+    "nameservers": [
+      "192.168.98.1"
+    ],
+    "port": 53,
+    "source": "system configuration",
+    "timeout_seconds": 2.0
+  },
+  "schema": "iceveritas.dns_intelligence.v1",
+  "status": "RESOLVED"
+}
+PNG_SHA256: ae477799311d90956dda93a2c0594da852ad4da6b7f3053a7eb947b281c654a3
+MHTML_SHA256: f27745b14476a2c1c37757e314f6090544458c005394665542ef751622a97e1d
+TOOL: IV Browser 1.4.0 Beta 3 (Linux X11)
+
+Notas/Observaciones:
+(Sin anotación)

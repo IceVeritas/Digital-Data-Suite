@@ -10,7 +10,7 @@
 
 IV Browser lets an operator capture a web page, part of it, a Chromium window or a desktop region. New v2 records bind PNG, MHTML, metadata JSON and TXT to individual SHA-256 digests. A separate worker creates PDF derivatives. The operator can sign the finished manifest and inspect the signature without opening a browser.
 
-**Historical v1 records.** Before relying on a result, read the [verification limits](../docs/EN/components/gv_browser/MANIFEST_SIGNATURE.md). Even with a valid signature and matching PNG and MHTML hashes, v1 metadata lacks a digest. Verification reports `INTEGRITY_INCOMPLETE` and exits with code 2. Beta 3 validation is synthetic.
+**Historical v1 records.** Before relying on a result, read the [verification limits](../docs/EN/components/gv_browser/MANIFEST_SIGNATURE.md). Even with a valid signature and matching PNG and MHTML hashes, v1 metadata lacks a digest. Verification reports `INTEGRITY_INCOMPLETE` and exits with code 2. Beta 3 has been tested against real artifacts (including RFC 3161 `.tsr` timestamp tokens and Merkle proof JSON manifests); broader cross-platform and automated end-to-end validation remains ongoing.
 
 [Offline strict verification](../docs/EN/components/gv_browser/VALIDATION.md) · [Install](../docs/EN/components/gv_browser/INSTALLATION.md) · [User guide](../docs/EN/components/gv_browser/USER_GUIDE.md) · [Technical index](../docs/EN/components/gv_browser/README.md) · [Change history](../CHANGELOG.md)
 
@@ -33,7 +33,7 @@ This document defines the standalone boundary of the `iv_browser/` component. Se
 
 ## Español
 
-**IV Browser 1.4.0 Beta 3** permite adquirir contenido web en Linux X11, conservar PNG, MHTML, JSON y TXT con huellas SHA-256 en v2 y generar derivados PDF independientes. La firma del manifiesto es opcional. La validación de Beta 3 es sintética.
+**IV Browser 1.4.0 Beta 3** permite adquirir contenido web en Linux X11, conservar PNG, MHTML, JSON y TXT con huellas SHA-256 en v2 y generar derivados PDF independientes. La firma del manifiesto es opcional. **IV Browser 1.4.0 Beta 3** permite adquirir contenido web en Linux X11, conservar PNG, MHTML, JSON y TXT con huellas SHA-256 en v2 y generar derivados PDF independientes. La firma del manifiesto es opcional. Beta 3 ha pasado pruebas reales con artefactos verificables (incluyendo tokens de sellado temporal RFC 3161 `.tsr` y manifiestos JSON de Merkle); la validación automatizada y multiplataforma sigue en curso.
 
 [Ingesta y verificación autónoma](../docs/ES/components/gv_browser/INGESTA.md) se ejecutan por separado. Conserva la carpeta completa de cada ejecución.
 
