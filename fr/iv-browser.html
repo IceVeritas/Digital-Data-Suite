@@ -36,15 +36,13 @@
         <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
         <link rel="manifest" href="../site.webmanifest">
-        <link href="../assets/css/bootstrap.css" rel="stylesheet">
-        <link href="../assets/css/iceveritas.css" rel="stylesheet">
-        <link href="../assets/css/iv-browser.css" rel="stylesheet">
+        <link rel="stylesheet" href="../assets/css/bootstrap.css">
+        <link rel="stylesheet" href="../assets/css/iceveritas.css">
+        <link rel="stylesheet" href="../assets/css/components.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
         <script defer src="../assets/js/iv-browser-merkle.js"></script>
-        <link rel="stylesheet" href="../assets/css/site-contact.css">
-      <link rel="stylesheet" href="../assets/css/site-layout.css">
     </head>
     <body class="ivb-page iv-site-page">
         <header class="ivb-top iv-site-header">
@@ -87,84 +85,85 @@
                 </div>
             </div>
         </header>
-        <main class="ivb-content ivb-shell iv-site-main iv-site-main-inner">
-            <nav class="ivb-toc" aria-label="Sommaire de la page">
-                <a href="#adquisicion" title="Acquisition">Acquisition</a>
-                <a href="#ingesta" title="Intégration et chaîne de conservation">Intégration et chaîne de conservation</a>
-                <a href="#verificacion" title="Vérification">Vérification</a>
-                <a id="ejemplo" href="../gobernanza/index.html" hreflang="es" title="Gouvernance et modération des commentaires en ligne (en espagnol)">Gouvernance et modération des commentaires en ligne (en espagnol)</a>
-                <a href="#validacion" title="Validation et limites">Validation et limites</a>
-            </nav>
-            <section id="adquisicion" aria-labelledby="ivb-acq-title">
-                <h2 id="ivb-acq-title">Documenter le contenu et son contexte</h2>
-                <p>IV Browser utilise un environnement Chromium contrôlé avec un profil distinct et les outils graphiques de Linux sous X11. L’opérateur choisit les éléments à documenter et peut regrouper plusieurs acquisitions sous un même identifiant d’enregistrement. Chaque capture conserve ses propres identifiants et références.</p>
-                <div class="ivb-modes">
-                    <article>
-                        <h3>Page entière</h3>
-                        <p>Capture le rendu de la page, y compris les parties situées hors de la zone initialement visible, dans les limites du navigateur et du mécanisme de capture.</p>
-                    </article>
-                    <article>
-                        <h3>Zone sélectionnée</h3>
-                        <p>Enregistre la zone choisie dans la page lorsque seul un extrait précis est utile.</p>
-                    </article>
-                    <article>
-                        <h3>Fenêtre du navigateur</h3>
-                        <p>Documente la fenêtre Chromium sous X11, y compris les éléments visibles de l’interface et le contenu affiché.</p>
-                    </article>
-                    <article>
-                        <h3>Zone du bureau</h3>
-                        <p>Capture une partie de l’écran sous X11. Le contexte visible peut inclure des éléments extérieurs à la page web.</p>
-                    </article>
-                </div>
-                <div class="ivb-split ivb-context">
-                    <div>
-                        <h3>Fichiers natifs de chaque capture</h3>
-                        <ul>
-                            <li>
-                                <strong>PNG:</strong> représentation visuelle du contenu capturé.
-                            </li>
-                            <li>
-                                <strong>MHTML:</strong> archive de la page et des ressources que Chromium a pu conserver.
-                            </li>
-                            <li>
-                                <strong>JSON:</strong> URL, titre, date déclarée, mode de capture, détails techniques et empreintes des fichiers.
-                            </li>
-                            <li>
-                                <strong>TXT:</strong> compte rendu lisible, contexte et observations de l’opérateur.
-                            </li>
-                        </ul>
-                        <p>Le manifeste d’enregistrement v2 répertorie les quatre fichiers et leurs empreintes SHA-256. Il peut couvrir plusieurs captures et être accompagné d’une signature CMS détachée.</p>
+        <main class="ivb-content iv-site-main">
+            <div class="container iv-main-content">
+                <nav class="ivb-toc iv-toc" aria-label="Sommaire de la page">
+                    <a href="#adquisicion" title="Acquisition">Acquisition</a>
+                    <a href="#ingesta" title="Intégration et chaîne de conservation">Intégration et chaîne de conservation</a>
+                    <a href="#verificacion" title="Vérification">Vérification</a>
+                    <a id="ejemplo" href="../gobernanza/index.html" hreflang="es" title="Gouvernance et modération des commentaires en ligne (en espagnol)">Gouvernance et modération des commentaires en ligne (en espagnol)</a>
+                    <a href="#validacion" title="Validation et limites">Validation et limites</a>
+                </nav>
+                <section id="adquisicion" aria-labelledby="ivb-acq-title" class="iv-section iv-panel">
+                    <h2 id="ivb-acq-title" class="iv-section-title">Documenter le contenu et son contexte</h2>
+                    <p>IV Browser utilise un environnement Chromium contrôlé avec un profil distinct et les outils graphiques de Linux sous X11. L’opérateur choisit les éléments à documenter et peut regrouper plusieurs acquisitions sous un même identifiant d’enregistrement. Chaque capture conserve ses propres identifiants et références.</p>
+                    <div class="ivb-modes">
+                        <article>
+                            <h3>Page entière</h3>
+                            <p>Capture le rendu de la page, y compris les parties situées hors de la zone initialement visible, dans les limites du navigateur et du mécanisme de capture.</p>
+                        </article>
+                        <article>
+                            <h3>Zone sélectionnée</h3>
+                            <p>Enregistre la zone choisie dans la page lorsque seul un extrait précis est utile.</p>
+                        </article>
+                        <article>
+                            <h3>Fenêtre du navigateur</h3>
+                            <p>Documente la fenêtre Chromium sous X11, y compris les éléments visibles de l’interface et le contenu affiché.</p>
+                        </article>
+                        <article>
+                            <h3>Zone du bureau</h3>
+                            <p>Capture une partie de l’écran sous X11. Le contexte visible peut inclure des éléments extérieurs à la page web.</p>
+                        </article>
                     </div>
-                    <div>
-                        <h3>Contexte DNS et identification technique</h3>
-                        <p>Lors de l’acquisition, les résultats de la résolution des noms de domaine et des requêtes DNS sont enregistrés lorsqu’ils sont disponibles. Ces informations permettent de situer le domaine dans son contexte et de documenter les observations techniques faites pendant l’acquisition.</p>
-                        <div class="ivb-note">
-                            <p><strong>Distinction importante.</strong> Une adresse IP obtenue par DNS ne prouve pas que le navigateur s’y est effectivement connecté. L’heure enregistrée par l’ordinateur n’équivaut pas non plus à un horodatage certifié par une autorité d’horodatage.</p>
+                    <div class="ivb-split ivb-context">
+                        <div>
+                            <h3>Fichiers natifs de chaque capture</h3>
+                            <ul>
+                                <li>
+                                    <strong>PNG:</strong> représentation visuelle du contenu capturé.
+                                </li>
+                                <li>
+                                    <strong>MHTML:</strong> archive de la page et des ressources que Chromium a pu conserver.
+                                </li>
+                                <li>
+                                    <strong>JSON:</strong> URL, titre, date déclarée, mode de capture, détails techniques et empreintes des fichiers.
+                                </li>
+                                <li>
+                                    <strong>TXT:</strong> compte rendu lisible, contexte et observations de l’opérateur.
+                                </li>
+                            </ul>
+                            <p>Le manifeste d’enregistrement v2 répertorie les quatre fichiers et leurs empreintes SHA-256. Il peut couvrir plusieurs captures et être accompagné d’une signature CMS détachée.</p>
+                        </div>
+                        <div>
+                            <h3>Contexte DNS et identification technique</h3>
+                            <p>Lors de l’acquisition, les résultats de la résolution des noms de domaine et des requêtes DNS sont enregistrés lorsqu’ils sont disponibles. Ces informations permettent de situer le domaine dans son contexte et de documenter les observations techniques faites pendant l’acquisition.</p>
+                            <div class="ivb-note iv-callout">
+                                <p><strong>Distinction importante.</strong> Une adresse IP obtenue par DNS ne prouve pas que le navigateur s’y est effectivement connecté. L’heure enregistrée par l’ordinateur n’équivaut pas non plus à un horodatage certifié par une autorité d’horodatage.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
-            <section id="ingesta" aria-labelledby="ivb-ing-title">
-                <h2 id="ivb-ing-title">De l’acquisition au dossier transférable</h2>
-                <div class="ivb-split">
-                    <div>
-                        <ol class="ivb-timeline">
-                            <li>
-                                <strong>Intégration contrôlée</strong>Ingesta peut s’exécuter comme processus indépendant et surveiller le répertoire d’acquisition. Avant d’intégrer les fichiers, il vérifie leur stabilité, les manifestes et les références aux fichiers.
-                            </li>
-                            <li>
-                                <strong>Conservation des originaux</strong>Les copies de conservation reproduisent les originaux octet pour octet. Les fichiers PNG contenant des métadonnées intégrées sont stockés séparément et disposent de leur propre empreinte.
-                            </li>
-                            <li>
-                                <strong>Documents dérivés</strong>La conversion de PNG en PDF facilite la consultation. Le rapport de conversion relie le fichier source au PDF au moyen des chemins d’accès, des tailles et des empreintes. Le PDF est un document dérivé qui possède sa propre identité.
-                            </li>
-                            <li>
-                                <strong>Chaîne de conservation et clôture</strong>Le journal JSONL consigne les opérations en reliant chaque entrée à la précédente. Le manifeste d’exécution répertorie les fichiers et leurs relations. Avant la clôture, il faut résoudre les écarts qui empêchent de finaliser le dossier de manière cohérente.
-                            </li>
-                        </ol>
-                    </div>
-                    <div class="ivb-tree">
-                        <h3>Organisation des fichiers conservés</h3>
+                </section>
+                <section id="ingesta" aria-labelledby="ivb-ing-title" class="iv-section iv-panel">
+                    <h2 id="ivb-ing-title" class="iv-section-title">De l’acquisition au dossier transférable</h2>
+                    <div class="ivb-split">
+                        <div>
+                            <ol class="ivb-timeline">
+                                <li>
+                                    <strong>Intégration contrôlée</strong>Ingesta peut s’exécuter comme processus indépendant et surveiller le répertoire d’acquisition. Avant d’intégrer les fichiers, il vérifie leur stabilité, les manifestes et les références aux fichiers.
+                                </li>
+                                <li>
+                                    <strong>Conservation des originaux</strong>Les copies de conservation reproduisent les originaux octet pour octet. Les fichiers PNG contenant des métadonnées intégrées sont stockés séparément et disposent de leur propre empreinte.
+                                </li>
+                                <li>
+                                    <strong>Documents dérivés</strong>La conversion de PNG en PDF facilite la consultation. Le rapport de conversion relie le fichier source au PDF au moyen des chemins d’accès, des tailles et des empreintes. Le PDF est un document dérivé qui possède sa propre identité.
+                                </li>
+                                <li>
+                                    <strong>Chaîne de conservation et clôture</strong>Le journal JSONL consigne les opérations en reliant chaque entrée à la précédente. Le manifeste d’exécution répertorie les fichiers et leurs relations. Avant la clôture, il faut résoudre les écarts qui empêchent de finaliser le dossier de manière cohérente.
+                                </li>
+                            </ol>
+                        </div>
+                        <div class="ivb-tree iv-tree">
+                            <h3>Organisation des fichiers conservés</h3>
                         <pre>RUN_ID/
 ├── originals/
 │   └── IV-0001/
@@ -184,56 +183,57 @@
 └── proofs/
     ├── merkle_tree_*.json
     └── reçu et jeton d’horodatage (facultatif)</pre>
-                        <small>Exemple de structure pour la Beta 3. Les noms exacts dépendent de l’enregistrement, du mode de capture et de la configuration.</small>
+                            <small>Exemple de structure pour la Beta 3. Les noms exacts dépendent de l’enregistrement, du mode de capture et de la configuration.</small>
+                        </div>
                     </div>
-                </div>
-                <div class="ivb-note">
-                    <p>Les chemins relatifs et la séparation des originaux, des fichiers scellés et des fichiers dérivés permettent de déplacer le dossier clôturé et de répéter les contrôles sans dépendre du répertoire d’acquisition initial. Des mécanismes de reprise gèrent les interruptions et les opérations en attente. Un écart reste signalé comme tel.</p>
-                </div>
-            </section>
-            <section id="verificacion" aria-labelledby="ivb-ver-title">
-                <h2 id="ivb-ver-title">Vérifier les différentes propriétés des preuves numériques</h2>
-                <p>L’évaluation comporte plusieurs niveaux. Chaque mécanisme répond à une question distincte et les résultats sont conservés séparément.</p>
-                <div class="ivb-crypto">
-                    <article>
-                        <h3>SHA-256 et inventaires</h3>
-                        <p>La comparaison avec une référence fiable permet de repérer les changements au niveau des octets et de détecter les fichiers manquants ou modifiés. Les manifestes v2 couvrent les quatre fichiers natifs de chaque capture.</p>
-                    </article>
-                    <article>
-                        <h3>Arbre de Merkle</h3>
-                        <p>La racine de Merkle engage cryptographiquement à la fois l’ensemble inventorié et le manifeste de clôture. Les preuves d’inclusion permettent de reconstituer la racine à partir d’une feuille. Le contrôle indépendant de la clôture porte aussi sur les fichiers, l’inventaire et la provenance.</p>
-                    </article>
-                    <article>
-                        <h3>Signature CMS / PKCS#7</h3>
-                        <p>La signature détachée du manifeste lie ses octets à une clé de signature. L’évaluation X.509 distingue la validité cryptographique de la signature, le certificat, la chaîne de confiance, l’empreinte associée au signataire autorisé et les informations de révocation obtenues par CRL ou OCSP selon le profil.</p>
-                    </article>
-                    <article>
-                        <h3>RFC 3161</h3>
-                        <p>Un horodatage validé lie l’empreinte du manifeste de clôture à un instant attesté par l’autorité d’horodatage (TSA). Les contrôles portent sur le jeton, l’empreinte (<code class="ivb-term">messageImprint</code>), la politique déclarée, la signature et la chaîne de certification (y compris l’habilitation du certificat à l’horodatage), ainsi que la requête, le statut de la réponse, le <code class="ivb-term">nonce</code> s’il figure dans la requête et le statut de révocation selon le profil.</p>
-                    </article>
-                    <article>
-                        <h3>OpenTimestamps et Bitcoin Core</h3>
-                        <p>Le vérificateur d’horodatage peut examiner le lien entre une preuve OTS et la racine de Merkle. Si la preuve comporte des attestations Bitcoin, il peut les comparer aux données du nœud configuré. Le rattachement de la preuve à la racine de Merkle ou son statut en attente ne suffit pas à établir une confirmation dans la blockchain.</p>
-                    </article>
-                    <article>
-                        <h3>Vérification indépendante</h3>
-                        <p>Un tiers peut vérifier un dossier transféré à l’aide des fichiers, des manifestes et des preuves. Les ancres de confiance, les politiques et les références autorisées doivent provenir d’un canal indépendant des éléments à vérifier.</p>
-                    </article>
-                </div>
-                <div class="ivb-note">
-                    <p>Le résultat du contrôle d’intégrité, la validité d’une signature et l’existence du manifeste à un instant donné ne prouvent pas à eux seuls la véracité d’une affirmation enregistrée, l’identité de l’auteur du contenu distant ni l’instant exact de sa création. Leur interprétation exige de tenir compte du contexte et d’appliquer une méthode rigoureuse de conservation et de traçabilité.</p>
-                </div>
-            </section>
-            <section id="validacion" aria-labelledby="ivb-verification-title">
-                <h2 id="ivb-verification-title">État technique de la Beta 3</h2>
-                <p>La validation technique du logiciel est documentée dans les rapports de développement du projet. Leur disponibilité dépend de la version et du périmètre de chaque essai.</p>
-                <h3>Environnement et limites</h3>
-                <p>La capture graphique a été testée sous Linux avec X11 et une version compatible de Chromium. La portabilité du dossier permet de le vérifier sur une installation indépendante. Les essais ne couvrent pas tous les systèmes d’exploitation, navigateurs, conditions réseau ou modes de stockage. Le statut de la Beta 3 ne vaut ni certification réglementaire, ni déclaration de recevabilité juridique ou de conformité au règlement eIDAS, ni attestation du caractère qualifié de la signature ou de l’autorité d’horodatage.</p>
-                <h3>Documentation et code</h3>
-                <p>La documentation du projet couvre l’architecture, l’acquisition, la configuration, les formats, Ingesta, la signature et la validation de l’horodatage. Consultez le dépôt pour connaître les instructions et les dépendances propres à chaque version disponible.</p>
-                <p><a href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="GigaVeritas Digital Data Suite · GitHub">GigaVeritas Digital Data Suite · GitHub ↗</a></p>
-                <p class="ivb-refnote">Référence technique — documentation et rapports de développement du projet.</p>
-            </section>
+                    <div class="ivb-note iv-callout">
+                        <p>Les chemins relatifs et la séparation des originaux, des fichiers scellés et des fichiers dérivés permettent de déplacer le dossier clôturé et de répéter les contrôles sans dépendre du répertoire d’acquisition initial. Des mécanismes de reprise gèrent les interruptions et les opérations en attente. Un écart reste signalé comme tel.</p>
+                    </div>
+                </section>
+                <section id="verificacion" aria-labelledby="ivb-ver-title" class="iv-section iv-panel">
+                    <h2 id="ivb-ver-title" class="iv-section-title">Vérifier les différentes propriétés des preuves numériques</h2>
+                    <p>L’évaluation comporte plusieurs niveaux. Chaque mécanisme répond à une question distincte et les résultats sont conservés séparément.</p>
+                    <div class="ivb-crypto">
+                        <article>
+                            <h3>SHA-256 et inventaires</h3>
+                            <p>La comparaison avec une référence fiable permet de repérer les changements au niveau des octets et de détecter les fichiers manquants ou modifiés. Les manifestes v2 couvrent les quatre fichiers natifs de chaque capture.</p>
+                        </article>
+                        <article>
+                            <h3>Arbre de Merkle</h3>
+                            <p>La racine de Merkle engage cryptographiquement à la fois l’ensemble inventorié et le manifeste de clôture. Les preuves d’inclusion permettent de reconstituer la racine à partir d’une feuille. Le contrôle indépendant de la clôture porte aussi sur les fichiers, l’inventaire et la provenance.</p>
+                        </article>
+                        <article>
+                            <h3>Signature CMS / PKCS#7</h3>
+                            <p>La signature détachée du manifeste lie ses octets à une clé de signature. L’évaluation X.509 distingue la validité cryptographique de la signature, le certificat, la chaîne de confiance, l’empreinte associée au signataire autorisé et les informations de révocation obtenues par CRL ou OCSP selon le profil.</p>
+                        </article>
+                        <article>
+                            <h3>RFC 3161</h3>
+                            <p>Un horodatage validé lie l’empreinte du manifeste de clôture à un instant attesté par l’autorité d’horodatage (TSA). Les contrôles portent sur le jeton, l’empreinte (<code class="ivb-term">messageImprint</code>), la politique déclarée, la signature et la chaîne de certification (y compris l’habilitation du certificat à l’horodatage), ainsi que la requête, le statut de la réponse, le <code class="ivb-term">nonce</code> s’il figure dans la requête et le statut de révocation selon le profil.</p>
+                        </article>
+                        <article>
+                            <h3>OpenTimestamps et Bitcoin Core</h3>
+                            <p>Le vérificateur d’horodatage peut examiner le lien entre une preuve OTS et la racine de Merkle. Si la preuve comporte des attestations Bitcoin, il peut les comparer aux données du nœud configuré. Le rattachement de la preuve à la racine de Merkle ou son statut en attente ne suffit pas à établir une confirmation dans la blockchain.</p>
+                        </article>
+                        <article>
+                            <h3>Vérification indépendante</h3>
+                            <p>Un tiers peut vérifier un dossier transféré à l’aide des fichiers, des manifestes et des preuves. Les ancres de confiance, les politiques et les références autorisées doivent provenir d’un canal indépendant des éléments à vérifier.</p>
+                        </article>
+                    </div>
+                    <div class="ivb-note iv-callout">
+                        <p>Le résultat du contrôle d’intégrité, la validité d’une signature et l’existence du manifeste à un instant donné ne prouvent pas à eux seuls la véracité d’une affirmation enregistrée, l’identité de l’auteur du contenu distant ni l’instant exact de sa création. Leur interprétation exige de tenir compte du contexte et d’appliquer une méthode rigoureuse de conservation et de traçabilité.</p>
+                    </div>
+                </section>
+                <section id="validacion" aria-labelledby="ivb-verification-title" class="iv-section iv-panel">
+                    <h2 id="ivb-verification-title" class="iv-section-title">État technique de la Beta 3</h2>
+                    <p>La validation technique du logiciel est documentée dans les rapports de développement du projet. Leur disponibilité dépend de la version et du périmètre de chaque essai.</p>
+                    <h3>Environnement et limites</h3>
+                    <p>La capture graphique a été testée sous Linux avec X11 et une version compatible de Chromium. La portabilité du dossier permet de le vérifier sur une installation indépendante. Les essais ne couvrent pas tous les systèmes d’exploitation, navigateurs, conditions réseau ou modes de stockage. Le statut de la Beta 3 ne vaut ni certification réglementaire, ni déclaration de recevabilité juridique ou de conformité au règlement eIDAS, ni attestation du caractère qualifié de la signature ou de l’autorité d’horodatage.</p>
+                    <h3>Documentation et code</h3>
+                    <p>La documentation du projet couvre l’architecture, l’acquisition, la configuration, les formats, Ingesta, la signature et la validation de l’horodatage. Consultez le dépôt pour connaître les instructions et les dépendances propres à chaque version disponible.</p>
+                    <p><a href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="GigaVeritas Digital Data Suite · GitHub">GigaVeritas Digital Data Suite · GitHub ↗</a></p>
+                    <p class="ivb-refnote">Référence technique — documentation et rapports de développement du projet.</p>
+                </section>
+            </div>
         </main>
  <footer class="iv-site-footer">
   <div class="iv-site-footer-inner">
