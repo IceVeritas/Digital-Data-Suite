@@ -4,7 +4,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """IV Browser. Preservación independiente, sellado de copias y cierre verificable."""
 from __future__ import annotations
-
 import argparse
 import html
 import logging

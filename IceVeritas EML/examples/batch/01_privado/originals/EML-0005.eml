@@ -1,0 +1,8 @@
+From: Nombre Privado <privado@dominio.example>
+To: INFO@dominio.example, persona@dominio.example
+Date: Tue, 03 Feb 2026 10:25:00 +0100
+Message-ID: <m5@dominio.example>
+Subject: RESERVADO-5
+DKIM-Signature: v=1; d=dominio.example; b=TEST
+
+Contenido sintético

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+inbox/
+runs/
+*.tmp
+/*.html
+/*.html.sha256
+*.zip
+.env
+.DS_Store
+Thumbs.db
+.zip
+.sha256

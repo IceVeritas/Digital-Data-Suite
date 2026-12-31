@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+  <title>Informe privado EML — 20261228T201020Z_7d9c627b</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1c2430;
+      --muted: #5c6778;
+      --border: #dfe4ec;
+      --accent: #1d4ed8;
+      --ok-bg: #e7f6ec;
+      --ok-tx: #146c38;
+      --warn-bg: #fff4e5;
+      --warn-tx: #9a4a00;
+      --warn-bd: #f5b971;
+      --err-bg: #fdecec;
+      --err-tx: #9f1d1d;
+      --err-bd: #eba4a4;
+      --neu-bg: #eef1f5;
+      --neu-tx: #475467;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 20px 18px 48px; }
+    .private-banner {
+      background: #7f1d1d;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .private-banner span.sub {
+      font-weight: 400;
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+    header, .panel, .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    header {
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.35rem; margin: 0; }
+    h2 { font-size: 1.02rem; margin: 0 0 10px; }
+    h3 { font-size: 0.9rem; margin: 12px 0 6px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-tx); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-tx); }
+    .badge.err { background: var(--err-bg); color: var(--err-tx); }
+    .badge.neutral { background: var(--neu-bg); color: var(--neu-tx); }
+    .badge.priv { background: #fee2e2; color: #7f1d1d; border: 1px solid var(--err-bd); }
+    .tag {
+      display: inline-block;
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin: 2px 3px 0 0;
+      background: var(--neu-bg);
+      color: var(--neu-tx);
+      white-space: nowrap;
+    }
+    .tag.reply { background: #e8f0fe; color: #1d4ed8; }
+    .tag.dup { background: var(--warn-bg); color: var(--warn-tx); }
+    .tag.logical { background: #f3e8ff; color: #6b21a8; }
+    .tag.warn { background: var(--err-bg); color: var(--err-tx); }
+    .tag.smime { background: #e7f6ec; color: #146c38; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px 18px;
+      font-size: 0.85rem;
+    }
+    .meta-item label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .mono { font-family: var(--mono); word-break: break-all; font-size: 0.78rem; }
+    .small { font-size: 0.78rem; color: var(--muted); }
+    .note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #f0f4ff;
+      border-left: 3px solid var(--accent);
+      font-size: 0.84rem;
+      border-radius: 4px;
+    }
+    .top-extra {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 0.82rem;
+    }
+    .top-extra summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+    pre {
+      margin: 6px 0 0;
+      padding: 10px 12px;
+      background: #f4f6f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat { padding: 12px 14px; }
+    .stat .val { font-size: 1.28rem; font-weight: 700; }
+    .stat .lbl { font-size: 0.76rem; color: var(--muted); }
+    .panel { margin-bottom: 16px; overflow: hidden; }
+    .panel-pad { padding: 16px 18px; }
+    .anomalies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .anom-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fbfcfd;
+    }
+    .anom-box.warn { border-color: var(--warn-bd); background: #fffaf2; }
+    .anom-box.err { border-color: var(--err-bd); background: #fff5f5; }
+    .anom-box ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.82rem; }
+    .anom-box li { margin-bottom: 6px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #fafbfc;
+    }
+    .toolbar input, .toolbar select {
+      font-size: 0.86rem;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .toolbar input { flex: 1; min-width: 240px; }
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .segmented button {
+      border: 0;
+      background: #fff;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .segmented button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .count { font-size: 0.8rem; color: var(--muted); margin-left: auto; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f9fafb;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    tr.detail-row td { background: #f8fafc; padding: 14px 18px; }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px 16px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+    .detail-grid .k { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); display: block; }
+    button.btn {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button.btn:hover { background: #f1f5f9; }
+    .thread-list { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .thread-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .thread-head {
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .thread-msg {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .thread-msg:last-child { border-bottom: 0; }
+    .thread-msg.is-reply { background: #f7faff; border-left: 3px solid var(--accent); }
+    .hidden { display: none !important; }
+    footer {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media print {
+      .toolbar, .btn, .segmented { display: none !important; }
+      body { background: #fff; }
+      .private-banner {
+        background: #fff;
+        color: #7f1d1d;
+        border: 2px solid #7f1d1d;
+      }
+      .panel { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="private-banner">
+      <div>iceveritas.eml_html.private.v2 · iceveritas.eml_mime.v2</div>
+      <div>Date no acredita el tiempo. Indicios S/MIME sin validar. Los grupos se infieren de identificadores y copias.</div>
+      <div>USO PRIVADO — CONTIENE DATOS PERSONALES Y CABECERAS SELECCIONADAS</div>
+      <span class="sub">No publicar ni incluir este archivo en el paquete público</span>
+    </div>
+
+    <header>
+      <div class="title-row">
+        <h1>Informe privado de preservación EML</h1>
+        <div class="badges">
+          <span class="badge priv">USO PRIVADO</span>
+          <span class="badge ok">Eventos de seguridad: 0</span>
+          <span class="badge ok">Cruce Merkle verificado</span>
+          <span class="badge ok">CSV SHA-256 verificado</span>
+        </div>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-item"><label>Esquema</label><span class="mono">iceveritas.eml_preservation.private.v2</span></div>
+        <div class="meta-item"><label>Run ID</label><span class="mono">20261228T201020Z_7d9c627b</span></div>
+        <div class="meta-item"><label>Generado (UTC)</label><span class="mono">2026-12-28T20:10:21.420211Z</span></div>
+        <div class="meta-item"><label>Origen (source_root)</label><span class="mono">synthetic</span></div>
+        <div class="meta-item"><label>SHA-256 JSON privado</label><span class="mono">96dd029a89980086019751fdc44a7f58c094bcb5d53f7595397c5bf205ab3e23</span></div>
+        <div class="meta-item"><label>Raíz Merkle declarada</label><span class="mono">e0e62a1daece21dbaec64b899ede40cc374040ec2fd98de92f468dae01487234</span></div>
+        <div class="meta-item"><label>SHA-256 Merkle declarado</label><span class="mono">dac6da435dad9ca6ff838e095e10fc5802b8f5cbedf08a5870c854f3387669df</span></div>
+        <div class="meta-item"><label>SHA-256 Merkle comprobado</label><span class="mono">dac6da435dad9ca6ff838e095e10fc5802b8f5cbedf08a5870c854f3387669df</span></div>
+        <div class="meta-item"><label>SHA-256 CSV declarado</label><span class="mono">073cdcc098d7889ca53c6be1dedaed16160e7047d6865e22a3267602216868e1</span></div>
+        <div class="meta-item"><label>SHA-256 CSV comprobado</label><span class="mono">073cdcc098d7889ca53c6be1dedaed16160e7047d6865e22a3267602216868e1</span></div>
+      </div>
+      
+      
+      <details class="top-extra">
+        <summary>Otros metadatos de cabecera del manifiesto privado (2 claves)</summary>
+        <pre>{
+  &quot;total_eml&quot;: 10,
+  &quot;unique_sha256&quot;: 9
+}</pre>
+      </details>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><div class="val">10</div><div class="lbl">EML totales</div></div>
+      <div class="stat"><div class="val">9</div><div class="lbl">SHA-256 únicos</div></div>
+      <div class="stat"><div class="val">1 <span class="small">(1 grupos)</span></div><div class="lbl">Copias duplicadas SHA-256</div></div>
+      <div class="stat"><div class="val">1</div><div class="lbl">Grupos duplicado lógico (Msg-ID)</div></div>
+      <div class="stat"><div class="val">2</div><div class="lbl">Respuestas declaradas o posibles</div></div>
+      <div class="stat"><div class="val">8</div><div class="lbl">Grupos inferidos, incluidos aislados</div></div>
+      <div class="stat"><div class="val">0</div><div class="lbl">Indicios S/MIME</div></div>
+      <div class="stat"><div class="val">1</div><div class="lbl">Con documento o EML adjunto</div></div>
+      <div class="stat"><div class="val">0</div><div class="lbl">Inicio mbox confirmado</div></div>
+      <div class="stat"><div class="val">1</div><div class="lbl">Con Bcc informado</div></div>
+      <div class="stat"><div class="val">0</div><div class="lbl">Posibles reenvíos</div></div>
+      <div class="stat"><div class="val">3</div><div class="lbl">Extracción parcial</div></div>
+      <div class="stat"><div class="val">6</div><div class="lbl">Con avisos / mbox From</div></div>
+    </section>
+
+    <section class="panel panel-pad">
+      <h2>Anomalías, duplicados e integridad lógica</h2>
+      <div id="anomaliesContainer" class="anomalies-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="segmented" role="tablist" aria-label="Modo de vista">
+          <button type="button" id="tabTable" class="active">Tabla detallada</button>
+          <button type="button" id="tabThreads">Vista por hilos</button>
+        </div>
+        <input id="q" type="search" placeholder="Filtrar por ref, remitente, destinatario, asunto, SHA-256, Message-ID, hilo, ruta, DKIM/SPF o adjunto...">
+        <select id="tipoFilter">
+          <option value="ALL">Todos los tipos</option>
+        </select>
+        <select id="flagFilter">
+          <option value="ALL">Todos los registros</option>
+          <option value="DUP_SHA">Duplicados exactos (SHA-256)</option>
+          <option value="DUP_MSGID">Duplicados lógicos (Message-ID)</option>
+          <option value="AUTH">Con DKIM / SPF / Auth-Results</option>
+          <option value="ATTACH">Con adjuntos</option>
+          <option value="SMIME">Indicios S/MIME sin validar</option>
+          <option value="WARN">Con avisos de parseo o mbox From</option>
+        </select>
+        <button class="btn" id="btnPrint" type="button">Imprimir / PDF</button>
+        <span class="count" id="rowCount"></span>
+      </div>
+
+      <div id="tableView" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ref</th>
+              <th>Fecha (UTC)</th>
+              <th>Tipo</th>
+              <th>Remitente / Destinatario</th>
+              <th>Asunto y marcas</th>
+              <th>Auth / Saltos</th>
+              <th>Origen</th>
+              <th>Detalle</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="threadsView" class="thread-list hidden"></div>
+    </section>
+
+    <footer>
+      Vista estática autocontenida de uso privado generada desde <code>eml_manifest_privado.json</code>. Contiene datos personales y cabeceras técnicas completas; consérvese fuera del paquete público.
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"records": [{"index": 0, "ref": "EML-0001", "sha256": "24b4a228ddf70f45a835fa776ec824859fe421ecb370e9f06e278dba4b594c56", "size_bytes": 276, "rel_path": "01.eml", "tipo_sugerido": "SIN_RELACION_DECLARADA", "fecha_utc": "2026-02-03T09:25:00Z", "remitente": "Nombre Privado \u003cprivado@dominio.example\u003e", "destinatario": "INFO@dominio.example, persona@dominio.example", "cc": "Office@dominio.example", "asunto": "RESERVADO-1", "message_id": "\u003cm1@dominio.example\u003e", "message_id_norm": "m1@dominio.example", "thread_key": "GRUPO-EML-0001", "in_reply_to": "", "references": [], "inicio_mbox_from": false, "inicio_mbox_note": "NO", "received_count": 0, "dkim_dominios": [], "spf_raw": "", "auth_results_raw": "", "has_auth": false, "adjuntos": [], "has_smime": false, "parse_warnings": [], "extra_fields": {"adjuntos_count": 0, "adjuntos_resumen_json": "[]", "archivo_preservado": "originals/EML-0001.eml", "date_estado": "EXTRACTED", "date_raw": "Tue, 03 Feb 2026 10:25:00 +0100", "duplicado_sha256": "NO", "estado": "OK", "extension": ".eml", "saltos_linea": "CRLF", "tiene_cabecera_dkim": "NO"}, "dup_sha_peers": [], "dup_msgid_peers": [], "documental": {"date": {"interpreted": "2026-02-03T10:25:00+01:00", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "offset": "+0100", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "+0100"}, "headers": [{"addresses": [{"address": "privado@dominio.example", "display": "Nombre Privado", "normalized": "privado@dominio.example"}], "defects": [], "field_b64": "RnJvbTogTm9tYnJlIFByaXZhZG8gPHByaXZhZG9AZG9taW5pby5leGFtcGxlPg==", "interpreted": "Nombre Privado \u003cprivado@dominio.example\u003e", "literal": " Nombre Privado \u003cprivado@dominio.example\u003e", "name": "from", "normalized": "Nombre Privado \u003cprivado@dominio.example\u003e", "position": 1}, {"addresses": [{"address": "INFO@dominio.example", "display": "", "normalized": "INFO@dominio.example"}, {"address": "persona@dominio.example", "display": "", "normalized": "persona@dominio.example"}], "defects": [], "field_b64": "VG86IElORk9AZG9taW5pby5leGFtcGxlLCBwZXJzb25hQGRvbWluaW8uZXhhbXBsZQ==", "interpreted": "INFO@dominio.example, persona@dominio.example", "literal": " INFO@dominio.example, persona@dominio.example", "name": "to", "normalized": "INFO@dominio.example, persona@dominio.example", "position": 2}, {"date": {"interpreted": "2026-02-03T10:25:00+01:00", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "offset": "+0100", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "+0100"}, "defects": [], "field_b64": "RGF0ZTogVHVlLCAwMyBGZWIgMjAyNiAxMDoyNTowMCArMDEwMA==", "interpreted": "Tue, 03 Feb 2026 10:25:00 +0100", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "name": "date", "normalized": "Tue, 03 Feb 2026 10:25:00 +0100", "position": 3}, {"defects": [], "field_b64": "TWVzc2FnZS1JRDogPG0xQGRvbWluaW8uZXhhbXBsZT4=", "ids": ["\u003cm1@dominio.example\u003e"], "interpreted": "\u003cm1@dominio.example\u003e", "literal": " \u003cm1@dominio.example\u003e", "name": "message-id", "normalized": "\u003cm1@dominio.example\u003e", "position": 4}, {"defects": [], "field_b64": "U3ViamVjdDogUkVTRVJWQURPLTE=", "interpreted": "RESERVADO-1", "literal": " RESERVADO-1", "name": "subject", "normalized": "RESERVADO-1", "position": 5}, {"addresses": [{"address": "Office@dominio.example", "display": "", "normalized": "Office@dominio.example"}], "defects": [], "field_b64": "Q2M6IE9mZmljZUBkb21pbmlvLmV4YW1wbGU=", "interpreted": "Office@dominio.example", "literal": " Office@dominio.example", "name": "cc", "normalized": "Office@dominio.example", "position": 6}, {"addresses": [{"address": "oculto@personal.example", "display": "", "normalized": "oculto@personal.example"}], "defects": [], "field_b64": "QmNjOiBvY3VsdG9AcGVyc29uYWwuZXhhbXBsZQ==", "interpreted": "oculto@personal.example", "literal": " oculto@personal.example", "name": "bcc", "normalized": "oculto@personal.example", "position": 7}], "issues": [], "mbox": false, "parts": [{"charset": "", "content_id": "", "content_type": "text/plain", "disposition": "", "filename": "", "issues": [], "kind": "texto", "path": "1", "sha256": "6f3d082304a4ae13c2ef4e3ad3a968b3afeb19df1c7af03d0ddc2168613fe6f8", "size_bytes": 22, "smime_type": "", "transfer": ""}], "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm1@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0001"}, "status": "COMPLETA"}, "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm1@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0001"}, "bcc": "oculto@personal.example", "sender": "", "reply_to": "", "legacy_parts": []}, {"index": 1, "ref": "EML-0002", "sha256": "b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc", "size_bytes": 287, "rel_path": "02.eml", "tipo_sugerido": "RESPUESTA_DECLARADA", "fecha_utc": "2026-02-03T09:25:00Z", "remitente": "Nombre Privado \u003cprivado@dominio.example\u003e", "destinatario": "INFO@dominio.example, persona@dominio.example", "cc": "", "asunto": "RESERVADO-2", "message_id": "\u003cm2@dominio.example\u003e", "message_id_norm": "m2@dominio.example", "thread_key": "GRUPO-EML-0001", "in_reply_to": "\u003cm1@dominio.example\u003e", "references": ["\u003cm1@dominio.example\u003e"], "inicio_mbox_from": false, "inicio_mbox_note": "NO", "received_count": 0, "dkim_dominios": [], "spf_raw": "", "auth_results_raw": "", "has_auth": false, "adjuntos": [], "has_smime": false, "parse_warnings": ["Relaci\u00f3n o identidad ambigua"], "extra_fields": {"adjuntos_count": 0, "adjuntos_resumen_json": "[]", "archivo_preservado": "originals/EML-0002.eml", "date_estado": "EXTRACTED", "date_raw": "Tue, 03 Feb 2026 04:25:00 -0500", "duplicado_sha256": "SI", "estado": "OK", "extension": ".eml", "grupos_duplicado": "EML-0002|EML-0004", "saltos_linea": "CRLF", "tiene_cabecera_dkim": "NO"}, "dup_sha_peers": ["EML-0004"], "dup_msgid_peers": ["EML-0008"], "documental": {"date": {"interpreted": "2026-02-03T04:25:00-05:00", "literal": " Tue, 03 Feb 2026 04:25:00 -0500", "offset": "-0500", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "-0500"}, "headers": [{"addresses": [{"address": "privado@dominio.example", "display": "Nombre Privado", "normalized": "privado@dominio.example"}], "defects": [], "field_b64": "RnJvbTogTm9tYnJlIFByaXZhZG8gPHByaXZhZG9AZG9taW5pby5leGFtcGxlPg==", "interpreted": "Nombre Privado \u003cprivado@dominio.example\u003e", "literal": " Nombre Privado \u003cprivado@dominio.example\u003e", "name": "from", "normalized": "Nombre Privado \u003cprivado@dominio.example\u003e", "position": 1}, {"addresses": [{"address": "INFO@dominio.example", "display": "", "normalized": "INFO@dominio.example"}, {"address": "persona@dominio.example", "display": "", "normalized": "persona@dominio.example"}], "defects": [], "field_b64": "VG86IElORk9AZG9taW5pby5leGFtcGxlLCBwZXJzb25hQGRvbWluaW8uZXhhbXBsZQ==", "interpreted": "INFO@dominio.example, persona@dominio.example", "literal": " INFO@dominio.example, persona@dominio.example", "name": "to", "normalized": "INFO@dominio.example, persona@dominio.example", "position": 2}, {"date": {"interpreted": "2026-02-03T04:25:00-05:00", "literal": " Tue, 03 Feb 2026 04:25:00 -0500", "offset": "-0500", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "-0500"}, "defects": [], "field_b64": "RGF0ZTogVHVlLCAwMyBGZWIgMjAyNiAwNDoyNTowMCAtMDUwMA==", "interpreted": "Tue, 03 Feb 2026 04:25:00 -0500", "literal": " Tue, 03 Feb 2026 04:25:00 -0500", "name": "date", "normalized": "Tue, 03 Feb 2026 04:25:00 -0500", "position": 3}, {"defects": [], "field_b64": "TWVzc2FnZS1JRDogPG0yQGRvbWluaW8uZXhhbXBsZT4=", "ids": ["\u003cm2@dominio.example\u003e"], "interpreted": "\u003cm2@dominio.example\u003e", "literal": " \u003cm2@dominio.example\u003e", "name": "message-id", "normalized": "\u003cm2@dominio.example\u003e", "position": 4}, {"defects": [], "field_b64": "U3ViamVjdDogUkVTRVJWQURPLTI=", "interpreted": "RESERVADO-2", "literal": " RESERVADO-2", "name": "subject", "normalized": "RESERVADO-2", "position": 5}, {"defects": [], "field_b64": "SW4tUmVwbHktVG86IDxtMUBkb21pbmlvLmV4YW1wbGU+", "ids": ["\u003cm1@dominio.example\u003e"], "interpreted": "\u003cm1@dominio.example\u003e", "literal": " \u003cm1@dominio.example\u003e", "name": "in-reply-to", "normalized": "\u003cm1@dominio.example\u003e", "position": 6}, {"defects": [], "field_b64": "UmVmZXJlbmNlczogPG0xQGRvbWluaW8uZXhhbXBsZT4=", "ids": ["\u003cm1@dominio.example\u003e"], "interpreted": "\u003cm1@dominio.example\u003e", "literal": " \u003cm1@dominio.example\u003e", "name": "references", "normalized": "\u003cm1@dominio.example\u003e", "position": 7}], "issues": [], "mbox": false, "parts": [{"charset": "", "content_id": "", "content_type": "text/plain", "disposition": "", "filename": "", "issues": [], "kind": "texto", "path": "1", "sha256": "6f3d082304a4ae13c2ef4e3ad3a968b3afeb19df1c7af03d0ddc2168613fe6f8", "size_bytes": 22, "smime_type": "", "transfer": ""}], "relations": {"ambiguous": true, "basis": "In-Reply-To", "cycle": false, "exact_copies": ["EML-0004"], "kind": "RESPUESTA_DECLARADA", "links": [{"header": "In-Reply-To", "status": "LOCAL", "targets": ["EML-0001"], "token": "\u003cm1@dominio.example\u003e"}, {"header": "References", "status": "LOCAL", "targets": ["EML-0001"], "token": "\u003cm1@dominio.example\u003e"}], "message_ids": ["\u003cm2@dominio.example\u003e"], "same_id_other_content": ["EML-0008"], "thread": "GRUPO-EML-0001"}, "status": "COMPLETA"}, "relations": {"ambiguous": true, "basis": "In-Reply-To", "cycle": false, "exact_copies": ["EML-0004"], "kind": "RESPUESTA_DECLARADA", "links": [{"header": "In-Reply-To", "status": "LOCAL", "targets": ["EML-0001"], "token": "\u003cm1@dominio.example\u003e"}, {"header": "References", "status": "LOCAL", "targets": ["EML-0001"], "token": "\u003cm1@dominio.example\u003e"}], "message_ids": ["\u003cm2@dominio.example\u003e"], "same_id_other_content": ["EML-0008"], "thread": "GRUPO-EML-0001"}, "bcc": "", "sender": "", "reply_to": "", "legacy_parts": []}, {"index": 2, "ref": "EML-0003", "sha256": "63175686642152dac8a83b6eb665601d65148b99b1e64b708a759a852e15ebef", "size_bytes": 471, "rel_path": "03.eml", "tipo_sugerido": "SIN_RELACION_DECLARADA", "fecha_utc": "2026-02-03T09:25:00Z", "remitente": "Nombre Privado \u003cprivado@dominio.example\u003e", "destinatario": "INFO@dominio.example, persona@dominio.example", "cc": "", "asunto": "RESERVADO-3", "message_id": "\u003cm3@dominio.example\u003e", "message_id_norm": "m3@dominio.example", "thread_key": "GRUPO-EML-0003", "in_reply_to": "", "references": [], "inicio_mbox_from": false, "inicio_mbox_note": "NO", "received_count": 0, "dkim_dominios": [], "spf_raw": "", "auth_results_raw": "", "has_auth": false, "adjuntos": [{"filename": "dato.txt", "content_type": "application/octet-stream", "size_bytes": 3, "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78", "is_smime": false, "extra": {"disposition": "attachment", "kind": "documento", "path": "1.2", "transfer": "base64"}}], "has_smime": false, "parse_warnings": [], "extra_fields": {"adjuntos_count": 1, "adjuntos_resumen_json": "[{\"content_type\":\"application/octet-stream\",\"disposition\":\"attachment\",\"filename\":\"dato.txt\",\"sha256\":\"b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78\",\"size_bytes\":3}]", "archivo_preservado": "originals/EML-0003.eml", "date_estado": "EXTRACTED", "date_raw": "Tue, 03 Feb 2026 10:25:00 +0100", "duplicado_sha256": "NO", "estado": "OK", "extension": ".eml", "saltos_linea": "CRLF", "tiene_cabecera_dkim": "NO"}, "dup_sha_peers": [], "dup_msgid_peers": [], "documental": {"date": {"interpreted": "2026-02-03T10:25:00+01:00", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "offset": "+0100", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "+0100"}, "headers": [{"addresses": [{"address": "privado@dominio.example", "display": "Nombre Privado", "normalized": "privado@dominio.example"}], "defects": [], "field_b64": "RnJvbTogTm9tYnJlIFByaXZhZG8gPHByaXZhZG9AZG9taW5pby5leGFtcGxlPg==", "interpreted": "Nombre Privado \u003cprivado@dominio.example\u003e", "literal": " Nombre Privado \u003cprivado@dominio.example\u003e", "name": "from", "normalized": "Nombre Privado \u003cprivado@dominio.example\u003e", "position": 1}, {"addresses": [{"address": "INFO@dominio.example", "display": "", "normalized": "INFO@dominio.example"}, {"address": "persona@dominio.example", "display": "", "normalized": "persona@dominio.example"}], "defects": [], "field_b64": "VG86IElORk9AZG9taW5pby5leGFtcGxlLCBwZXJzb25hQGRvbWluaW8uZXhhbXBsZQ==", "interpreted": "INFO@dominio.example, persona@dominio.example", "literal": " INFO@dominio.example, persona@dominio.example", "name": "to", "normalized": "INFO@dominio.example, persona@dominio.example", "position": 2}, {"date": {"interpreted": "2026-02-03T10:25:00+01:00", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "offset": "+0100", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "+0100"}, "defects": [], "field_b64": "RGF0ZTogVHVlLCAwMyBGZWIgMjAyNiAxMDoyNTowMCArMDEwMA==", "interpreted": "Tue, 03 Feb 2026 10:25:00 +0100", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "name": "date", "normalized": "Tue, 03 Feb 2026 10:25:00 +0100", "position": 3}, {"defects": [], "field_b64": "TWVzc2FnZS1JRDogPG0zQGRvbWluaW8uZXhhbXBsZT4=", "ids": ["\u003cm3@dominio.example\u003e"], "interpreted": "\u003cm3@dominio.example\u003e", "literal": " \u003cm3@dominio.example\u003e", "name": "message-id", "normalized": "\u003cm3@dominio.example\u003e", "position": 4}, {"defects": [], "field_b64": "U3ViamVjdDogUkVTRVJWQURPLTM=", "interpreted": "RESERVADO-3", "literal": " RESERVADO-3", "name": "subject", "normalized": "RESERVADO-3", "position": 5}], "issues": [], "mbox": false, "parts": [{"charset": "", "content_id": "", "content_type": "multipart/mixed", "disposition": "", "filename": "", "issues": [], "kind": "contenedor", "path": "1", "sha256": null, "size_bytes": null, "smime_type": "", "transfer": ""}, {"charset": "", "content_id": "", "content_type": "text/html", "disposition": "", "filename": "", "issues": [], "kind": "html", "path": "1.1", "sha256": "682aec976eb58cc3543e146409a398ddc203add36f60bba38e03ba36258a3941", "size_bytes": 14, "smime_type": "", "transfer": ""}, {"charset": "", "content_id": "", "content_type": "application/octet-stream", "disposition": "attachment", "filename": "dato.txt", "issues": [], "kind": "documento", "path": "1.2", "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78", "size_bytes": 3, "smime_type": "", "transfer": "base64"}], "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm3@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0003"}, "status": "COMPLETA"}, "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm3@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0003"}, "bcc": "", "sender": "", "reply_to": "", "legacy_parts": []}, {"index": 3, "ref": "EML-0004", "sha256": "b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc", "size_bytes": 287, "rel_path": "04.eml", "tipo_sugerido": "RESPUESTA_DECLARADA", "fecha_utc": "2026-02-03T09:25:00Z", "remitente": "Nombre Privado \u003cprivado@dominio.example\u003e", "destinatario": "INFO@dominio.example, persona@dominio.example", "cc": "", "asunto": "RESERVADO-2", "message_id": "\u003cm2@dominio.example\u003e", "message_id_norm": "m2@dominio.example", "thread_key": "GRUPO-EML-0001", "in_reply_to": "\u003cm1@dominio.example\u003e", "references": ["\u003cm1@dominio.example\u003e"], "inicio_mbox_from": false, "inicio_mbox_note": "NO", "received_count": 0, "dkim_dominios": [], "spf_raw": "", "auth_results_raw": "", "has_auth": false, "adjuntos": [], "has_smime": false, "parse_warnings": ["Relaci\u00f3n o identidad ambigua"], "extra_fields": {"adjuntos_count": 0, "adjuntos_resumen_json": "[]", "archivo_preservado": "originals/EML-0004.eml", "date_estado": "EXTRACTED", "date_raw": "Tue, 03 Feb 2026 04:25:00 -0500", "duplicado_sha256": "SI", "estado": "OK", "extension": ".eml", "grupos_duplicado": "EML-0002|EML-0004", "saltos_linea": "CRLF", "tiene_cabecera_dkim": "NO"}, "dup_sha_peers": ["EML-0002"], "dup_msgid_peers": ["EML-0008"], "documental": {"date": {"interpreted": "2026-02-03T04:25:00-05:00", "literal": " Tue, 03 Feb 2026 04:25:00 -0500", "offset": "-0500", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "-0500"}, "headers": [{"addresses": [{"address": "privado@dominio.example", "display": "Nombre Privado", "normalized": "privado@dominio.example"}], "defects": [], "field_b64": "RnJvbTogTm9tYnJlIFByaXZhZG8gPHByaXZhZG9AZG9taW5pby5leGFtcGxlPg==", "interpreted": "Nombre Privado \u003cprivado@dominio.example\u003e", "literal": " Nombre Privado \u003cprivado@dominio.example\u003e", "name": "from", "normalized": "Nombre Privado \u003cprivado@dominio.example\u003e", "position": 1}, {"addresses": [{"address": "INFO@dominio.example", "display": "", "normalized": "INFO@dominio.example"}, {"address": "persona@dominio.example", "display": "", "normalized": "persona@dominio.example"}], "defects": [], "field_b64": "VG86IElORk9AZG9taW5pby5leGFtcGxlLCBwZXJzb25hQGRvbWluaW8uZXhhbXBsZQ==", "interpreted": "INFO@dominio.example, persona@dominio.example", "literal": " INFO@dominio.example, persona@dominio.example", "name": "to", "normalized": "INFO@dominio.example, persona@dominio.example", "position": 2}, {"date": {"interpreted": "2026-02-03T04:25:00-05:00", "literal": " Tue, 03 Feb 2026 04:25:00 -0500", "offset": "-0500", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "-0500"}, "defects": [], "field_b64": "RGF0ZTogVHVlLCAwMyBGZWIgMjAyNiAwNDoyNTowMCAtMDUwMA==", "interpreted": "Tue, 03 Feb 2026 04:25:00 -0500", "literal": " Tue, 03 Feb 2026 04:25:00 -0500", "name": "date", "normalized": "Tue, 03 Feb 2026 04:25:00 -0500", "position": 3}, {"defects": [], "field_b64": "TWVzc2FnZS1JRDogPG0yQGRvbWluaW8uZXhhbXBsZT4=", "ids": ["\u003cm2@dominio.example\u003e"], "interpreted": "\u003cm2@dominio.example\u003e", "literal": " \u003cm2@dominio.example\u003e", "name": "message-id", "normalized": "\u003cm2@dominio.example\u003e", "position": 4}, {"defects": [], "field_b64": "U3ViamVjdDogUkVTRVJWQURPLTI=", "interpreted": "RESERVADO-2", "literal": " RESERVADO-2", "name": "subject", "normalized": "RESERVADO-2", "position": 5}, {"defects": [], "field_b64": "SW4tUmVwbHktVG86IDxtMUBkb21pbmlvLmV4YW1wbGU+", "ids": ["\u003cm1@dominio.example\u003e"], "interpreted": "\u003cm1@dominio.example\u003e", "literal": " \u003cm1@dominio.example\u003e", "name": "in-reply-to", "normalized": "\u003cm1@dominio.example\u003e", "position": 6}, {"defects": [], "field_b64": "UmVmZXJlbmNlczogPG0xQGRvbWluaW8uZXhhbXBsZT4=", "ids": ["\u003cm1@dominio.example\u003e"], "interpreted": "\u003cm1@dominio.example\u003e", "literal": " \u003cm1@dominio.example\u003e", "name": "references", "normalized": "\u003cm1@dominio.example\u003e", "position": 7}], "issues": [], "mbox": false, "parts": [{"charset": "", "content_id": "", "content_type": "text/plain", "disposition": "", "filename": "", "issues": [], "kind": "texto", "path": "1", "sha256": "6f3d082304a4ae13c2ef4e3ad3a968b3afeb19df1c7af03d0ddc2168613fe6f8", "size_bytes": 22, "smime_type": "", "transfer": ""}], "relations": {"ambiguous": true, "basis": "In-Reply-To", "cycle": false, "exact_copies": ["EML-0002"], "kind": "RESPUESTA_DECLARADA", "links": [{"header": "In-Reply-To", "status": "LOCAL", "targets": ["EML-0001"], "token": "\u003cm1@dominio.example\u003e"}, {"header": "References", "status": "LOCAL", "targets": ["EML-0001"], "token": "\u003cm1@dominio.example\u003e"}], "message_ids": ["\u003cm2@dominio.example\u003e"], "same_id_other_content": ["EML-0008"], "thread": "GRUPO-EML-0001"}, "status": "COMPLETA"}, "relations": {"ambiguous": true, "basis": "In-Reply-To", "cycle": false, "exact_copies": ["EML-0002"], "kind": "RESPUESTA_DECLARADA", "links": [{"header": "In-Reply-To", "status": "LOCAL", "targets": ["EML-0001"], "token": "\u003cm1@dominio.example\u003e"}, {"header": "References", "status": "LOCAL", "targets": ["EML-0001"], "token": "\u003cm1@dominio.example\u003e"}], "message_ids": ["\u003cm2@dominio.example\u003e"], "same_id_other_content": ["EML-0008"], "thread": "GRUPO-EML-0001"}, "bcc": "", "sender": "", "reply_to": "", "legacy_parts": []}, {"index": 4, "ref": "EML-0005", "sha256": "9c721c3fc4e9c9854b7c73fc28ce405121d233af80e283645c83ecebf5a75832", "size_bytes": 266, "rel_path": "05.eml", "tipo_sugerido": "SIN_RELACION_DECLARADA", "fecha_utc": "2026-02-03T09:25:00Z", "remitente": "Nombre Privado \u003cprivado@dominio.example\u003e", "destinatario": "INFO@dominio.example, persona@dominio.example", "cc": "", "asunto": "RESERVADO-5", "message_id": "\u003cm5@dominio.example\u003e", "message_id_norm": "m5@dominio.example", "thread_key": "GRUPO-EML-0005", "in_reply_to": "", "references": [], "inicio_mbox_from": false, "inicio_mbox_note": "NO", "received_count": 0, "dkim_dominios": ["dominio.example"], "spf_raw": "", "auth_results_raw": "", "has_auth": true, "adjuntos": [], "has_smime": false, "parse_warnings": [], "extra_fields": {"adjuntos_count": 0, "adjuntos_resumen_json": "[]", "archivo_preservado": "originals/EML-0005.eml", "date_estado": "EXTRACTED", "date_raw": "Tue, 03 Feb 2026 10:25:00 +0100", "duplicado_sha256": "NO", "estado": "OK", "extension": ".eml", "saltos_linea": "CRLF", "tiene_cabecera_dkim": "SI"}, "dup_sha_peers": [], "dup_msgid_peers": [], "documental": {"date": {"interpreted": "2026-02-03T10:25:00+01:00", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "offset": "+0100", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "+0100"}, "headers": [{"addresses": [{"address": "privado@dominio.example", "display": "Nombre Privado", "normalized": "privado@dominio.example"}], "defects": [], "field_b64": "RnJvbTogTm9tYnJlIFByaXZhZG8gPHByaXZhZG9AZG9taW5pby5leGFtcGxlPg==", "interpreted": "Nombre Privado \u003cprivado@dominio.example\u003e", "literal": " Nombre Privado \u003cprivado@dominio.example\u003e", "name": "from", "normalized": "Nombre Privado \u003cprivado@dominio.example\u003e", "position": 1}, {"addresses": [{"address": "INFO@dominio.example", "display": "", "normalized": "INFO@dominio.example"}, {"address": "persona@dominio.example", "display": "", "normalized": "persona@dominio.example"}], "defects": [], "field_b64": "VG86IElORk9AZG9taW5pby5leGFtcGxlLCBwZXJzb25hQGRvbWluaW8uZXhhbXBsZQ==", "interpreted": "INFO@dominio.example, persona@dominio.example", "literal": " INFO@dominio.example, persona@dominio.example", "name": "to", "normalized": "INFO@dominio.example, persona@dominio.example", "position": 2}, {"date": {"interpreted": "2026-02-03T10:25:00+01:00", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "offset": "+0100", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "+0100"}, "defects": [], "field_b64": "RGF0ZTogVHVlLCAwMyBGZWIgMjAyNiAxMDoyNTowMCArMDEwMA==", "interpreted": "Tue, 03 Feb 2026 10:25:00 +0100", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "name": "date", "normalized": "Tue, 03 Feb 2026 10:25:00 +0100", "position": 3}, {"defects": [], "field_b64": "TWVzc2FnZS1JRDogPG01QGRvbWluaW8uZXhhbXBsZT4=", "ids": ["\u003cm5@dominio.example\u003e"], "interpreted": "\u003cm5@dominio.example\u003e", "literal": " \u003cm5@dominio.example\u003e", "name": "message-id", "normalized": "\u003cm5@dominio.example\u003e", "position": 4}, {"defects": [], "field_b64": "U3ViamVjdDogUkVTRVJWQURPLTU=", "interpreted": "RESERVADO-5", "literal": " RESERVADO-5", "name": "subject", "normalized": "RESERVADO-5", "position": 5}, {"defects": [], "field_b64": "REtJTS1TaWduYXR1cmU6IHY9MTsgZD1kb21pbmlvLmV4YW1wbGU7IGI9VEVTVA==", "interpreted": "v=1; d=dominio.example; b=TEST", "literal": " v=1; d=dominio.example; b=TEST", "name": "dkim-signature", "normalized": "v=1; d=dominio.example; b=TEST", "position": 6}], "issues": [], "mbox": false, "parts": [{"charset": "", "content_id": "", "content_type": "text/plain", "disposition": "", "filename": "", "issues": [], "kind": "texto", "path": "1", "sha256": "6f3d082304a4ae13c2ef4e3ad3a968b3afeb19df1c7af03d0ddc2168613fe6f8", "size_bytes": 22, "smime_type": "", "transfer": ""}], "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm5@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0005"}, "status": "COMPLETA"}, "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm5@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0005"}, "bcc": "", "sender": "", "reply_to": "", "legacy_parts": []}, {"index": 5, "ref": "EML-0006", "sha256": "840ebe7ccf6705bfe840fd51a01cc24ebfdd07183cb3b4329380d6db780e4072", "size_bytes": 179, "rel_path": "06.eml", "tipo_sugerido": "SIN_RELACION_DECLARADA", "fecha_utc": "", "remitente": "Nombre Privado \u003cprivado@dominio.example\u003e", "destinatario": "INFO@dominio.example, persona@dominio.example", "cc": "", "asunto": "RESERVADO-6", "message_id": "\u003cm6@dominio.example\u003e", "message_id_norm": "m6@dominio.example", "thread_key": "GRUPO-EML-0006", "in_reply_to": "", "references": [], "inicio_mbox_from": false, "inicio_mbox_note": "NO", "received_count": 0, "dkim_dominios": [], "spf_raw": "", "auth_results_raw": "", "has_auth": false, "adjuntos": [], "has_smime": false, "parse_warnings": ["DATE_NOT_FOUND"], "extra_fields": {"adjuntos_count": 0, "adjuntos_resumen_json": "[]", "archivo_preservado": "originals/EML-0006.eml", "date_estado": "NOT_FOUND", "duplicado_sha256": "NO", "estado": "OK", "extension": ".eml", "saltos_linea": "CRLF", "tiene_cabecera_dkim": "NO"}, "dup_sha_peers": [], "dup_msgid_peers": [], "documental": {"date": {"interpreted": "", "literal": null, "offset": "", "status": "NOT_FOUND", "utc": "", "zone": ""}, "headers": [{"addresses": [{"address": "privado@dominio.example", "display": "Nombre Privado", "normalized": "privado@dominio.example"}], "defects": [], "field_b64": "RnJvbTogTm9tYnJlIFByaXZhZG8gPHByaXZhZG9AZG9taW5pby5leGFtcGxlPg==", "interpreted": "Nombre Privado \u003cprivado@dominio.example\u003e", "literal": " Nombre Privado \u003cprivado@dominio.example\u003e", "name": "from", "normalized": "Nombre Privado \u003cprivado@dominio.example\u003e", "position": 1}, {"addresses": [{"address": "INFO@dominio.example", "display": "", "normalized": "INFO@dominio.example"}, {"address": "persona@dominio.example", "display": "", "normalized": "persona@dominio.example"}], "defects": [], "field_b64": "VG86IElORk9AZG9taW5pby5leGFtcGxlLCBwZXJzb25hQGRvbWluaW8uZXhhbXBsZQ==", "interpreted": "INFO@dominio.example, persona@dominio.example", "literal": " INFO@dominio.example, persona@dominio.example", "name": "to", "normalized": "INFO@dominio.example, persona@dominio.example", "position": 2}, {"defects": [], "field_b64": "TWVzc2FnZS1JRDogPG02QGRvbWluaW8uZXhhbXBsZT4=", "ids": ["\u003cm6@dominio.example\u003e"], "interpreted": "\u003cm6@dominio.example\u003e", "literal": " \u003cm6@dominio.example\u003e", "name": "message-id", "normalized": "\u003cm6@dominio.example\u003e", "position": 3}, {"defects": [], "field_b64": "U3ViamVjdDogUkVTRVJWQURPLTY=", "interpreted": "RESERVADO-6", "literal": " RESERVADO-6", "name": "subject", "normalized": "RESERVADO-6", "position": 4}], "issues": ["DATE_NOT_FOUND"], "mbox": false, "parts": [{"charset": "", "content_id": "", "content_type": "text/plain", "disposition": "", "filename": "", "issues": [], "kind": "texto", "path": "1", "sha256": "6f3d082304a4ae13c2ef4e3ad3a968b3afeb19df1c7af03d0ddc2168613fe6f8", "size_bytes": 22, "smime_type": "", "transfer": ""}], "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm6@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0006"}, "status": "PARCIAL"}, "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm6@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0006"}, "bcc": "", "sender": "", "reply_to": "", "legacy_parts": []}, {"index": 6, "ref": "EML-0007", "sha256": "1e201db0381326b2efdec65697aa3850f9f4483ca1e1d0df5fdc6f158cad67b8", "size_bytes": 204, "rel_path": "07.eml", "tipo_sugerido": "SIN_RELACION_DECLARADA", "fecha_utc": "", "remitente": "Nombre Privado \u003cprivado@dominio.example\u003e", "destinatario": "INFO@dominio.example, persona@dominio.example", "cc": "", "asunto": "RESERVADO-7", "message_id": "\u003cm7@dominio.example\u003e", "message_id_norm": "m7@dominio.example", "thread_key": "GRUPO-EML-0007", "in_reply_to": "", "references": [], "inicio_mbox_from": false, "inicio_mbox_note": "NO", "received_count": 0, "dkim_dominios": [], "spf_raw": "", "auth_results_raw": "", "has_auth": false, "adjuntos": [], "has_smime": false, "parse_warnings": ["3 date \u00b7 InvalidDateDefect", "3 date \u00b7 PARSE_ERROR"], "extra_fields": {"adjuntos_count": 0, "adjuntos_resumen_json": "[]", "archivo_preservado": "originals/EML-0007.eml", "date_estado": "PARSE_ERROR", "date_raw": "fecha desconocida", "duplicado_sha256": "NO", "estado": "OK", "extension": ".eml", "saltos_linea": "CRLF", "tiene_cabecera_dkim": "NO"}, "dup_sha_peers": [], "dup_msgid_peers": [], "documental": {"date": {"interpreted": "", "literal": " fecha desconocida", "offset": "", "status": "PARSE_ERROR", "utc": "", "zone": ""}, "headers": [{"addresses": [{"address": "privado@dominio.example", "display": "Nombre Privado", "normalized": "privado@dominio.example"}], "defects": [], "field_b64": "RnJvbTogTm9tYnJlIFByaXZhZG8gPHByaXZhZG9AZG9taW5pby5leGFtcGxlPg==", "interpreted": "Nombre Privado \u003cprivado@dominio.example\u003e", "literal": " Nombre Privado \u003cprivado@dominio.example\u003e", "name": "from", "normalized": "Nombre Privado \u003cprivado@dominio.example\u003e", "position": 1}, {"addresses": [{"address": "INFO@dominio.example", "display": "", "normalized": "INFO@dominio.example"}, {"address": "persona@dominio.example", "display": "", "normalized": "persona@dominio.example"}], "defects": [], "field_b64": "VG86IElORk9AZG9taW5pby5leGFtcGxlLCBwZXJzb25hQGRvbWluaW8uZXhhbXBsZQ==", "interpreted": "INFO@dominio.example, persona@dominio.example", "literal": " INFO@dominio.example, persona@dominio.example", "name": "to", "normalized": "INFO@dominio.example, persona@dominio.example", "position": 2}, {"date": {"interpreted": "", "literal": " fecha desconocida", "offset": "", "status": "PARSE_ERROR", "utc": "", "zone": ""}, "defects": ["InvalidDateDefect", "PARSE_ERROR"], "field_b64": "RGF0ZTogZmVjaGEgZGVzY29ub2NpZGE=", "interpreted": "fecha desconocida", "literal": " fecha desconocida", "name": "date", "normalized": "fecha desconocida", "position": 3}, {"defects": [], "field_b64": "TWVzc2FnZS1JRDogPG03QGRvbWluaW8uZXhhbXBsZT4=", "ids": ["\u003cm7@dominio.example\u003e"], "interpreted": "\u003cm7@dominio.example\u003e", "literal": " \u003cm7@dominio.example\u003e", "name": "message-id", "normalized": "\u003cm7@dominio.example\u003e", "position": 4}, {"defects": [], "field_b64": "U3ViamVjdDogUkVTRVJWQURPLTc=", "interpreted": "RESERVADO-7", "literal": " RESERVADO-7", "name": "subject", "normalized": "RESERVADO-7", "position": 5}], "issues": ["3 date \u00b7 InvalidDateDefect", "3 date \u00b7 PARSE_ERROR"], "mbox": false, "parts": [{"charset": "", "content_id": "", "content_type": "text/plain", "disposition": "", "filename": "", "issues": [], "kind": "texto", "path": "1", "sha256": "6f3d082304a4ae13c2ef4e3ad3a968b3afeb19df1c7af03d0ddc2168613fe6f8", "size_bytes": 22, "smime_type": "", "transfer": ""}], "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm7@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0007"}, "status": "PARCIAL"}, "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm7@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0007"}, "bcc": "", "sender": "", "reply_to": "", "legacy_parts": []}, {"index": 7, "ref": "EML-0008", "sha256": "1741f93fb89e4f597cde2c8b4c1c704058b4d3cf71b1ea12788f09e25fdb8acf", "size_bytes": 218, "rel_path": "08.eml", "tipo_sugerido": "SIN_RELACION_DECLARADA", "fecha_utc": "2026-02-03T09:25:00Z", "remitente": "Nombre Privado \u003cprivado@dominio.example\u003e", "destinatario": "INFO@dominio.example, persona@dominio.example", "cc": "", "asunto": "RESERVADO-8", "message_id": "\u003cm2@dominio.example\u003e", "message_id_norm": "m2@dominio.example", "thread_key": "GRUPO-EML-0008", "in_reply_to": "", "references": [], "inicio_mbox_from": false, "inicio_mbox_note": "NO", "received_count": 0, "dkim_dominios": [], "spf_raw": "", "auth_results_raw": "", "has_auth": false, "adjuntos": [], "has_smime": false, "parse_warnings": ["Relaci\u00f3n o identidad ambigua"], "extra_fields": {"adjuntos_count": 0, "adjuntos_resumen_json": "[]", "archivo_preservado": "originals/EML-0008.eml", "date_estado": "EXTRACTED", "date_raw": "Tue, 03 Feb 2026 10:25:00 +0100", "duplicado_sha256": "NO", "estado": "OK", "extension": ".eml", "saltos_linea": "CRLF", "tiene_cabecera_dkim": "NO"}, "dup_sha_peers": [], "dup_msgid_peers": ["EML-0002", "EML-0004"], "documental": {"date": {"interpreted": "2026-02-03T10:25:00+01:00", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "offset": "+0100", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "+0100"}, "headers": [{"addresses": [{"address": "privado@dominio.example", "display": "Nombre Privado", "normalized": "privado@dominio.example"}], "defects": [], "field_b64": "RnJvbTogTm9tYnJlIFByaXZhZG8gPHByaXZhZG9AZG9taW5pby5leGFtcGxlPg==", "interpreted": "Nombre Privado \u003cprivado@dominio.example\u003e", "literal": " Nombre Privado \u003cprivado@dominio.example\u003e", "name": "from", "normalized": "Nombre Privado \u003cprivado@dominio.example\u003e", "position": 1}, {"addresses": [{"address": "INFO@dominio.example", "display": "", "normalized": "INFO@dominio.example"}, {"address": "persona@dominio.example", "display": "", "normalized": "persona@dominio.example"}], "defects": [], "field_b64": "VG86IElORk9AZG9taW5pby5leGFtcGxlLCBwZXJzb25hQGRvbWluaW8uZXhhbXBsZQ==", "interpreted": "INFO@dominio.example, persona@dominio.example", "literal": " INFO@dominio.example, persona@dominio.example", "name": "to", "normalized": "INFO@dominio.example, persona@dominio.example", "position": 2}, {"date": {"interpreted": "2026-02-03T10:25:00+01:00", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "offset": "+0100", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "+0100"}, "defects": [], "field_b64": "RGF0ZTogVHVlLCAwMyBGZWIgMjAyNiAxMDoyNTowMCArMDEwMA==", "interpreted": "Tue, 03 Feb 2026 10:25:00 +0100", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "name": "date", "normalized": "Tue, 03 Feb 2026 10:25:00 +0100", "position": 3}, {"defects": [], "field_b64": "TWVzc2FnZS1JRDogPG0yQGRvbWluaW8uZXhhbXBsZT4=", "ids": ["\u003cm2@dominio.example\u003e"], "interpreted": "\u003cm2@dominio.example\u003e", "literal": " \u003cm2@dominio.example\u003e", "name": "message-id", "normalized": "\u003cm2@dominio.example\u003e", "position": 4}, {"defects": [], "field_b64": "U3ViamVjdDogUkVTRVJWQURPLTg=", "interpreted": "RESERVADO-8", "literal": " RESERVADO-8", "name": "subject", "normalized": "RESERVADO-8", "position": 5}], "issues": [], "mbox": false, "parts": [{"charset": "", "content_id": "", "content_type": "text/plain", "disposition": "", "filename": "", "issues": [], "kind": "texto", "path": "1", "sha256": "6f3d082304a4ae13c2ef4e3ad3a968b3afeb19df1c7af03d0ddc2168613fe6f8", "size_bytes": 22, "smime_type": "", "transfer": ""}], "relations": {"ambiguous": true, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm2@dominio.example\u003e"], "same_id_other_content": ["EML-0002", "EML-0004"], "thread": "GRUPO-EML-0008"}, "status": "COMPLETA"}, "relations": {"ambiguous": true, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm2@dominio.example\u003e"], "same_id_other_content": ["EML-0002", "EML-0004"], "thread": "GRUPO-EML-0008"}, "bcc": "", "sender": "", "reply_to": "", "legacy_parts": []}, {"index": 8, "ref": "EML-0009", "sha256": "665774d17c56573c03563cf49847e343c4f56ab4c0b7fcaee5e2b6a8144de65c", "size_bytes": 269, "rel_path": "09.eml", "tipo_sugerido": "SIN_RELACION_DECLARADA", "fecha_utc": "2026-02-03T09:25:00Z", "remitente": "Nombre Privado \u003cprivado@dominio.example\u003e", "destinatario": "INFO@dominio.example, persona@dominio.example", "cc": "", "asunto": "RESERVADO-9", "message_id": "\u003cm9@dominio.example\u003e", "message_id_norm": "m9@dominio.example", "thread_key": "GRUPO-EML-0009", "in_reply_to": "", "references": [], "inicio_mbox_from": false, "inicio_mbox_note": "NO", "received_count": 0, "dkim_dominios": [], "spf_raw": "", "auth_results_raw": "", "has_auth": false, "adjuntos": [], "has_smime": false, "parse_warnings": ["1 \u00b7 StartBoundaryNotFoundDefect", "1 \u00b7 MultipartInvariantViolationDefect"], "extra_fields": {"adjuntos_count": 0, "adjuntos_resumen_json": "[]", "archivo_preservado": "originals/EML-0009.eml", "date_estado": "EXTRACTED", "date_raw": "Tue, 03 Feb 2026 10:25:00 +0100", "duplicado_sha256": "NO", "estado": "OK", "extension": ".eml", "saltos_linea": "CRLF", "tiene_cabecera_dkim": "NO"}, "dup_sha_peers": [], "dup_msgid_peers": [], "documental": {"date": {"interpreted": "2026-02-03T10:25:00+01:00", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "offset": "+0100", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "+0100"}, "headers": [{"addresses": [{"address": "privado@dominio.example", "display": "Nombre Privado", "normalized": "privado@dominio.example"}], "defects": [], "field_b64": "RnJvbTogTm9tYnJlIFByaXZhZG8gPHByaXZhZG9AZG9taW5pby5leGFtcGxlPg==", "interpreted": "Nombre Privado \u003cprivado@dominio.example\u003e", "literal": " Nombre Privado \u003cprivado@dominio.example\u003e", "name": "from", "normalized": "Nombre Privado \u003cprivado@dominio.example\u003e", "position": 1}, {"addresses": [{"address": "INFO@dominio.example", "display": "", "normalized": "INFO@dominio.example"}, {"address": "persona@dominio.example", "display": "", "normalized": "persona@dominio.example"}], "defects": [], "field_b64": "VG86IElORk9AZG9taW5pby5leGFtcGxlLCBwZXJzb25hQGRvbWluaW8uZXhhbXBsZQ==", "interpreted": "INFO@dominio.example, persona@dominio.example", "literal": " INFO@dominio.example, persona@dominio.example", "name": "to", "normalized": "INFO@dominio.example, persona@dominio.example", "position": 2}, {"date": {"interpreted": "2026-02-03T10:25:00+01:00", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "offset": "+0100", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "+0100"}, "defects": [], "field_b64": "RGF0ZTogVHVlLCAwMyBGZWIgMjAyNiAxMDoyNTowMCArMDEwMA==", "interpreted": "Tue, 03 Feb 2026 10:25:00 +0100", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "name": "date", "normalized": "Tue, 03 Feb 2026 10:25:00 +0100", "position": 3}, {"defects": [], "field_b64": "TWVzc2FnZS1JRDogPG05QGRvbWluaW8uZXhhbXBsZT4=", "ids": ["\u003cm9@dominio.example\u003e"], "interpreted": "\u003cm9@dominio.example\u003e", "literal": " \u003cm9@dominio.example\u003e", "name": "message-id", "normalized": "\u003cm9@dominio.example\u003e", "position": 4}, {"defects": [], "field_b64": "U3ViamVjdDogUkVTRVJWQURPLTk=", "interpreted": "RESERVADO-9", "literal": " RESERVADO-9", "name": "subject", "normalized": "RESERVADO-9", "position": 5}], "issues": ["1 \u00b7 StartBoundaryNotFoundDefect", "1 \u00b7 MultipartInvariantViolationDefect"], "mbox": false, "parts": [{"charset": "", "content_id": "", "content_type": "multipart/mixed", "disposition": "", "filename": "", "issues": ["StartBoundaryNotFoundDefect", "MultipartInvariantViolationDefect"], "kind": "contenedor", "path": "1", "sha256": "6f3d082304a4ae13c2ef4e3ad3a968b3afeb19df1c7af03d0ddc2168613fe6f8", "size_bytes": 22, "smime_type": "", "transfer": ""}], "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm9@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0009"}, "status": "PARCIAL"}, "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm9@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0009"}, "bcc": "", "sender": "", "reply_to": "", "legacy_parts": []}, {"index": 9, "ref": "EML-0010", "sha256": "a67f62b73bc0e7db7b5e57127e8cfa16a8fff680de80fcf2c4c515b53a71a9ef", "size_bytes": 220, "rel_path": "10.EML", "tipo_sugerido": "SIN_RELACION_DECLARADA", "fecha_utc": "2026-02-03T09:25:00Z", "remitente": "Nombre Privado \u003cprivado@dominio.example\u003e", "destinatario": "INFO@dominio.example, persona@dominio.example", "cc": "", "asunto": "RESERVADO-10", "message_id": "\u003cm10@dominio.example\u003e", "message_id_norm": "m10@dominio.example", "thread_key": "GRUPO-EML-0010", "in_reply_to": "", "references": [], "inicio_mbox_from": false, "inicio_mbox_note": "NO", "received_count": 0, "dkim_dominios": [], "spf_raw": "", "auth_results_raw": "", "has_auth": false, "adjuntos": [], "has_smime": false, "parse_warnings": [], "extra_fields": {"adjuntos_count": 0, "adjuntos_resumen_json": "[]", "archivo_preservado": "originals/EML-0010.eml", "date_estado": "EXTRACTED", "date_raw": "Tue, 03 Feb 2026 10:25:00 +0100", "duplicado_sha256": "NO", "estado": "OK", "extension": ".eml", "saltos_linea": "CRLF", "tiene_cabecera_dkim": "NO"}, "dup_sha_peers": [], "dup_msgid_peers": [], "documental": {"date": {"interpreted": "2026-02-03T10:25:00+01:00", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "offset": "+0100", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "+0100"}, "headers": [{"addresses": [{"address": "privado@dominio.example", "display": "Nombre Privado", "normalized": "privado@dominio.example"}], "defects": [], "field_b64": "RnJvbTogTm9tYnJlIFByaXZhZG8gPHByaXZhZG9AZG9taW5pby5leGFtcGxlPg==", "interpreted": "Nombre Privado \u003cprivado@dominio.example\u003e", "literal": " Nombre Privado \u003cprivado@dominio.example\u003e", "name": "from", "normalized": "Nombre Privado \u003cprivado@dominio.example\u003e", "position": 1}, {"addresses": [{"address": "INFO@dominio.example", "display": "", "normalized": "INFO@dominio.example"}, {"address": "persona@dominio.example", "display": "", "normalized": "persona@dominio.example"}], "defects": [], "field_b64": "VG86IElORk9AZG9taW5pby5leGFtcGxlLCBwZXJzb25hQGRvbWluaW8uZXhhbXBsZQ==", "interpreted": "INFO@dominio.example, persona@dominio.example", "literal": " INFO@dominio.example, persona@dominio.example", "name": "to", "normalized": "INFO@dominio.example, persona@dominio.example", "position": 2}, {"date": {"interpreted": "2026-02-03T10:25:00+01:00", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "offset": "+0100", "status": "EXTRACTED", "utc": "2026-02-03T09:25:00Z", "zone": "+0100"}, "defects": [], "field_b64": "RGF0ZTogVHVlLCAwMyBGZWIgMjAyNiAxMDoyNTowMCArMDEwMA==", "interpreted": "Tue, 03 Feb 2026 10:25:00 +0100", "literal": " Tue, 03 Feb 2026 10:25:00 +0100", "name": "date", "normalized": "Tue, 03 Feb 2026 10:25:00 +0100", "position": 3}, {"defects": [], "field_b64": "TWVzc2FnZS1JRDogPG0xMEBkb21pbmlvLmV4YW1wbGU+", "ids": ["\u003cm10@dominio.example\u003e"], "interpreted": "\u003cm10@dominio.example\u003e", "literal": " \u003cm10@dominio.example\u003e", "name": "message-id", "normalized": "\u003cm10@dominio.example\u003e", "position": 4}, {"defects": [], "field_b64": "U3ViamVjdDogUkVTRVJWQURPLTEw", "interpreted": "RESERVADO-10", "literal": " RESERVADO-10", "name": "subject", "normalized": "RESERVADO-10", "position": 5}], "issues": [], "mbox": false, "parts": [{"charset": "", "content_id": "", "content_type": "text/plain", "disposition": "", "filename": "", "issues": [], "kind": "texto", "path": "1", "sha256": "6f3d082304a4ae13c2ef4e3ad3a968b3afeb19df1c7af03d0ddc2168613fe6f8", "size_bytes": 22, "smime_type": "", "transfer": ""}], "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm10@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0010"}, "status": "COMPLETA"}, "relations": {"ambiguous": false, "basis": "Sin indicadores", "cycle": false, "exact_copies": [], "kind": "SIN_RELACION_DECLARADA", "links": [], "message_ids": ["\u003cm10@dominio.example\u003e"], "same_id_other_content": [], "thread": "GRUPO-EML-0010"}, "bcc": "", "sender": "", "reply_to": "", "legacy_parts": []}], "exact_dup_groups": [{"sha256": "b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc", "count": 2, "items": [{"ref": "EML-0002", "rel_path": "02.eml", "size_bytes": 287, "destinatario": "INFO@dominio.example, persona@dominio.example", "asunto": "RESERVADO-2"}, {"ref": "EML-0004", "rel_path": "04.eml", "size_bytes": 287, "destinatario": "INFO@dominio.example, persona@dominio.example", "asunto": "RESERVADO-2"}]}], "logical_dup_groups": [{"message_id": "\u003cm2@dominio.example\u003e", "thread_key": "GRUPO-EML-0001", "distinct_sha_count": 2, "items": [{"ref": "EML-0002", "rel_path": "02.eml", "size_bytes": 287, "sha256": "b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc", "destinatario": "INFO@dominio.example, persona@dominio.example"}, {"ref": "EML-0004", "rel_path": "04.eml", "size_bytes": 287, "sha256": "b7e6ccd8746d7ae7de9c2ff1f85f5c9f9ee8bec1a2516266ac2610cccea3b5cc", "destinatario": "INFO@dominio.example, persona@dominio.example"}, {"ref": "EML-0008", "rel_path": "08.eml", "size_bytes": 218, "sha256": "1741f93fb89e4f597cde2c8b4c1c704058b4d3cf71b1ea12788f09e25fdb8acf", "destinatario": "INFO@dominio.example, persona@dominio.example"}]}], "security_events": [], "cross_checks": {"csv": {"provided": true, "match": true, "actual_sha256": "073cdcc098d7889ca53c6be1dedaed16160e7047d6865e22a3267602216868e1", "declared_sha256": "073cdcc098d7889ca53c6be1dedaed16160e7047d6865e22a3267602216868e1"}, "merkle": {"provided": true, "file_sha_match": true, "actual_sha256": "dac6da435dad9ca6ff838e095e10fc5802b8f5cbedf08a5870c854f3387669df", "declared_sha256": "dac6da435dad9ca6ff838e095e10fc5802b8f5cbedf08a5870c854f3387669df", "run_id_match": true, "merkle_run_id": "20261228T201020Z_7d9c627b", "root_match": true, "merkle_root_actual": "e0e62a1daece21dbaec64b899ede40cc374040ec2fd98de92f468dae01487234", "csv_sha_match_between_jsons": true, "merkle_csv_sha": "073cdcc098d7889ca53c6be1dedaed16160e7047d6865e22a3267602216868e1", "eml_hashes_in_private_not_merkle": [], "eml_hashes_in_merkle_not_private": []}}, "tipos": ["RESPUESTA_DECLARADA", "SIN_RELACION_DECLARADA"]};
+    const RECORDS = DATA.records;
+    let activeView = "table";
+    const expanded = new Set();
+
+    const tbody = document.getElementById("tbody");
+    const tableView = document.getElementById("tableView");
+    const threadsView = document.getElementById("threadsView");
+    const qInput = document.getElementById("q");
+    const tipoFilter = document.getElementById("tipoFilter");
+    const flagFilter = document.getElementById("flagFilter");
+    const rowCount = document.getElementById("rowCount");
+    const tabTable = document.getElementById("tabTable");
+    const tabThreads = document.getElementById("tabThreads");
+
+    for (const t of DATA.tipos) {
+      const opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      tipoFilter.appendChild(opt);
+    }
+
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+    tabTable.addEventListener("click", () => {
+      activeView = "table";
+      tabTable.classList.add("active");
+      tabThreads.classList.remove("active");
+      tableView.classList.remove("hidden");
+      threadsView.classList.add("hidden");
+      render();
+    });
+    tabThreads.addEventListener("click", () => {
+      activeView = "threads";
+      tabThreads.classList.add("active");
+      tabTable.classList.remove("active");
+      threadsView.classList.remove("hidden");
+      tableView.classList.add("hidden");
+      render();
+    });
+
+    function el(tag, attrs = {}, children = []) {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "text") node.textContent = v;
+        else if (k === "class") node.className = v;
+        else node.setAttribute(k, v);
+      }
+      for (const c of children) {
+        if (c !== null && c !== undefined) node.appendChild(c);
+      }
+      return node;
+    }
+
+    function shortHash(h) {
+      return h && h.length > 20 ? h.slice(0, 12) + "…" + h.slice(-8) : (h || "—");
+    }
+
+    function fmtBytes(n) {
+      if (n === null || n === undefined) return "—";
+      return `${Number(n).toLocaleString("es-ES")} B`;
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        const old = btn.textContent;
+        btn.textContent = "Copiado";
+        setTimeout(() => btn.textContent = old, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); cb(); } finally { document.body.removeChild(ta); }
+    }
+
+    function renderAnomalies() {
+      const box = document.getElementById("anomaliesContainer");
+      box.textContent = "";
+
+      // 1. Eventos de seguridad y trazabilidad cruzada
+      const secErr = DATA.security_events.length > 0;
+      const mChk = DATA.cross_checks.merkle;
+      const cChk = DATA.cross_checks.csv;
+      const crossIssues = [];
+      if (mChk.provided) {
+        if (mChk.file_sha_match === false) crossIssues.push("merkle_bundle_sha256 NO coincide con el JSON --merkle.");
+        if (mChk.run_id_match === false) crossIssues.push(`run_id distinto (Merkle: ${mChk.merkle_run_id}).`);
+        if (mChk.root_match === false) crossIssues.push(`merkle_root distinto (Merkle: ${mChk.merkle_root_actual}).`);
+        if (mChk.csv_sha_match_between_jsons === false) crossIssues.push("public_manifest_csv_sha256 difiere entre manifiesto privado y Merkle.");
+        if (mChk.eml_hashes_in_private_not_merkle.length > 0) crossIssues.push(`${mChk.eml_hashes_in_private_not_merkle.length} hash(es) EML presentes en privado pero ausentes en Merkle.`);
+        if (mChk.eml_hashes_in_merkle_not_private.length > 0) crossIssues.push(`${mChk.eml_hashes_in_merkle_not_private.length} hash(es) EML presentes en Merkle pero ausentes en privado.`);
+      }
+      if (cChk.provided && cChk.match === false) {
+        crossIssues.push("El SHA-256 de --csv NO coincide con public_manifest_csv_sha256.");
+      }
+      const secCard = el("div", { class: "anom-box" + ((secErr || crossIssues.length > 0) ? " err" : "") });
+      secCard.appendChild(el("h3", { text: "Eventos de seguridad y cruce con paquete público" }));
+      if (!secErr && crossIssues.length === 0) {
+        secCard.appendChild(el("div", { class: "small", text: "Sin eventos de seguridad (security_events: [])." }));
+        if (mChk.provided || cChk.provided) {
+          secCard.appendChild(el("div", { class: "small", text: "Todas las comprobaciones cruzadas ejecutadas coinciden." }));
+        } else {
+          secCard.appendChild(el("div", { class: "small", text: "Tip: usa --merkle y --csv para verificar trazabilidad cruzada en este informe." }));
+        }
+      } else {
+        const ul = el("ul");
+        for (const ev of DATA.security_events) {
+          ul.appendChild(el("li", { class: "mono", text: typeof ev === "string" ? ev : JSON.stringify(ev) }));
+        }
+        for (const ci of crossIssues) {
+          ul.appendChild(el("li", { text: ci }));
+        }
+        secCard.appendChild(ul);
+      }
+      box.appendChild(secCard);
+
+      // 2. Duplicados exactos por SHA-256
+      const dupCard = el("div", { class: "anom-box" + (DATA.exact_dup_groups.length > 0 ? " warn" : "") });
+      dupCard.appendChild(el("h3", { text: `Duplicados exactos por SHA-256 (${DATA.exact_dup_groups.length} grupos)` }));
+      if (DATA.exact_dup_groups.length === 0) {
+        dupCard.appendChild(el("div", { class: "small", text: "No hay archivos EML con el mismo SHA-256." }));
+      } else {
+        const ul = el("ul");
+        for (const g of DATA.exact_dup_groups) {
+          const li = el("li");
+          li.appendChild(el("strong", { class: "mono", text: shortHash(g.sha256) }));
+          li.appendChild(el("span", { text: ` (${g.count} copias): ` + g.items.map(i => `${i.ref} [${i.rel_path || "—"}]`).join(" · ") }));
+          ul.appendChild(li);
+        }
+        dupCard.appendChild(ul);
+      }
+      box.appendChild(dupCard);
+
+      // 3. Duplicados lógicos por Message-ID (distinto SHA-256)
+      const logCard = el("div", { class: "anom-box" + (DATA.logical_dup_groups.length > 0 ? " warn" : "") });
+      logCard.appendChild(el("h3", { text: `Posibles duplicados lógicos por Message-ID (${DATA.logical_dup_groups.length} grupos)` }));
+      if (DATA.logical_dup_groups.length === 0) {
+        logCard.appendChild(el("div", { class: "small", text: "No hay Message-ID repetidos con distinto SHA-256." }));
+      } else {
+        const ul = el("ul");
+        for (const g of DATA.logical_dup_groups) {
+          const li = el("li");
+          li.appendChild(el("div", { class: "mono", text: `${g.message_id}` }));
+          const desc = g.items.map(i => `${i.ref} (${fmtBytes(i.size_bytes)}, ${i.rel_path || "—"}, sha ${i.sha256 ? i.sha256.slice(0, 8) : "—"})`).join(" vs ");
+          li.appendChild(el("div", { class: "small", text: `Hilo: ${g.thread_key || "—"} — ${desc}` }));
+          ul.appendChild(li);
+        }
+        logCard.appendChild(ul);
+      }
+      box.appendChild(logCard);
+
+      // 4. Avisos de parseo e inicio_mbox_from
+      const warned = RECORDS.filter(r => r.parse_warnings.length > 0 || r.inicio_mbox_from);
+      const warnCard = el("div", { class: "anom-box" + (warned.length > 0 ? " warn" : "") });
+      warnCard.appendChild(el("h3", { text: `Avisos de parseo / inicio mbox From (${warned.length})` }));
+      if (warned.length === 0) {
+        warnCard.appendChild(el("div", { class: "small", text: "Ningún archivo presenta avisos de parseo ni cabecera inicial tipo mbox From." }));
+      } else {
+        const ul = el("ul");
+        for (const r of warned) {
+          const notes = [];
+          if (r.inicio_mbox_from) notes.push("inicio_mbox_from" + (r.inicio_mbox_note ? `: ${r.inicio_mbox_note}` : ""));
+          for (const w of r.parse_warnings) notes.push(w);
+          ul.appendChild(el("li", { text: `${r.ref} (${r.rel_path || "—"}): ${notes.join(" | ")}` }));
+        }
+        warnCard.appendChild(ul);
+      }
+      box.appendChild(warnCard);
+    }
+
+    function matchesSearch(r, q) {
+      if (!q) return true;
+      const attText = r.adjuntos.map(a => `${a.filename} ${a.content_type} ${a.sha256}`).join(" ");
+      const haystack = [
+        r.ref, r.sha256, r.rel_path, r.tipo_sugerido, r.fecha_utc,
+        r.remitente, r.destinatario, r.cc, r.bcc, r.sender, r.reply_to, r.asunto,
+        r.documental?.headers.map(h => h.normalized).join(" "),
+        r.documental?.parts.map(p => [p.filename,p.content_id,p.sha256,p.kind].join(" ")).join(" "),
+        r.message_id, r.thread_key, r.in_reply_to, r.references.join(" "),
+        r.dkim_dominios.join(" "), r.spf_raw, r.auth_results_raw,
+        r.parse_warnings.join(" "), attText
+      ].join(" ").toLowerCase();
+      return haystack.includes(q);
+    }
+
+    function getFiltered() {
+      const q = qInput.value.trim().toLowerCase();
+      const tipo = tipoFilter.value;
+      const flag = flagFilter.value;
+      return RECORDS.filter(r => {
+        if (tipo !== "ALL" && r.tipo_sugerido !== tipo) return false;
+        if (flag === "DUP_SHA" && r.dup_sha_peers.length === 0) return false;
+        if (flag === "DUP_MSGID" && r.dup_msgid_peers.length === 0) return false;
+        if (flag === "AUTH" && !r.has_auth) return false;
+        if (flag === "ATTACH" && r.adjuntos.length === 0) return false;
+        if (flag === "SMIME" && !r.has_smime) return false;
+        if (flag === "WARN" && !(r.parse_warnings.length > 0 || r.inicio_mbox_from)) return false;
+        return matchesSearch(r, q);
+      });
+    }
+
+    function appendTags(parent, r) {
+      if (r.dup_sha_peers.length > 0) parent.appendChild(el("span", { class: "tag dup", text: `DUP SHA (${r.dup_sha_peers.join(", ")})` }));
+      if (r.dup_msgid_peers.length > 0) parent.appendChild(el("span", { class: "tag logical", text: `DUP MSG-ID (${r.dup_msgid_peers.join(", ")})` }));
+      if (r.inicio_mbox_from) parent.appendChild(el("span", { class: "tag warn", text: "MBOX FROM" }));
+      if (r.parse_warnings.length > 0) parent.appendChild(el("span", { class: "tag warn", text: `AVISO (${r.parse_warnings.length})` }));
+      if (r.adjuntos.length > 0) parent.appendChild(el("span", { class: "tag", text: `Adj: ${r.adjuntos.length}` }));
+      if (r.has_smime) parent.appendChild(el("span", { class: "tag smime", text: "S/MIME" }));
+    }
+
+    function kvItem(label, val, mono = false, withCopy = false) {
+      const wrap = el("div");
+      wrap.appendChild(el("span", { class: "k", text: label }));
+      const row = el("div");
+      row.appendChild(el("span", { class: mono ? "mono" : "", text: val || "—" }));
+      if (withCopy && val) {
+        const btn = el("button", { class: "btn", type: "button", text: "Copiar" });
+        btn.style.marginLeft = "6px";
+        btn.addEventListener("click", () => copyText(val, btn));
+        row.appendChild(btn);
+      }
+      wrap.appendChild(row);
+      return wrap;
+    }
+
+    
+    function appendDocument(td, r) {
+      function section(title) {
+        const panel = el("details");
+        panel.appendChild(el("summary", {text: title}));
+        td.appendChild(panel);
+        return panel;
+      }
+      function line(parent, label, value) {
+        parent.appendChild(el("strong", {text: label}));
+        parent.appendChild(el("pre", {text: String(value ?? "—") || "—"}));
+      }
+      const rel = r.relations;
+      const links = section("Relaciones declaradas y agrupación inferida");
+      line(links, "Criterio de clasificación", rel.basis);
+      line(links, "Grupo inferido", rel.thread);
+      line(links, "Copias idénticas", rel.exact_copies.join(", "));
+      line(links, "Mismo Message-ID con otro contenido", rel.same_id_other_content.join(", "));
+      for (const x of rel.links)
+        line(links, x.header + " · " + x.status, [x.token, ...x.targets].join(" · "));
+      if (rel.cycle || rel.ambiguous)
+        line(links, "Revisión", [rel.cycle && "Ciclo", rel.ambiguous && "Ambigüedad"].filter(Boolean).join(" · "));
+      const d = r.documental;
+      if (!d) {
+        line(td, "Perfil histórico", "Cobertura limitada a los campos preservados en v1.");
+        if (r.legacy_parts.length) line(section("Partes históricas"), "Inventario v1", JSON.stringify(r.legacy_parts, null, 2));
+        return;
+      }
+      const date = d.date;
+      line(td, "Date · " + date.status + " · Literal | Interpretada | Zona | Desplazamiento | UTC", [date.literal, date.interpreted, date.zone, date.offset, date.utc].map(x => x || "—").join("  |  "));
+      const headers = section("Cabeceras en orden de origen (" + d.headers.length + ")");
+      for (const h of d.headers) {
+        line(headers, h.position + " · " + h.name + " · Literal", h.literal);
+        line(headers, "Interpretado", h.interpreted);
+        line(headers, "Normalizado", h.normalized);
+        if (h.addresses) line(headers, "Direcciones", h.addresses.map(a => [a.display, a.address, a.normalized].join(" · ")).join("\n"));
+        if (h.date) line(headers, "Fecha derivada", [h.date.status,h.date.interpreted,h.date.offset,h.date.utc].join(" · "));
+        if (h.defects.length) line(headers, "Incidencias", h.defects.join(", "));
+      }
+      const mime = section("Estructura MIME (" + d.parts.length + ") · Extracción " + d.status);
+      for (const p of d.parts) {
+        line(mime, [p.path, p.kind, p.filename, p.content_type].filter(Boolean).join(" · "),
+             ["Disposición " + (p.disposition || "—"), "Content-ID " + (p.content_id || "—"),
+              "Transferencia " + (p.transfer || "—"), "Charset " + (p.charset || "—"), p.smime_type,
+              p.size_bytes == null ? "" : p.size_bytes + " bytes",
+              p.sha256 && "SHA-256 " + p.sha256, ...p.issues].filter(Boolean).join("\n"));
+      }
+    }
+
+    function buildDetailCell(r, colspan) {
+      const td = el("td", { colspan: String(colspan) });
+      td.appendChild(el("strong", { text: `Detalle completo — ${r.ref} (${r.rel_path || "sin ruta"})` }));
+
+      const grid = el("div", { class: "detail-grid" });
+      grid.style.marginTop = "8px";
+      grid.appendChild(kvItem("SHA-256 EML", r.sha256, true, true));
+      grid.appendChild(kvItem("Tamaño", fmtBytes(r.size_bytes), true));
+      grid.appendChild(kvItem("Ruta relativa", r.rel_path, true));
+      grid.appendChild(kvItem("Tipo sugerido", r.tipo_sugerido));
+      grid.appendChild(kvItem("Fecha (UTC)", r.fecha_utc, true));
+      grid.appendChild(kvItem("Remitente (From)", r.remitente));
+      grid.appendChild(kvItem("Destinatario (To)", r.destinatario));
+      grid.appendChild(kvItem("CC", r.cc));
+      grid.appendChild(kvItem("Bcc", r.bcc));
+      grid.appendChild(kvItem("Sender", r.sender));
+      grid.appendChild(kvItem("Reply-To", r.reply_to));
+      grid.appendChild(kvItem("Asunto (Subject)", r.asunto));
+      grid.appendChild(kvItem("Message-ID", r.message_id, true));
+      grid.appendChild(kvItem("Thread key", r.thread_key, true));
+      grid.appendChild(kvItem("In-Reply-To", r.in_reply_to, true));
+      grid.appendChild(kvItem("References", r.references.join(" "), true));
+      grid.appendChild(kvItem("inicio_mbox_from", r.inicio_mbox_note, true));
+      grid.appendChild(kvItem("Saltos Received", r.received_count !== null ? String(r.received_count) : "—", true));
+      grid.appendChild(kvItem("Dominios DKIM", r.dkim_dominios.join(", "), true));
+      td.appendChild(grid);
+      appendDocument(td, r);
+
+      if (r.spf_raw) {
+        td.appendChild(el("div", { class: "small", text: "SPF (spf_raw):" }));
+        td.appendChild(el("pre", { text: r.spf_raw }));
+      }
+      if (r.auth_results_raw) {
+        td.appendChild(el("div", { class: "small", text: "Authentication-Results (auth_results_raw):" }));
+        td.appendChild(el("pre", { text: r.auth_results_raw }));
+      }
+
+      if (r.adjuntos.length > 0) {
+        td.appendChild(el("h3", { text: `Adjuntos (${r.adjuntos.length})` }));
+        const at = el("table");
+        const thead = el("thead");
+        thead.appendChild(el("tr", {}, [
+          el("th", { text: "Nombre" }),
+          el("th", { text: "MIME / Content-Type" }),
+          el("th", { text: "Tamaño" }),
+          el("th", { text: "SHA-256" }),
+        ]));
+        at.appendChild(thead);
+        const ab = el("tbody");
+        for (const a of r.adjuntos) {
+          const shaTd = el("td");
+          shaTd.appendChild(el("span", { class: "mono", text: a.sha256 || "—" }));
+          if (a.sha256) {
+            const cbtn = el("button", { class: "btn", type: "button", text: "Copiar" });
+            cbtn.style.marginLeft = "6px";
+            cbtn.addEventListener("click", () => copyText(a.sha256, cbtn));
+            shaTd.appendChild(cbtn);
+          }
+          ab.appendChild(el("tr", {}, [
+            el("td", { text: a.filename }),
+            el("td", { class: "mono", text: a.content_type || "—" }),
+            el("td", { class: "mono", text: fmtBytes(a.size_bytes) }),
+            shaTd,
+          ]));
+        }
+        at.appendChild(ab);
+        td.appendChild(at);
+      }
+
+      if (r.parse_warnings.length > 0) {
+        td.appendChild(el("h3", { text: "Avisos de parseo" }));
+        const ul = el("ul");
+        for (const w of r.parse_warnings) ul.appendChild(el("li", { class: "mono", text: w }));
+        td.appendChild(ul);
+      }
+
+      if (r.extra_fields && Object.keys(r.extra_fields).length > 0) {
+        const det = el("details");
+        det.style.marginTop = "10px";
+        det.appendChild(el("summary", { class: "small", text: `Campos de compatibilidad v1 (${Object.keys(r.extra_fields).length})` }));
+        det.appendChild(el("pre", { text: JSON.stringify(r.extra_fields, null, 2) }));
+        td.appendChild(det);
+      }
+
+      return td;
+    }
+
+    function renderTable(filtered) {
+      tbody.textContent = "";
+      if (filtered.length === 0) {
+        const tr = el("tr");
+        tr.appendChild(el("td", { colspan: "8", class: "small", text: "Ningún registro coincide con el filtro actual." }));
+        tbody.appendChild(tr);
+        return;
+      }
+
+      for (const r of filtered) {
+        const tr = el("tr");
+        const refTd = el("td");
+        refTd.appendChild(el("div", { class: "mono", text: r.ref }));
+        refTd.appendChild(el("div", { class: "small mono", title: r.sha256, text: r.sha256 ? r.sha256.slice(0, 10) + "…" : "—" }));
+        tr.appendChild(refTd);
+
+        tr.appendChild(el("td", { class: "mono", text: r.fecha_utc || "—" }));
+
+        const tipoTd = el("td");
+        const tipoClass = ["RESPUESTA_DECLARADA","POSIBLE_RESPUESTA"].includes(r.tipo_sugerido) ? "tag reply" : "tag";
+        tipoTd.appendChild(el("span", { class: tipoClass, text: r.tipo_sugerido }));
+        tr.appendChild(tipoTd);
+
+        const addrTd = el("td");
+        addrTd.appendChild(el("div", {}, [el("strong", { text: "De: " }), document.createTextNode(r.remitente || "—")]));
+        addrTd.appendChild(el("div", {}, [el("strong", { text: "Para: " }), document.createTextNode(r.destinatario || "—")]));
+        if (r.cc) addrTd.appendChild(el("div", { class: "small", text: "CC: " + r.cc }));
+        if (r.bcc) addrTd.appendChild(el("div", { class: "small", text: "Bcc · " + r.bcc }));
+        tr.appendChild(addrTd);
+
+        const subjTd = el("td");
+        subjTd.appendChild(el("div", { text: r.asunto || "(sin asunto)" }));
+        const tagsWrap = el("div");
+        appendTags(tagsWrap, r);
+        if (tagsWrap.childNodes.length > 0) subjTd.appendChild(tagsWrap);
+        tr.appendChild(subjTd);
+
+        const authTd = el("td");
+        const parts = [];
+        if (r.received_count !== null) parts.push(`Received: ${r.received_count}`);
+        if (r.dkim_dominios.length > 0) parts.push(`DKIM: ${r.dkim_dominios.join(", ")}`);
+        if (r.spf_raw) parts.push("SPF: sí");
+        if (r.auth_results_raw) parts.push("Auth-Results: sí");
+        authTd.appendChild(el("div", { class: "small mono", text: parts.join(" · ") || "—" }));
+        tr.appendChild(authTd);
+
+        const pathTd = el("td");
+        pathTd.appendChild(el("div", { class: "mono", text: r.rel_path || "—" }));
+        if (r.size_bytes !== null) pathTd.appendChild(el("div", { class: "small mono", text: fmtBytes(r.size_bytes) }));
+        tr.appendChild(pathTd);
+
+        const btnTd = el("td");
+        const isOpen = expanded.has(r.index);
+        const btn = el("button", { class: "btn", type: "button", text: isOpen ? "Ocultar" : "Ver" });
+        btn.addEventListener("click", () => {
+          if (expanded.has(r.index)) expanded.delete(r.index);
+          else expanded.add(r.index);
+          render();
+        });
+        btnTd.appendChild(btn);
+        tr.appendChild(btnTd);
+
+        tbody.appendChild(tr);
+
+        if (isOpen) {
+          const dtr = el("tr", { class: "detail-row" });
+          dtr.appendChild(buildDetailCell(r, 8));
+          tbody.appendChild(dtr);
+        }
+      }
+    }
+
+    function renderThreads(filtered) {
+      threadsView.textContent = "";
+      if (filtered.length === 0) {
+        threadsView.appendChild(el("div", { class: "small", text: "Ningún hilo coincide con el filtro actual." }));
+        return;
+      }
+
+      const groups = new Map();
+      for (const r of filtered) {
+        const key = r.thread_key || (r.message_id_norm ? `msgid:${r.message_id_norm}` : `sin-hilo:${r.ref}`);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(r);
+      }
+
+      const ordered = Array.from(groups.entries()).sort((a, b) => {
+        if (b[1].length !== a[1].length) return b[1].length - a[1].length;
+        const da = a[1].map(x => x.fecha_utc).sort().slice(-1)[0] || "";
+        const db = b[1].map(x => x.fecha_utc).sort().slice(-1)[0] || "";
+        return db.localeCompare(da);
+      });
+
+      for (const [key, items] of ordered) {
+        items.sort((x, y) => (x.fecha_utc || "").localeCompare(y.fecha_utc || "") || x.ref.localeCompare(y.ref));
+        const card = el("div", { class: "thread-card" });
+        const head = el("div", { class: "thread-head" });
+        const left = el("div");
+        left.appendChild(el("strong", { text: items[0].asunto || "(sin asunto)" }));
+        left.appendChild(el("div", { class: "small mono", text: `thread_key: ${key}` }));
+        const right = el("div", { class: "badges" });
+        right.appendChild(el("span", { class: "badge neutral", text: `${items.length} mensaje(s)` }));
+        if (items.some(x => ["RESPUESTA_DECLARADA","POSIBLE_RESPUESTA"].includes(x.tipo_sugerido))) {
+          right.appendChild(el("span", { class: "badge ok", text: "Con respuesta" }));
+        }
+        head.appendChild(left);
+        head.appendChild(right);
+        card.appendChild(head);
+
+        for (const r of items) {
+          const isReply = ["RESPUESTA_DECLARADA","POSIBLE_RESPUESTA"].includes(r.tipo_sugerido);
+          const msg = el("div", { class: "thread-msg" + (isReply ? " is-reply" : "") });
+          const top = el("div");
+          top.appendChild(el("span", { class: "mono", text: r.ref }));
+          top.appendChild(document.createTextNode(" · "));
+          top.appendChild(el("span", { class: "mono small", text: r.fecha_utc || "sin fecha" }));
+          top.appendChild(document.createTextNode(" · "));
+          top.appendChild(el("span", { class: isReply ? "tag reply" : "tag", text: r.tipo_sugerido }));
+          top.appendChild(document.createTextNode(" · "));
+          top.appendChild(el("span", { class: "small mono", text: r.rel_path || "—" }));
+          msg.appendChild(top);
+
+          const addr = el("div", { class: "small" });
+          addr.textContent = `De: ${r.remitente || "—"}  →  Para: ${r.destinatario || "—"}${r.cc ? "  |  CC: " + r.cc : ""}`;
+          msg.appendChild(addr);
+
+          if (r.in_reply_to || r.references.length > 0) {
+            const refs = el("div", { class: "small mono" });
+            refs.textContent = `${r.in_reply_to ? "In-Reply-To: " + r.in_reply_to + "  " : ""}${r.references.length > 0 ? "References: " + r.references.length + " ref(s)" : ""}`;
+            msg.appendChild(refs);
+          }
+
+          const tags = el("div");
+          appendTags(tags, r);
+          if (tags.childNodes.length > 0) msg.appendChild(tags);
+          card.appendChild(msg);
+        }
+
+        threadsView.appendChild(card);
+      }
+    }
+
+    function render() {
+      const filtered = getFiltered();
+      if (activeView === "table") {
+        rowCount.textContent = `${filtered.length} de ${RECORDS.length} EML`;
+        renderTable(filtered);
+      } else {
+        const threadSet = new Set(
+          filtered.map(r => r.thread_key || (r.message_id_norm ? `msgid:${r.message_id_norm}` : `sin-hilo:${r.ref}`))
+        );
+        rowCount.textContent = `${threadSet.size} hilos (${filtered.length} EML)`;
+        renderThreads(filtered);
+      }
+    }
+
+    qInput.addEventListener("input", render);
+    tipoFilter.addEventListener("change", render);
+    flagFilter.addEventListener("change", render);
+    renderAnomalies();
+    render();
+  </script>
+</body>
+</html>
