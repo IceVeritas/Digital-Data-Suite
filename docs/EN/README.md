@@ -1,4 +1,4 @@
-# GigaVeritas Digital Data Suite
+# Digital Data Suite
 ## Documentation — English
 
 Welcome to the English documentation of **GigaVeritas Digital Data Suite**.
@@ -69,5 +69,5 @@ For the overall architecture, governance principles, component inventory and dev
 
 ---
 
-*GigaVeritas Digital Data Suite — Documentation*  
+*Digital Data Suite — Documentation*  
 *GigaVeritas / IceVeritas Ecosystem*
