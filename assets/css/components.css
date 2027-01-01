@@ -1702,24 +1702,48 @@ body.cassandra-page {
     white-space: nowrap;
   }
 
-  .iv-common-header > a.iv-cassandra {
+  .iv-common-header > a.iv-cassandra,
+  .iv-main-nav .navbar-nav .nav-link {
     display: block;
     padding: .5rem .85rem;
     border: 1px solid #70829f;
     border-radius: .3rem;
   }
 
-  .iv-cassandra small {
+  .iv-cassandra small,
+  .iv-main-nav .nav-link small {
     display: block;
     font-size: .875rem;
     font-weight: 400;
   }
 
-  .iv-common-header :is(.iv-home-link, .iv-languages a, .iv-cassandra):hover {
+  .iv-common-header :is(.iv-home-link, .iv-languages a, .iv-cassandra):hover,
+  .iv-main-nav .nav-link:hover {
     text-decoration: underline;
     text-underline-offset: .2em;
   }
 
+  /* Menú principal de la portada. */
+  .iv-main-nav.navbar-dark {
+    --bs-navbar-color: var(--iv-text);
+    --bs-navbar-hover-color: var(--iv-text);
+  }
+
+  .iv-main-nav .nav-link {
+    font-size: var(--iv-font-base);
+    font-weight: var(--iv-font-weight-semibold);
+    line-height: 1.45;
+  }
+
+  .iv-main-nav .navbar-toggler {
+    min-block-size: 44px;
+  }
+
+  .iv-main-nav :is(.nav-link, .navbar-toggler):focus {
+    box-shadow: none;
+  }
+
+  .iv-main-nav .navbar-toggler:focus-visible,
   .iv-common-header a:focus-visible,
   .iv-home .iv-site-header a:focus-visible,
   .iv-home .iv-site-footer a:focus-visible {
