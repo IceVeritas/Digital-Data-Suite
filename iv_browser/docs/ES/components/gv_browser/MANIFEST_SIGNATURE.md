@@ -13,7 +13,7 @@ No se asignan huellas retroactivas. Los metadatos v1 legibles se indican como `N
 
 ## Precedencia y código de salida
 
-| Estado de artefactos | Criterio | Código de `verify` |
+| Estado de archivos | Criterio | Código de `verify` |
 |---|---|---|
 | `INTEGRITY_INVALID` | Estructura o esquema inválido, huella ausente o mal formada, ruta insegura o ambigua, o discrepancia comprobada | 2 |
 | `INTEGRITY_INCOMPLETE` | Sin invalidez comprobada, pero con cobertura limitada v1, archivos ausentes o lectura inestable | 2 |
@@ -36,7 +36,7 @@ giga verify browser-manifest --manifest "$record/manifest.json" --trust-roots "$
 
 La contraseña se busca en `--p12-pass-file`, después en `GIGA_MANIFEST_P12_PASSWORD` y finalmente en la terminal. El archivo debe ser regular, sin enlace simbólico ni permisos para grupo u otros, por ejemplo 0600. Evita exponer contraseñas en argumentos o variables compartidas.
 
-La firma CMS/PKCS#7 separada en DER protege los bytes exactos del manifiesto, incluidos espacios y saltos de línea. El firmador comprueba estructura y certificado, sin recalcular las huellas de los artefactos. Requiere RSA de al menos 2048 bits, certificado vigente y usos compatibles. Usa SHA-256 y PKCS#1 v1.5. Si existe una firma compatible puede devolver `ALREADY_SIGNED`. No sobrescribe una firma distinta. Conserva cada versión del manifiesto con su firma. Usa `--signature` para indicar otro archivo.
+La firma CMS/PKCS#7 separada en DER protege los bytes exactos del manifiesto, incluidos espacios y saltos de línea. El firmador comprueba estructura y certificado, sin recalcular las huellas de los archivos. Requiere RSA de al menos 2048 bits, certificado vigente y usos compatibles. Usa SHA-256 y PKCS#1 v1.5. Si existe una firma compatible puede devolver `ALREADY_SIGNED`. No sobrescribe una firma distinta. Conserva cada versión del manifiesto con su firma. Usa `--signature` para indicar otro archivo.
 
 ## Leer el informe
 

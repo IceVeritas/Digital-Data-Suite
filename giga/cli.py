@@ -25,7 +25,7 @@ Usage: giga --version
   browser                     Adquisición con Chromium y X11
   sign browser-manifest       Firma CMS separada sobre los bytes del manifiesto
   inspect browser-manifest    Inspección del firmante o del certificado PKCS#12
-  verify browser-manifest     Verificación de firma y artefactos (v1 limitada, v2 completa si coinciden)
+  verify browser-manifest     Verificación de firma y archivos (v1 limitada, v2 completa si coinciden)
   status                      Comprobación local de rutas e intérprete
 
 Añade --help al comando completo para consultar sus opciones.

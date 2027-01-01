@@ -118,7 +118,7 @@ def _pick_valid_sha256(obj: dict[str, Any]) -> str | None:
 
 
 def _collect_record_items(rec: dict[str, Any]) -> list[dict[str, Any]]:
-    """Obtiene la lista normalizada de artefactos de un registro en manifest/2.0."""
+    """Obtiene la lista normalizada de archivos de un registro en manifest/2.0."""
     collected: list[dict[str, Any]] = []
 
     # 1. Revisar rec["evidences"] (puede ser list o dict en manifest/2.0)
@@ -479,10 +479,10 @@ def _source_artifact_path(manifest_data: dict[str, Any], manifest_path: Path, it
     if not raw_path:
         raw_path = item.get("filename") if manifest_data.get("schema") in RECORD_SCHEMAS else item.get("relative_path")
     if not isinstance(raw_path, str) or not raw_path or "\\" in raw_path:
-        raise ValueError("La entrada Merkle no declara una ruta de artefacto verificable.")
+        raise ValueError("La entrada Merkle no declara una ruta de archivo verificable.")
     relative = PurePosixPath(raw_path)
     if relative.is_absolute() or any(part in {"", ".", ".."} for part in raw_path.split("/")):
-        raise ValueError("La ruta del artefacto Merkle escapa del expediente.")
+        raise ValueError("La ruta del archivo Merkle escapa del expediente.")
     root = manifest_path.parent
     if manifest_data.get("schema") not in RECORD_SCHEMAS:
         source_html = (manifest_data.get("inputs") or {}).get("source_html")
@@ -582,7 +582,7 @@ def verify_merkle_bundle(
             )
 
         if sorted(map(leaf_identity, source_leaves)) != sorted(map(leaf_identity, bundle_leaves)):
-            raise ValueError("Las hojas de artefactos del bundle no corresponden al manifiesto fuente.")
+            raise ValueError("Las hojas de archivos del bundle no corresponden al manifiesto fuente.")
         if source_data.get("application") == "GigaVeritas Ingesta":
             _check_legacy_ingesta(source_data, source_manifest_path, source_leaves, originals_root)
         else:
@@ -618,13 +618,13 @@ def main(argv: list[str] | None = None) -> int:
         help="No incluir el hash del propio archivo manifest_*.json como hoja",
     )
 
-    ver_p = subparsers.add_parser("verify", help="Verifica inclusion Merkle y, opcionalmente, los artefactos fuente")
+    ver_p = subparsers.add_parser("verify", help="Verifica inclusion Merkle y, opcionalmente, los archivos fuente")
     ver_p.add_argument("--bundle", type=Path, required=True, help="Ruta al archivo merkle_tree_*.json")
     ver_p.add_argument("--originals-root", type=Path, help="Raíz explícita de originales para Ingesta histórica")
     ver_p.add_argument("--record-id", default=None, help="Filtrar verificación por un record_id concreto")
     ver_p.add_argument(
         "--source-manifest", type=Path, default=None,
-        help="Manifiesto fuente para volver a verificar los artefactos que comprometió el árbol.",
+        help="Manifiesto fuente para volver a verificar los archivos que comprometió el árbol.",
     )
 
     args = parser.parse_args(argv)

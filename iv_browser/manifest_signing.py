@@ -953,7 +953,7 @@ def build_parser() -> argparse.ArgumentParser:
     sign.add_argument("--p12-pass-file", default=None, help="Archivo de contraseña protegido (sin pasar la contraseña en argv).")
     sign.add_argument("--signature", default=None, help="Ruta .p7s; por defecto, manifest.json.p7s junto al manifiesto.")
 
-    verify = sub.add_parser("verify", help="Verifica CMS y artefactos v1/v2. La cobertura de v1 siempre es limitada.")
+    verify = sub.add_parser("verify", help="Verifica CMS y archivos v1/v2. La cobertura de v1 siempre es limitada.")
     verify.add_argument("--manifest", required=True, help="Ruta al manifest.json recibido.")
     verify.add_argument("--signature", default=None, help="Ruta .p7s (por defecto, manifest.json.p7s).")
     verify.add_argument("--trust-roots", default=None, help="Bundle PEM de raíces de confianza; no se consulta la red.")
@@ -961,7 +961,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     modes = verify.add_mutually_exclusive_group()
     modes.add_argument("--policy", type=Path, help="Perfil JSON estricto local y explícito.")
-    modes.add_argument("--integrity-json", action="store_true", help="Solo integridad de artefactos.")
+    modes.add_argument("--integrity-json", action="store_true", help="Solo integridad de archivos.")
 
     inspect = sub.add_parser("inspect", help="Inspecciona certificado o identidad CMS sin firmar.")
     choice = inspect.add_mutually_exclusive_group(required=True)

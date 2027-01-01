@@ -37,7 +37,7 @@ Los resultados Bitcoin corresponden a la comprobación operativa posterior del p
 | Correspondencia con Ingesta | 43 originales y 18 derivados coinciden en tamaño, SHA-256 y contenido binario. Los 16 bloqueos de adquisición son archivos auxiliares. |
 | Inventario portátil | 72 archivos verificados, incluidos 9 PNG sellados y los 2 registros de ejecución. Los PNG sellados se comprueban por separado de los originales. |
 | Custodia | 140 eventos encadenados, 70 `PREPARED` y 70 `VERIFIED`. Secuencia, enlace previo y huella de cada evento comprobados. |
-| Merkle | Raíz reconstruida con los 72 artefactos y el manifiesto de cierre. Las 73 pruebas de inclusión son válidas. |
+| Merkle | Raíz reconstruida con los 72 archivos y el manifiesto de cierre. Las 73 pruebas de inclusión son válidas. |
 | RFC 3161 | La impronta del token coincide con el SHA-256 del manifiesto. El alcance es `IMPRINT_ONLY`. No se validó la confianza de la TSA. |
 | OpenTimestamps | El compromiso del recibo actualizado coincide con el SHA-256 del JSON del árbol. Se identificaron cuatro atestaciones Bitcoin y cuatro ramas pendientes de calendario. |
 | Bitcoin Core | No se realizó una nueva consulta al nodo durante la preparación del paquete. |

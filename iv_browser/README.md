@@ -33,7 +33,7 @@ This document defines the standalone boundary of the `iv_browser/` component. Se
 
 ## Español
 
-**IV Browser 1.4.0 Beta 3** permite adquirir contenido web en Linux X11, conservar PNG, MHTML, JSON y TXT con huellas SHA-256 en v2 y generar derivados PDF independientes. La firma del manifiesto es opcional. **IV Browser 1.4.0 Beta 3** permite adquirir contenido web en Linux X11, conservar PNG, MHTML, JSON y TXT con huellas SHA-256 en v2 y generar derivados PDF independientes. La firma del manifiesto es opcional. Beta 3 ha pasado pruebas reales con artefactos verificables (incluyendo tokens de sellado temporal RFC 3161 `.tsr` y manifiestos JSON de Merkle); la validación automatizada y multiplataforma sigue en curso.
+**IV Browser 1.4.0 Beta 3** permite adquirir contenido web en Linux X11, conservar PNG, MHTML, JSON y TXT con huellas SHA-256 en v2 y generar derivados PDF independientes. La firma del manifiesto es opcional. **IV Browser 1.4.0 Beta 3** permite adquirir contenido web en Linux X11, conservar PNG, MHTML, JSON y TXT con huellas SHA-256 en v2 y generar derivados PDF independientes. La firma del manifiesto es opcional. Beta 3 ha pasado pruebas reales con archivos verificables (incluyendo tokens de sellado temporal RFC 3161 `.tsr` y manifiestos JSON de Merkle); la validación automatizada y multiplataforma sigue en curso.
 
 [Ingesta y verificación autónoma](../docs/ES/components/gv_browser/INGESTA.md) se ejecutan por separado. Conserva la carpeta completa de cada ejecución.
 

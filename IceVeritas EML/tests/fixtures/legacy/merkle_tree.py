@@ -111,7 +111,7 @@ def _pick_valid_sha256(obj: dict[str, Any]) -> str | None:
 
 
 def _collect_record_items(rec: dict[str, Any]) -> list[dict[str, Any]]:
-    """Obtiene la lista normalizada de artefactos de un registro en manifest/2.0."""
+    """Obtiene la lista normalizada de archivos de un registro en manifest/2.0."""
     collected: list[dict[str, Any]] = []
 
     # 1. Revisar rec["evidences"] (puede ser list o dict en manifest/2.0)

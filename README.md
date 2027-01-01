@@ -58,7 +58,7 @@ See [`manifest.md`](./manifest.md) for the project architecture, component descr
 
 **Un ecosistema modular y multiplataforma para la adquisición, preservación, procesamiento, verificación y documentación de datos digitales.**
 
-GigaVeritas Digital Data Suite reúne herramientas independientes y componentes especializados bajo un marco arquitectónico común. Su objetivo es proporcionar flujos de trabajo estructurados y trazables, preservando la distinción entre los datos originales, los artefactos derivados y los registros de verificación.
+GigaVeritas Digital Data Suite reúne herramientas independientes y componentes especializados bajo un marco arquitectónico común. Su objetivo es proporcionar flujos de trabajo estructurados y trazables, preservando la distinción entre los datos originales, los archivos derivados y los registros de verificación.
 
 ### Componentes principales
 

@@ -43,7 +43,7 @@ El resultado iceveritas.validation.v1 separa integrity, portable o manifest, rec
 
 | Modo o decisión | Código | Interpretación |
 |---|---:|---|
-| --integrity-json · INTEGRITY_ONLY | 0 | Control estructural y binario. Consulte portable.records para firmas ausentes. En manifiestos aislados se evalúan los artefactos. |
+| --integrity-json · INTEGRITY_ONLY | 0 | Control estructural y binario. Consulte portable.records para firmas ausentes. En manifiestos aislados se evalúan los archivos. |
 | --policy · STRICT_ACCEPTED | 0 | Aceptación solo para el perfil autorizado. Compruebe además require_timestamp y la huella del perfil. |
 | --policy · INTEROP_ACCEPTED | 0 | Aceptado con el perfil TSA interop-v1. |
 | INVALID | 2 | Inconsistencia detectada, por ejemplo CMS_CONTENT_MISMATCH o REVOKED. |

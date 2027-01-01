@@ -38,7 +38,7 @@ Descripción:
         - Acta descriptiva TXT.
         - Manifiesto individual manifest.json.
 
-    Calcula huellas criptográficas SHA-256 de los artefactos PNG, MHTML, JSON y TXT en v2.
+    Calcula huellas criptográficas SHA-256 de los archivos PNG, MHTML, JSON y TXT en v2.
     Incorpora registro cronológico de eventos mediante JSONL, con marcas
     temporales UTC, escritura exclusiva de archivos y actualización
     atómica del manifiesto.
@@ -55,7 +55,7 @@ Alcance y limitaciones metodológicas:
     procedencia original del contenido adquirido.
 
     Las huellas SHA-256 permiten comprobar la integridad binaria de los
-    artefactos respecto de sus valores registrados. No demuestran por sí
+    archivos respecto de sus valores registrados. No demuestran por sí
     mismas la veracidad del contenido, la autenticidad de su origen ni
     la exactitud independiente del momento de adquisición.
 
@@ -1256,7 +1256,7 @@ def _publish_capture(record_folder, record_id, capture_id, snapshot, capture_typ
                      dns_intelligence, operator_note, png_bytes, png_sha256, mhtml_bytes, mhtml_sha256):
     if capture_type not in {"area", "full_page", "window", "screen_area"}:
         raise ValueError("UNSUPPORTED_CAPTURE_TYPE")
-    # 3. Nombres únicos de los artefactos.
+    # 3. Nombres únicos de los archivos.
     png_suffix = {
         "area": "area",
         "full_page": "full",

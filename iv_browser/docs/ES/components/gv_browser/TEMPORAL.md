@@ -21,7 +21,7 @@ Sustituye SHA256 por la huella de binding.json conservada por un canal independi
 | bitcoin | Todas las ramas comprobadas frente a Bitcoin Core local. |
 | both | Predeterminado. Exige rfc3161 y bitcoin. |
 
-El JSON iceveritas.temporal.v1 enumera por separado los controles. Un código 0 se limita al criterio elegido. El 1 señala un error de operación, el 2 invalidez o incumplimiento, el 3 información insuficiente y el 4 verificación parcial. Una contradicción en los artefactos aportados impide la aceptación. Sin política solo se puede comprobar la impronta de un token presente. Sin nodo, NOT_CHECKED o PENDING impiden confirmar Bitcoin. No se usa un informe guardado como acreditación actual. Solo tras autorización añade --core para consultar por bitcoin-cli las cabeceras de Mainnet mediante RPC local de lectura. No se contactan calendarios desde el verificador.
+El JSON iceveritas.temporal.v1 enumera por separado los controles. Un código 0 se limita al criterio elegido. El 1 señala un error de operación, el 2 invalidez o incumplimiento, el 3 información insuficiente y el 4 verificación parcial. Una contradicción en los archivos aportados impide la aceptación. Sin política solo se puede comprobar la impronta de un token presente. Sin nodo, NOT_CHECKED o PENDING impiden confirmar Bitcoin. No se usa un informe guardado como acreditación actual. Solo tras autorización añade --core para consultar por bitcoin-cli las cabeceras de Mainnet mediante RPC local de lectura. No se contactan calendarios desde el verificador.
 
 ## Conservación
 

@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream:examples/peti-29-12-2026/EU-PETI-0007-CAP-0001_Visor_Meta.html
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
 <head>
@@ -2037,3 +2038,2016 @@
   </script>
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visor documental — EU-PETI-0003-CAP-0001.meta.json</title>
+  <style>
+    :root {
+      --bg: #08131f;
+      --bg-alt: #0d1d2f;
+      --surface: #12263d;
+      --surface-2: #17304d;
+      --border: #254567;
+      --border-soft: #1d3855;
+      --text: #e6f1ff;
+      --text-muted: #9eb4cc;
+      --text-dim: #738da8;
+      --accent: #00d4ff;
+      --accent-soft: rgba(0, 212, 255, 0.14);
+      --ok: #2dd4bf;
+      --ok-soft: rgba(45, 212, 191, 0.14);
+      --warn: #f5a623;
+      --warn-soft: rgba(245, 166, 35, 0.13);
+      --warn-border: rgba(245, 166, 35, 0.45);
+      --muted-badge: #94a3b8;
+      --muted-soft: rgba(148, 163, 184, 0.14);
+      --code-bg: #07101a;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f6fa;
+      --bg-alt: #e8eef5;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f1f33;
+      --text-muted: #3b5068;
+      --text-dim: #5e748d;
+      --accent: #0369a1;
+      --accent-soft: rgba(3, 105, 161, 0.10);
+      --ok: #0f766e;
+      --ok-soft: rgba(15, 118, 110, 0.10);
+      --warn: #b45309;
+      --warn-soft: rgba(245, 158, 11, 0.11);
+      --warn-border: rgba(180, 83, 9, 0.35);
+      --muted-badge: #475569;
+      --muted-soft: rgba(100, 116, 139, 0.12);
+      --code-bg: #f1f5f9;
+      --shadow: 0 6px 20px rgba(15, 31, 51, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, pre, .mono {
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, #0b1929 0%, #142b45 65%, #0f253c 100%);
+      color: #e6f1ff;
+      border-bottom: 1px solid #244162;
+      padding: 24px 0 20px;
+    }
+    html[data-theme="light"] .site-header {
+      background: linear-gradient(135deg, #10253c 0%, #142b45 100%);
+      border-bottom-color: #1e3a5f;
+    }
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #00d4ff;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00d4ff;
+      box-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+      display: inline-block;
+    }
+    .header-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      word-break: break-word;
+    }
+    .header-meta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.82rem;
+      color: #b7cae0;
+    }
+    .header-meta span strong { color: #e6f1ff; font-weight: 600; }
+    .header-badges {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      font-family: var(--font-sans);
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-header {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #e6f1ff;
+    }
+    .btn-header:hover {
+      background: rgba(0, 212, 255, 0.18);
+      border-color: #00d4ff;
+      color: #ffffff;
+    }
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      border-radius: 6px;
+    }
+    .btn-active, .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn.copied {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(45, 212, 191, 0.38); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(0, 212, 255, 0.38); }
+    .badge-muted { background: var(--muted-soft); color: var(--muted-badge); border-color: rgba(148, 163, 184, 0.32); }
+    .site-header .badge-ok { background: rgba(45, 212, 191, 0.18); color: #5eead4; border-color: rgba(94, 234, 212, 0.4); }
+    .site-header .badge-warn { background: rgba(245, 166, 35, 0.2); color: #fbbf24; border-color: rgba(251, 191, 36, 0.45); }
+
+    /* Sticky Nav Tabs */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .tabs-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      appearance: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 13px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: var(--font-sans);
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 24px;
+    }
+    .section[hidden] { display: none !important; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .section-title .accent-bar {
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .section-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      font-weight: 700;
+    }
+    .kpi-value {
+      margin-top: 6px;
+      font-size: 1.4rem;
+      font-weight: 750;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-note {
+      margin-top: 5px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Amber Observation Warning Banner */
+    .alert-banner {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--warn);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+    }
+    .alert-title {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      font-weight: 750;
+      color: var(--warn);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .alert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .alert-item {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+    .alert-item .k {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+    .alert-item .v {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .alert-item .sub {
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+    .alert-foot {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+
+    /* Operator Note */
+    .quote-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 14px 16px;
+      white-space: pre-wrap;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin: 10px 0 0;
+    }
+    .field-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .url-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      word-break: break-all;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      word-break: break-word;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.sub-row td {
+      background: rgba(0, 0, 0, 0.08);
+      font-size: 0.8rem;
+    }
+    html[data-theme="light"] tr.sub-row td {
+      background: #f8fafc;
+    }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .val-null {
+      font-family: var(--font-mono);
+      font-style: italic;
+      color: var(--muted-badge);
+      background: var(--muted-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+    }
+    .val-empty {
+      font-family: var(--font-mono);
+      color: var(--warn);
+      background: var(--warn-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+    }
+    .chip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 2px 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      word-break: break-all;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .chip.highlight {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    /* Artifact Cards */
+    .hash-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      word-break: break-all;
+      letter-spacing: 0.015em;
+      color: var(--text);
+      margin: 10px 0 12px;
+    }
+
+    /* Timeline strip */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tl-node {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      position: relative;
+    }
+    .tl-node .t-delta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .tl-node .t-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .tl-node .t-utc {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      word-break: break-all;
+    }
+
+    /* SVG Containers */
+    .svg-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      overflow-x: auto;
+      position: relative;
+    }
+    .svg-box svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .chart-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+    .chart-stats strong { color: var(--text); font-variant-numeric: tabular-nums; }
+
+    /* Tooltip */
+    .tooltip {
+      position: fixed;
+      z-index: 100;
+      pointer-events: none;
+      background: #071320;
+      color: #e6f1ff;
+      border: 1px solid #00d4ff;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.77rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      max-width: 320px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.1s ease, transform 0.1s ease;
+    }
+    .tooltip.visible { opacity: 1; transform: translateY(0); }
+    .tooltip .tt-title { font-weight: 700; color: #00d4ff; margin-bottom: 3px; }
+    .tooltip .tt-line { font-family: var(--font-mono); font-size: 0.73rem; line-height: 1.4; }
+
+    /* SOA mini-grid */
+    .soa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 6px 12px;
+      font-size: 0.78rem;
+    }
+    .soa-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      padding: 5px 8px;
+    }
+    .soa-item .sk {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+    .soa-item .sv {
+      font-family: var(--font-mono);
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    /* Raw JSON viewer */
+    .json-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .search-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .search-input {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      font-family: var(--font-mono);
+      min-width: 220px;
+      flex: 1;
+      max-width: 400px;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .json-pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin: 0;
+      overflow: auto;
+      max-height: 620px;
+      font-size: 0.79rem;
+      line-height: 1.5;
+      color: var(--text);
+      tab-size: 2;
+    }
+    .json-line { display: block; padding: 0 4px; border-radius: 3px; }
+    .json-line.hit { background: rgba(245, 166, 35, 0.16); }
+    .json-line.dim { opacity: 0.3; }
+    .j-key { color: #7dd3fc; }
+    .j-str { color: #6ee7b7; }
+    .j-num { color: #fbbf24; }
+    .j-bool { color: #f472b6; }
+    .j-null { color: #94a3b8; font-style: italic; }
+    html[data-theme="light"] .j-key { color: #0369a1; }
+    html[data-theme="light"] .j-str { color: #047857; }
+    html[data-theme="light"] .j-num { color: #b45309; }
+    html[data-theme="light"] .j-bool { color: #be185d; }
+    html[data-theme="light"] .j-null { color: #64748b; }
+    mark.hl {
+      background: #f5a623;
+      color: #08131f;
+      border-radius: 2px;
+      padding: 0 1px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Note callout */
+    .note-inline {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 8px 11px;
+    }
+    .note-inline strong { color: var(--text); }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Print styles */
+    @media print {
+      body { background: #ffffff !important; color: #0f1f33 !important; }
+      .tabs-bar, .header-actions, .copy-btn, .json-toolbar, .filter-bar { display: none !important; }
+      .section[hidden] { display: block !important; }
+      .card, .kpi-card, .alert-banner { box-shadow: none !important; break-inside: avoid; }
+      .json-pre { max-height: none !important; overflow: visible !important; }
+      .container { max-width: 100%; padding: 0 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <div class="brand-eyebrow"><span class="brand-dot"></span> IceVeritas · Visor Sidecar de Metadatos</div>
+        <h1 class="header-title" id="hdr-capture-id">—</h1>
+        <div class="header-meta" id="hdr-meta-line"></div>
+        <div class="header-badges" id="hdr-badges"></div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-header" id="theme-toggle" type="button">Modo Informe (Claro)</button>
+        <button class="btn btn-header" id="print-btn" type="button">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Secciones del visor">
+    <div class="tabs-inner">
+      <button class="tab-btn active" type="button" data-tab="all">Resumen completo</button>
+      <button class="tab-btn" type="button" data-tab="url">URL y Nota</button>
+      <button class="tab-btn" type="button" data-tab="dns">DNS y Latencias</button>
+      <button class="tab-btn" type="button" data-tab="env">Entorno y Archivos</button>
+      <button class="tab-btn" type="button" data-tab="json">JSON Crudo</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- KPIs -->
+    <section class="section" data-section="summary" id="sec-kpis">
+      <div class="grid-kpi" id="kpi-grid"></div>
+    </section>
+
+    <!-- Banner de alcance y advertencias -->
+    <section class="section" data-section="summary" id="sec-warnings">
+      <div class="alert-banner">
+        <h2 class="alert-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          Alcance y advertencias de observación registradas en el archivo
+        </h2>
+        <div class="alert-grid" id="warning-grid"></div>
+        <p class="alert-foot">
+          Este sidecar registra una resolución DNS local ejecutada desde la configuración del sistema en el instante de la captura; no acredita una conexión de red observada del navegador ni realiza validación DNSSEC.
+        </p>
+      </div>
+    </section>
+
+    <!-- URL y Nota del operador -->
+    <section class="section" data-section="url" id="sec-url">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Nota del operador y disección de <code>source_url</code></h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="field-label">operator_note (literal)</div>
+          <blockquote class="quote-box" id="operator-note"></blockquote>
+          <div style="margin-top: 14px;">
+            <div class="field-label">page_title</div>
+            <div class="mono" style="font-size: 0.85rem;" id="page-title-val"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div class="field-label" style="margin:0;">source_url (completa)</div>
+            <button class="btn btn-sm copy-btn" type="button" id="copy-url-btn">Copiar URL</button>
+          </div>
+          <div class="url-box" id="source-url-raw"></div>
+          <div class="note-inline" id="redirect-note"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <div class="field-label">Análisis estructural de <code>source_url</code> y parámetros query</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 190px;">Componente / Parámetro</th>
+                <th>Valor decodificado / literal</th>
+                <th style="width: 30%;">Valor bruto / Nota factual</th>
+              </tr>
+            </thead>
+            <tbody id="url-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Entorno y Archivos -->
+    <section class="section" data-section="env" id="sec-artifacts">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Archivos y huellas SHA-256</h2>
+      </div>
+      <div class="grid-2" id="artifacts-grid"></div>
+      <div class="note-inline">
+        <strong>Alcance:</strong> el archivo <code>.meta.json</code> consigna los nombres de archivo y las huellas SHA-256 de ambos archivos, pero no incrusta sus bytes ni declara su tamaño.
+      </div>
+    </section>
+
+    <section class="section" data-section="env" id="sec-capture">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Metadatos de captura y ventana X11</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="field-label">Campos raíz de captura y <code>capture_details</code></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 210px;">Campo</th>
+                  <th>Valor literal</th>
+                </tr>
+              </thead>
+              <tbody id="capture-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="field-label">Geometría proporcional de la ventana capturada</div>
+            <div class="svg-box" style="margin-top:8px;" id="window-svg-box"></div>
+          </div>
+          <div class="note-inline" style="margin-top:12px;" id="window-note"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inteligencia DNS -->
+    <section class="section" data-section="dns" id="sec-dns-overview">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Inteligencia DNS (<code>iceveritas.dns_intelligence.v1</code>)</h2>
+        <div id="dns-head-badges" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      </div>
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <div class="field-label">Configuración del resolver consultado</div>
+            <div class="table-wrap">
+              <table>
+                <tbody id="resolver-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div class="field-label">Resumen de la ejecución DNS</div>
+            <div class="table-wrap">
+              <table>
+                <tbody id="dns-meta-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="field-label" style="margin-top:16px;">Línea temporal exacta (milisegundos relativos a <code>capture_utc</code>)</div>
+        <div class="timeline-strip" id="timeline-strip"></div>
+      </div>
+    </section>
+
+    <section class="section" data-section="dns" id="sec-dns-chain">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Cadena de resolución DNS (valores literales del JSON)</h2>
+        <p class="section-sub">Sin geolocalización ni inferencias externas sobre nombres de servidor o subdominios.</p>
+      </div>
+      <div class="card">
+        <div class="svg-box" id="dns-chain-svg-box"></div>
+      </div>
+    </section>
+
+    <section class="section" data-section="dns" id="sec-dns-latency">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Latencia de las 13 consultas DNS en orden cronológico</h2>
+        <p class="section-sub">Pasa el cursor o enfoca cada barra para ver marca temporal, estado y TTL.</p>
+      </div>
+      <div class="card">
+        <div class="svg-box" id="latency-svg-box"></div>
+        <div class="chart-stats" id="latency-stats"></div>
+      </div>
+    </section>
+
+    <section class="section" data-section="dns" id="sec-dns-records">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Registros DNS obtenidos</h2>
+        <div class="filter-bar" role="group" aria-label="Filtrar registros DNS">
+          <button class="btn btn-sm filter-btn active" type="button" data-filter="all">Todos (10 tipos)</button>
+          <button class="btn btn-sm filter-btn" type="button" data-filter="answer">Con respuesta (5)</button>
+          <button class="btn btn-sm filter-btn" type="button" data-filter="nodata">NODATA (5)</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 82px;">Tipo</th>
+                <th style="width: 230px;">query_name</th>
+                <th style="width: 108px;">Estado</th>
+                <th style="width: 100px;">Duración</th>
+                <th style="width: 130px;">TTL</th>
+                <th>Respuestas / Detalle literal</th>
+              </tr>
+            </thead>
+            <tbody id="dns-records-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-section="dns" id="sec-dns-errors">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Registro de errores DNS (<code>dns_intelligence.errors</code>)</h2>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 90px;">record_type</th>
+                <th style="width: 230px;">query_name</th>
+                <th style="width: 110px;">type</th>
+                <th style="width: 100px;">code</th>
+                <th>message (literal)</th>
+              </tr>
+            </thead>
+            <tbody id="dns-errors-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- JSON Crudo -->
+    <section class="section" data-section="json" id="sec-json">
+      <div class="section-head">
+        <h2 class="section-title"><span class="accent-bar"></span>Inspector JSON Crudo</h2>
+      </div>
+      <div class="card">
+        <div class="json-toolbar">
+          <div class="search-group">
+            <input class="search-input" id="json-search" type="search" placeholder="Buscar en el JSON (ej.: cloudfront, null, NOT_, 99.86)..." aria-label="Buscar en el JSON">
+            <span class="badge badge-muted" id="json-match-count">0 coincidencias</span>
+            <label style="font-size:0.79rem; color:var(--text-muted); display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="json-only-hits"> Solo líneas coincidentes
+            </label>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm copy-btn" type="button" id="copy-json-btn">Copiar JSON completo</button>
+            <button class="btn btn-sm" type="button" id="download-json-btn">Descargar .json</button>
+          </div>
+        </div>
+        <pre class="json-pre" id="json-pre" tabindex="0"></pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Archivo representado: <code id="ftr-file">EU-PETI-0003-CAP-0001.meta.json</code> · Esquema: <code id="ftr-schema"></code></div>
+      <div>Visor local autónomo sin dependencias ni peticiones externas.</div>
+    </footer>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <script>
+    const RAW_META = {
+  "schema": "iceveritas.capture_sidecar.v1",
+  "record_id": "EU-PETI-0003",
+  "capture_id": "EU-PETI-0003-CAP-0001",
+  "capture_type": "window",
+  "capture_area": null,
+  "capture_details": {
+    "capture_source": "x11_window",
+    "window_id": "0x04c00003",
+    "window_pid": 8576,
+    "window_title": "IceVeritas Inicio | PETI | Comisiones | Parlamento Europeo - Google Chrome",
+    "window_geometry": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1040
+    },
+    "image_dimensions": {
+      "width": 1920,
+      "height": 1040
+    },
+    "display": ":0",
+    "session_type": "x11"
+  },
+  "capture_utc": "2026-12-29T13:02:55.577235Z",
+  "source_url": "https://www.europarl.europa.eu/petitions/es/petition/questionnaire/check?crepetstep=2&questionId=2&redirectToUrl=http%3A%2F%2Fwww.europarl.europa.eu%2Faboutparliament%2Fen%2F00020472ac%2FCitizens%27-enquiry-service.html&reasonOfRedirecting=&orderId=0&numOfQuestions=8&answer=false#question2",
+  "page_title": "Inicio | PETI | Comisiones | Parlamento Europeo",
+  "resolved_remote_ip": "99.86.109.34",
+  "resolved_remote_ip_source": "legacy system DNS lookup; not an observed browser connection",
+  "dns_intelligence": {
+    "schema": "iceveritas.dns_intelligence.v1",
+    "queried_at_utc": "2026-12-29T13:02:55.577274Z",
+    "hostname": "www.europarl.europa.eu",
+    "status": "RESOLVED",
+    "resolver": {
+      "source": "system configuration",
+      "nameservers": [
+        "192.168.98.1"
+      ],
+      "port": 53,
+      "lifetime_seconds": 1.5,
+      "timeout_seconds": 2.0
+    },
+    "records": {
+      "A": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "A",
+        "queried_at_utc": "2026-12-29T13:02:55.577625Z",
+        "duration_ms": 5.103,
+        "status": "ANSWER",
+        "ttl_seconds": 19,
+        "answers": [
+          {
+            "address": "99.86.109.128"
+          },
+          {
+            "address": "99.86.109.76"
+          },
+          {
+            "address": "99.86.109.79"
+          },
+          {
+            "address": "99.86.109.34"
+          }
+        ],
+        "error": null
+      },
+      "AAAA": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "AAAA",
+        "queried_at_utc": "2026-12-29T13:02:55.582761Z",
+        "duration_ms": 30.157,
+        "status": "NODATA",
+        "ttl_seconds": null,
+        "answers": [],
+        "error": {
+          "type": "NoAnswer",
+          "code": "NODATA",
+          "message": "No hay datos para este tipo de registro."
+        }
+      },
+      "CNAME": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "CNAME",
+        "queried_at_utc": "2026-12-29T13:02:55.612948Z",
+        "duration_ms": 4.122,
+        "status": "ANSWER",
+        "ttl_seconds": 183,
+        "answers": [
+          {
+            "target": "d1lmik9x9wq9ee.cloudfront.net."
+          }
+        ],
+        "error": null
+      },
+      "MX": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "MX",
+        "queried_at_utc": "2026-12-29T13:02:55.617098Z",
+        "duration_ms": 30.027,
+        "status": "NODATA",
+        "ttl_seconds": null,
+        "answers": [],
+        "error": {
+          "type": "NoAnswer",
+          "code": "NODATA",
+          "message": "No hay datos para este tipo de registro."
+        }
+      },
+      "NS": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "NS",
+        "queried_at_utc": "2026-12-29T13:02:55.647158Z",
+        "duration_ms": 29.983,
+        "status": "ANSWER",
+        "ttl_seconds": 21559,
+        "answers": [
+          {
+            "target": "ns-1492.awsdns-58.org."
+          },
+          {
+            "target": "ns-315.awsdns-39.com."
+          },
+          {
+            "target": "ns-1919.awsdns-47.co.uk."
+          },
+          {
+            "target": "ns-665.awsdns-19.net."
+          }
+        ],
+        "error": null
+      },
+      "SOA": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "SOA",
+        "queried_at_utc": "2026-12-29T13:02:55.677170Z",
+        "duration_ms": 4.174,
+        "status": "ANSWER",
+        "ttl_seconds": 32,
+        "answers": [
+          {
+            "mname": "ns-665.awsdns-19.net.",
+            "rname": "awsdns-hostmaster.amazon.com.",
+            "serial": 1,
+            "refresh": 7200,
+            "retry": 900,
+            "expire": 1209600,
+            "minimum": 86400
+          }
+        ],
+        "error": null
+      },
+      "TXT": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "TXT",
+        "queried_at_utc": "2026-12-29T13:02:55.681373Z",
+        "duration_ms": 39.24,
+        "status": "NODATA",
+        "ttl_seconds": null,
+        "answers": [],
+        "error": {
+          "type": "NoAnswer",
+          "code": "NODATA",
+          "message": "No hay datos para este tipo de registro."
+        }
+      },
+      "CAA": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "CAA",
+        "queried_at_utc": "2026-12-29T13:02:55.720648Z",
+        "duration_ms": 31.722,
+        "status": "NODATA",
+        "ttl_seconds": null,
+        "answers": [],
+        "error": {
+          "type": "NoAnswer",
+          "code": "NODATA",
+          "message": "No hay datos para este tipo de registro."
+        }
+      },
+      "SRV": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "SRV",
+        "queried_at_utc": "2026-12-29T13:02:55.752402Z",
+        "duration_ms": 33.591,
+        "status": "NODATA",
+        "ttl_seconds": null,
+        "answers": [],
+        "error": {
+          "type": "NoAnswer",
+          "code": "NODATA",
+          "message": "No hay datos para este tipo de registro."
+        }
+      },
+      "PTR": {
+        "status": "RESOLVED",
+        "queries": [
+          {
+            "query_name": "128.109.86.99.in-addr.arpa.",
+            "record_type": "PTR",
+            "queried_at_utc": "2026-12-29T13:02:55.786082Z",
+            "duration_ms": 6.767,
+            "status": "ANSWER",
+            "ttl_seconds": 20743,
+            "answers": [
+              {
+                "target": "server-99-86-109-128.cdg52.r.cloudfront.net."
+              }
+            ],
+            "error": null
+          },
+          {
+            "query_name": "76.109.86.99.in-addr.arpa.",
+            "record_type": "PTR",
+            "queried_at_utc": "2026-12-29T13:02:55.792927Z",
+            "duration_ms": 6.188,
+            "status": "ANSWER",
+            "ttl_seconds": 21433,
+            "answers": [
+              {
+                "target": "server-99-86-109-76.cdg52.r.cloudfront.net."
+              }
+            ],
+            "error": null
+          },
+          {
+            "query_name": "79.109.86.99.in-addr.arpa.",
+            "record_type": "PTR",
+            "queried_at_utc": "2026-12-29T13:02:55.799193Z",
+            "duration_ms": 11.567,
+            "status": "ANSWER",
+            "ttl_seconds": 21433,
+            "answers": [
+              {
+                "target": "server-99-86-109-79.cdg52.r.cloudfront.net."
+              }
+            ],
+            "error": null
+          },
+          {
+            "query_name": "34.109.86.99.in-addr.arpa.",
+            "record_type": "PTR",
+            "queried_at_utc": "2026-12-29T13:02:55.810839Z",
+            "duration_ms": 6.105,
+            "status": "ANSWER",
+            "ttl_seconds": 12125,
+            "answers": [
+              {
+                "target": "server-99-86-109-34.cdg52.r.cloudfront.net."
+              }
+            ],
+            "error": null
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "record_type": "AAAA",
+        "query_name": "www.europarl.europa.eu.",
+        "type": "NoAnswer",
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro."
+      },
+      {
+        "record_type": "MX",
+        "query_name": "www.europarl.europa.eu.",
+        "type": "NoAnswer",
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro."
+      },
+      {
+        "record_type": "TXT",
+        "query_name": "www.europarl.europa.eu.",
+        "type": "NoAnswer",
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro."
+      },
+      {
+        "record_type": "CAA",
+        "query_name": "www.europarl.europa.eu.",
+        "type": "NoAnswer",
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro."
+      },
+      {
+        "record_type": "SRV",
+        "query_name": "www.europarl.europa.eu.",
+        "type": "NoAnswer",
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro."
+      }
+    ],
+    "duration_ms": 239.725,
+    "dnssec_validation": "NOT_PERFORMED",
+    "legacy_resolved_remote_ip": "99.86.109.34",
+    "legacy_resolution": {
+      "status": "RESOLVED",
+      "error": null
+    },
+    "connection_observation": {
+      "status": "NOT_OBSERVED",
+      "ip": null,
+      "method": null
+    },
+    "completed_at_utc": "2026-12-29T13:02:55.816989Z"
+  },
+  "acquisition_tool": "IV Browser 1.4.0 Beta 3 (Linux X11)",
+  "operator_note": "Pregunta 2 de 8\n\n¿Desea poner en marcha o prestar su apoyo a una Iniciativa Ciudadana Europea con arreglo al artículo 11, apartado 4, del Tratado de Lisboa?",
+  "artifacts": {
+    "png_file": "EU-PETI-0003-CAP-0001_window.png",
+    "png_sha256": "7bbb5f839090bc63d4376a1010421adac620cb28e43166a320679589bbfcb165",
+    "mhtml_file": "EU-PETI-0003-CAP-0001.mhtml",
+    "mhtml_sha256": "979ea2f18a0fd06f2a76edfea2fc2b8ea6e778c1b660d6994270b16688422805"
+  }
+};
+
+    // Utilities
+    const fmt = (n, d = 3) => Number(n).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const esc = (s) => String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+    const isSha256 = (h) => typeof h === "string" && /^[0-9a-f]{64}$/i.test(h);
+
+    function humanDurationSeconds(secs) {
+      if (secs === null || secs === undefined) return "—";
+      if (secs < 60) return `${secs} s`;
+      if (secs < 3600) return `${secs} s (${fmt(secs / 60, 2)} min)`;
+      if (secs < 86400) return `${secs} s (${fmt(secs / 3600, 2)} h)`;
+      return `${secs} s (${fmt(secs / 86400, 2)} d)`;
+    }
+
+    function parseUtcMs(iso) {
+      // Preserve microsecond precision using ISO fractional part parsing
+      const m = iso.match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d+))?Z$/);
+      if (!m) return Date.parse(iso);
+      const baseMs = Date.parse(m[1] + "Z");
+      const frac = (m[2] || "").padEnd(6, "0").slice(0, 6);
+      return baseMs + Number(frac) / 1000;
+    }
+
+    function copyText(text, btn, defaultLabel) {
+      const done = () => {
+        btn.classList.add("copied");
+        btn.textContent = "Copiado";
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = defaultLabel;
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    // Collect DNS query list chronologically
+    const dns = RAW_META.dns_intelligence;
+    const directTypes = Object.keys(dns.records).filter((k) => k !== "PTR");
+    const chronoQueries = [];
+    directTypes.forEach((rt) => {
+      const r = dns.records[rt];
+      chronoQueries.push({
+        label: rt,
+        sub: r.query_name,
+        query_name: r.query_name,
+        record_type: r.record_type,
+        queried_at_utc: r.queried_at_utc,
+        duration_ms: r.duration_ms,
+        status: r.status,
+        ttl_seconds: r.ttl_seconds,
+        error: r.error,
+        answers_count: r.answers.length
+      });
+    });
+    dns.records.PTR.queries.forEach((q) => {
+      const ipShort = q.query_name.replace(".in-addr.arpa.", "").split(".").reverse().join(".");
+      chronoQueries.push({
+        label: `PTR (${ipShort})`,
+        sub: q.query_name,
+        query_name: q.query_name,
+        record_type: q.record_type,
+        queried_at_utc: q.queried_at_utc,
+        duration_ms: q.duration_ms,
+        status: q.status,
+        ttl_seconds: q.ttl_seconds,
+        error: q.error,
+        answers_count: q.answers.length
+      });
+    });
+
+    const sumIndividualMs = chronoQueries.reduce((acc, q) => acc + q.duration_ms, 0);
+    const overheadMs = dns.duration_ms - sumIndividualMs;
+    const totalTypesCount = Object.keys(dns.records).length;
+    const typesWithData = Object.keys(dns.records).filter((k) => {
+      const s = dns.records[k].status;
+      return s === "ANSWER" || s === "RESOLVED";
+    }).length;
+    const typesNoData = totalTypesCount - typesWithData;
+    const totalAnswers =
+      dns.records.A.answers.length +
+      dns.records.CNAME.answers.length +
+      dns.records.NS.answers.length +
+      dns.records.SOA.answers.length +
+      dns.records.PTR.queries.reduce((acc, q) => acc + q.answers.length, 0);
+
+    // 1. Header
+    document.getElementById("hdr-capture-id").textContent = RAW_META.capture_id;
+    document.getElementById("hdr-meta-line").innerHTML =
+      `<span>record_id: <strong class="mono">${esc(RAW_META.record_id)}</strong></span>` +
+      `<span>schema: <strong class="mono">${esc(RAW_META.schema)}</strong></span>` +
+      `<span>herramienta: <strong>${esc(RAW_META.acquisition_tool)}</strong></span>` +
+      `<span>captura UTC: <strong class="mono">${esc(RAW_META.capture_utc)}</strong></span>`;
+    document.getElementById("hdr-badges").innerHTML =
+      `<span class="badge badge-ok">DNS: ${esc(dns.status)}</span>` +
+      `<span class="badge badge-warn">DNSSEC: ${esc(dns.dnssec_validation)}</span>` +
+      `<span class="badge badge-warn">Conexión: ${esc(dns.connection_observation.status)}</span>`;
+    document.getElementById("ftr-schema").textContent = RAW_META.schema;
+
+    // 2. KPIs
+    const kpis = [
+      {
+        label: "Tipos DNS consultados",
+        value: `${totalTypesCount}`,
+        note: `${typesWithData} con datos · ${typesNoData} NODATA`
+      },
+      {
+        label: "Consultas DNS ejecutadas",
+        value: `${chronoQueries.length}`,
+        note: `${directTypes.length} directas + ${dns.records.PTR.queries.length} PTR`
+      },
+      {
+        label: "Duración total DNS",
+        value: `${fmt(dns.duration_ms, 3)} ms`,
+        note: `Suma individual: ${fmt(sumIndividualMs, 3)} ms (dif.: ${fmt(overheadMs, 3)} ms)`
+      },
+      {
+        label: "Respuestas obtenidas",
+        value: `${totalAnswers}`,
+        note: `${dns.records.A.answers.length} A · ${dns.records.CNAME.answers.length} CNAME · ${dns.records.NS.answers.length} NS · ${dns.records.SOA.answers.length} SOA · ${dns.records.PTR.queries.reduce((a, q) => a + q.answers.length, 0)} PTR`
+      },
+      {
+        label: "Dimensión de captura",
+        value: `${RAW_META.capture_details.image_dimensions.width} × ${RAW_META.capture_details.image_dimensions.height} px`,
+        note: `${RAW_META.capture_details.capture_source} · display ${RAW_META.capture_details.display}`
+      },
+      {
+        label: "Archivos registrados",
+        value: "2",
+        note: `PNG + MHTML · hashes ${isSha256(RAW_META.artifacts.png_sha256) && isSha256(RAW_META.artifacts.mhtml_sha256) ? "64 hex válidos" : "revisar"}`
+      }
+    ];
+    document.getElementById("kpi-grid").innerHTML = kpis.map((k) =>
+      `<div class="kpi-card">
+        <div class="kpi-label">${esc(k.label)}</div>
+        <div class="kpi-value">${esc(k.value)}</div>
+        <div class="kpi-note">${esc(k.note)}</div>
+      </div>`
+    ).join("");
+
+    // 3. Observation Warnings Banner
+    document.getElementById("warning-grid").innerHTML = `
+      <div class="alert-item">
+        <div class="k">resolved_remote_ip / legacy_resolved_remote_ip</div>
+        <div class="v">${esc(RAW_META.resolved_remote_ip)}</div>
+        <div class="sub">Fuente literal: "${esc(RAW_META.resolved_remote_ip_source)}"<br>legacy_resolution.status: <code>${esc(dns.legacy_resolution.status)}</code> · error: <span class="val-null">null</span></div>
+      </div>
+      <div class="alert-item">
+        <div class="k">connection_observation</div>
+        <div class="v">status: "${esc(dns.connection_observation.status)}"</div>
+        <div class="sub">ip: <span class="val-null">null</span> · method: <span class="val-null">null</span></div>
+      </div>
+      <div class="alert-item">
+        <div class="k">dnssec_validation</div>
+        <div class="v">"${esc(dns.dnssec_validation)}"</div>
+        <div class="sub">No consta verificación de firmas DNSSEC en esta ejecución.</div>
+      </div>
+    `;
+
+    // 4. Operator Note & URL Dissection
+    document.getElementById("operator-note").textContent = RAW_META.operator_note;
+    document.getElementById("page-title-val").textContent = RAW_META.page_title;
+    document.getElementById("source-url-raw").textContent = RAW_META.source_url;
+    document.getElementById("copy-url-btn").addEventListener("click", function () {
+      copyText(RAW_META.source_url, this, "Copiar URL");
+    });
+
+    const parsedUrl = new URL(RAW_META.source_url);
+    const rawQueryPairs = parsedUrl.search.replace(/^\?/, "").split("&").filter(Boolean).map((pair) => {
+      const idx = pair.indexOf("=");
+      const rk = idx >= 0 ? pair.slice(0, idx) : pair;
+      const rv = idx >= 0 ? pair.slice(idx + 1) : "";
+      return { rawKey: rk, rawVal: rv, key: decodeURIComponent(rk), val: decodeURIComponent(rv) };
+    });
+
+    const redirectPair = rawQueryPairs.find((p) => p.key === "redirectToUrl");
+    if (redirectPair) {
+      const rHasHttp = redirectPair.val.startsWith("http://");
+      const rHasEn = redirectPair.val.includes("/en/");
+      document.getElementById("redirect-note").innerHTML =
+        `<strong>Nota factual sobre <code>redirectToUrl</code>:</strong> mientras la URL principal usa <code>${esc(parsedUrl.protocol)}//</code> y el segmento <code>/es/</code>, el parámetro decodificado <code>redirectToUrl</code> contiene ` +
+        `${rHasHttp ? "<code>http://</code>" : ""} ${rHasHttp && rHasEn ? "y " : ""}${rHasEn ? "el segmento <code>/en/</code>" : ""}.`;
+    }
+
+    const urlRows = [
+      { k: "scheme", v: parsedUrl.protocol.replace(":", ""), note: "Protocolo de la URL principal" },
+      { k: "hostname", v: parsedUrl.hostname, note: "Coincide con dns_intelligence.hostname" },
+      { k: "path", v: parsedUrl.pathname, note: "Ruta de comprobación del cuestionario" },
+      { k: "fragment", v: parsedUrl.hash, note: "Ancla de fragmento en la URL" }
+    ];
+    rawQueryPairs.forEach((p) => {
+      let valHtml = `<code class="mono">${esc(p.val)}</code>`;
+      let noteHtml = `Codificado: <code class="mono">${esc(p.rawVal)}</code>`;
+      if (p.val === "") {
+        valHtml = `<span class="val-empty">"" (cadena vacía)</span>`;
+        noteHtml = "Parámetro presente sin valor asignado";
+      } else if (p.rawVal === p.val) {
+        noteHtml = "Sin codificación porcentual adicional";
+      }
+      if (p.key === "redirectToUrl") {
+        noteHtml = `Codificado: <code class="mono" style="font-size:0.75rem;">${esc(p.rawVal)}</code>`;
+      }
+      urlRows.push({ k: `query.${p.key}`, vHtml: valHtml, noteHtml });
+    });
+
+    document.getElementById("url-table-body").innerHTML = urlRows.map((row) =>
+      `<tr>
+        <td class="mono" style="font-weight:600;">${esc(row.k)}</td>
+        <td>${row.vHtml ? row.vHtml : `<code class="mono">${esc(row.v)}</code>`}</td>
+        <td style="color:var(--text-muted); font-size:0.79rem;">${row.noteHtml ? row.noteHtml : esc(row.note)}</td>
+      </tr>`
+    ).join("");
+
+    // 5. Artifacts
+    const artifactItems = [
+      { kind: "Imagen PNG", key: "png_file", hashKey: "png_sha256", file: RAW_META.artifacts.png_file, hash: RAW_META.artifacts.png_sha256 },
+      { kind: "Archivo MHTML", key: "mhtml_file", hashKey: "mhtml_sha256", file: RAW_META.artifacts.mhtml_file, hash: RAW_META.artifacts.mhtml_sha256 }
+    ];
+    document.getElementById("artifacts-grid").innerHTML = artifactItems.map((a, idx) => {
+      const valid = isSha256(a.hash);
+      return `<div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="field-label" style="margin:0;">${esc(a.kind)} · <code>${esc(a.key)}</code></div>
+          <span class="badge ${valid ? "badge-ok" : "badge-warn"}">${a.hash.length} caracteres hex${valid ? " · formato SHA-256" : ""}</span>
+        </div>
+        <div class="mono" style="font-size:0.95rem; font-weight:700; margin-top:8px; word-break:break-all;">${esc(a.file)}</div>
+        <div class="field-label" style="margin-top:12px;"><code>${esc(a.hashKey)}</code></div>
+        <div class="hash-box">${esc(a.hash)}</div>
+        <button class="btn btn-sm copy-btn" type="button" data-copy-hash="${idx}">Copiar SHA-256</button>
+      </div>`;
+    }).join("");
+    document.querySelectorAll("[data-copy-hash]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-copy-hash"));
+        copyText(artifactItems[idx].hash, btn, "Copiar SHA-256");
+      });
+    });
+
+    // 6. Capture metadata & X11 Window SVG
+    const cd = RAW_META.capture_details;
+    const capRows = [
+      ["capture_type", `<code>${esc(RAW_META.capture_type)}</code>`],
+      ["capture_area", `<span class="val-null">null</span>`],
+      ["capture_utc", `<code class="mono">${esc(RAW_META.capture_utc)}</code>`],
+      ["acquisition_tool", esc(RAW_META.acquisition_tool)],
+      ["capture_details.capture_source", `<code>${esc(cd.capture_source)}</code>`],
+      ["capture_details.window_id", `<code>${esc(cd.window_id)}</code>`],
+      ["capture_details.window_pid", `<code class="num">${esc(cd.window_pid)}</code>`],
+      ["capture_details.window_title", esc(cd.window_title)],
+      ["capture_details.display", `<code>${esc(cd.display)}</code>`],
+      ["capture_details.session_type", `<code>${esc(cd.session_type)}</code>`],
+      ["capture_details.window_geometry", `<code class="mono">x=${cd.window_geometry.x}, y=${cd.window_geometry.y}, width=${cd.window_geometry.width}, height=${cd.window_geometry.height}</code>`],
+      ["capture_details.image_dimensions", `<code class="mono">width=${cd.image_dimensions.width}, height=${cd.image_dimensions.height}</code>`]
+    ];
+    document.getElementById("capture-table-body").innerHTML = capRows.map(([k, v]) =>
+      `<tr><td class="mono" style="font-size:0.78rem; color:var(--text-muted);">${esc(k)}</td><td>${v}</td></tr>`
+    ).join("");
+
+    // Window proportional SVG
+    const w = cd.window_geometry.width;
+    const h = cd.window_geometry.height;
+    const svgW = 420;
+    const scale = svgW / w;
+    const svgH = Math.round(h * scale);
+    document.getElementById("window-svg-box").innerHTML = `
+      <svg viewBox="0 0 ${svgW + 64} ${svgH + 54}" width="${svgW + 64}" role="img" aria-label="Esquema proporcional de ventana X11 ${w} por ${h}">
+        <defs>
+          <pattern id="gridPat" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect x="34" y="24" width="${svgW}" height="${svgH}" rx="4" fill="url(#gridPat)" stroke="#00d4ff" stroke-width="2"/>
+        <rect x="34" y="24" width="${svgW}" height="18" rx="3" fill="rgba(0,212,255,0.16)"/>
+        <circle cx="46" cy="33" r="3" fill="#00d4ff"/>
+        <text x="56" y="37" fill="#e6f1ff" font-size="9.5" font-family="ui-monospace, monospace">(${cd.window_geometry.x}, ${cd.window_geometry.y}) · ${cd.window_id} · PID ${cd.window_pid}</text>
+        <text x="${34 + svgW / 2}" y="${24 + svgH / 2 - 4}" text-anchor="middle" fill="#e6f1ff" font-size="14" font-weight="700" font-family="system-ui, sans-serif">${w} × ${h} px</text>
+        <text x="${34 + svgW / 2}" y="${24 + svgH / 2 + 15}" text-anchor="middle" fill="#9eb4cc" font-size="10.5" font-family="ui-monospace, monospace">display ${esc(cd.display)} · ${esc(cd.session_type)} · ${esc(cd.capture_source)}</text>
+        <text x="${34 + svgW / 2}" y="15" text-anchor="middle" fill="#9eb4cc" font-size="10" font-family="ui-monospace, monospace">width = ${w} px</text>
+        <text x="16" y="${24 + svgH / 2}" text-anchor="middle" fill="#9eb4cc" font-size="10" font-family="ui-monospace, monospace" transform="rotate(-90 16 ${24 + svgH / 2})">height = ${h} px</text>
+        <text x="34" y="${svgH + 44}" fill="#738da8" font-size="9.5" font-family="ui-monospace, monospace">image_dimensions coincide exactamente con window_geometry (${cd.image_dimensions.width} × ${cd.image_dimensions.height})</text>
+      </svg>`;
+    document.getElementById("window-note").innerHTML =
+      `<strong>Relación de aspecto:</strong> ${fmt(w / h, 4)}:1 (proporción exacta <code>${w} × ${h}</code>). <code>capture_area</code> es <code>null</code> porque la captura corresponde a la ventana completa.`;
+
+    // 7. DNS Overview & Timeline
+    document.getElementById("dns-head-badges").innerHTML =
+      `<span class="badge badge-accent">${esc(dns.schema)}</span>` +
+      `<span class="badge badge-ok">status: ${esc(dns.status)}</span>` +
+      `<span class="badge badge-warn">dnssec_validation: ${esc(dns.dnssec_validation)}</span>`;
+
+    document.getElementById("resolver-table-body").innerHTML = [
+      ["source", `<code>${esc(dns.resolver.source)}</code>`],
+      ["nameservers", `<code class="mono">${esc(JSON.stringify(dns.resolver.nameservers))}</code>`],
+      ["port", `<code class="num">${esc(dns.resolver.port)}</code>`],
+      ["lifetime_seconds", `<code class="num">${esc(dns.resolver.lifetime_seconds)} s</code>`],
+      ["timeout_seconds", `<code class="num">${esc(dns.resolver.timeout_seconds)} s</code>`]
+    ].map(([k, v]) => `<tr><td class="mono" style="color:var(--text-muted); width:170px;">${esc(k)}</td><td>${v}</td></tr>`).join("");
+
+    document.getElementById("dns-meta-table-body").innerHTML = [
+      ["hostname", `<code class="mono">${esc(dns.hostname)}</code>`],
+      ["status", `<span class="badge badge-ok">${esc(dns.status)}</span>`],
+      ["duration_ms (reportado)", `<code class="num">${fmt(dns.duration_ms, 3)} ms</code>`],
+      ["dnssec_validation", `<span class="badge badge-warn">${esc(dns.dnssec_validation)}</span>`],
+      ["connection_observation", `<code class="mono">${esc(dns.connection_observation.status)}</code> (ip: <span class="val-null">null</span>, method: <span class="val-null">null</span>)`]
+    ].map(([k, v]) => `<tr><td class="mono" style="color:var(--text-muted); width:190px;">${esc(k)}</td><td>${v}</td></tr>`).join("");
+
+    const tCapMs = parseUtcMs(RAW_META.capture_utc);
+    const tStartMs = parseUtcMs(dns.queried_at_utc);
+    const tEndMs = parseUtcMs(dns.completed_at_utc);
+    const tNodes = [
+      { delta: "+0,000 ms", title: "capture_utc", utc: RAW_META.capture_utc },
+      { delta: `+${fmt(tStartMs - tCapMs, 3)} ms`, title: "dns_intelligence.queried_at_utc", utc: dns.queried_at_utc },
+      { delta: `+${fmt(tEndMs - tCapMs, 3)} ms`, title: `completed_at_utc (Δ DNS: ${fmt(tEndMs - tStartMs, 3)} ms)`, utc: dns.completed_at_utc }
+    ];
+    document.getElementById("timeline-strip").innerHTML = tNodes.map((n) =>
+      `<div class="tl-node">
+        <div class="t-delta">${esc(n.delta)}</div>
+        <div class="t-title">${esc(n.title)}</div>
+        <div class="t-utc">${esc(n.utc)}</div>
+      </div>`
+    ).join("");
+
+    // 8. DNS Resolution Chain SVG (strictly literal strings from JSON)
+    function renderChainSvg() {
+      const aAddrs = dns.records.A.answers.map((x) => x.address);
+      const ptrByIp = {};
+      dns.records.PTR.queries.forEach((q) => {
+        const ip = q.query_name.replace(".in-addr.arpa.", "").split(".").reverse().join(".");
+        ptrByIp[ip] = q.answers[0] ? q.answers[0].target : "";
+      });
+      const cnameTarget = dns.records.CNAME.answers[0].target;
+      const nsList = dns.records.NS.answers.map((x) => x.target);
+      const soa = dns.records.SOA.answers[0];
+
+      const aNodes = aAddrs.map((ip, i) => {
+        const y = 36 + i * 54;
+        const isLegacy = ip === RAW_META.resolved_remote_ip;
+        const ptr = ptrByIp[ip] || "";
+        return `
+          <line x1="470" y1="126" x2="508" y2="${y + 19}" stroke="${isLegacy ? "#f5a623" : "#2dd4bf"}" stroke-width="${isLegacy ? 2.2 : 1.5}" stroke-opacity="0.85"/>
+          <rect x="508" y="${y}" width="150" height="38" rx="7" fill="${isLegacy ? "rgba(245,166,35,0.16)" : "#12263d"}" stroke="${isLegacy ? "#f5a623" : "#2dd4bf"}" stroke-width="${isLegacy ? 2 : 1.4}"/>
+          <text x="583" y="${y + 16}" text-anchor="middle" fill="#e6f1ff" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">${esc(ip)}</text>
+          <text x="583" y="${y + 30}" text-anchor="middle" fill="${isLegacy ? "#fbbf24" : "#9eb4cc"}" font-size="8.6" font-family="system-ui, sans-serif">${isLegacy ? "resolved_remote_ip (legacy)" : "A · TTL " + dns.records.A.ttl_seconds + " s"}</text>
+          <line x1="658" y1="${y + 19}" x2="692" y2="${y + 19}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <rect x="692" y="${y}" width="318" height="38" rx="7" fill="#0d1d2f" stroke="#3b5e82" stroke-width="1.2"/>
+          <text x="703" y="${y + 16}" fill="#7dd3fc" font-size="9.5" font-family="ui-monospace, monospace">PTR</text>
+          <text x="703" y="${y + 30}" fill="#e6f1ff" font-size="10.2" font-family="ui-monospace, monospace">${esc(ptr)}</text>`;
+      }).join("");
+
+      const nsLines = nsList.map((n, i) => `<text x="28" y="${238 + i * 16}" fill="#e6f1ff" font-size="10.2" font-family="ui-monospace, monospace">• ${esc(n)}</text>`).join("");
+
+      document.getElementById("dns-chain-svg-box").innerHTML = `
+        <svg viewBox="0 0 1026 330" width="1026" role="img" aria-label="Diagrama literal de cadena DNS">
+          <!-- Hostname -->
+          <rect x="16" y="96" width="212" height="60" rx="9" fill="#142b45" stroke="#00d4ff" stroke-width="2"/>
+          <text x="122" y="117" text-anchor="middle" fill="#00d4ff" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">HOSTNAME CONSULTADO</text>
+          <text x="122" y="136" text-anchor="middle" fill="#e6f1ff" font-size="11.2" font-weight="700" font-family="ui-monospace, monospace">${esc(dns.hostname)}.</text>
+          <text x="122" y="149" text-anchor="middle" fill="#9eb4cc" font-size="8.8" font-family="ui-monospace, monospace">status: ${esc(dns.status)}</text>
+
+          <!-- Arrow Host -> CNAME -->
+          <line x1="228" y1="126" x2="258" y2="126" stroke="#00d4ff" stroke-width="1.8"/>
+          <polygon points="258,122 266,126 258,130" fill="#00d4ff"/>
+
+          <!-- CNAME -->
+          <rect x="266" y="96" width="204" height="60" rx="9" fill="#12263d" stroke="#2dd4bf" stroke-width="1.6"/>
+          <text x="368" y="117" text-anchor="middle" fill="#2dd4bf" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">CNAME · TTL ${dns.records.CNAME.ttl_seconds} s</text>
+          <text x="368" y="136" text-anchor="middle" fill="#e6f1ff" font-size="9.8" font-weight="600" font-family="ui-monospace, monospace">${esc(cnameTarget)}</text>
+          <text x="368" y="149" text-anchor="middle" fill="#9eb4cc" font-size="8.8" font-family="ui-monospace, monospace">${fmt(dns.records.CNAME.duration_ms, 3)} ms</text>
+
+          <!-- Labels above columns -->
+          <text x="583" y="22" text-anchor="middle" fill="#9eb4cc" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">REGISTROS A (${aAddrs.length}) · TTL ${dns.records.A.ttl_seconds} s</text>
+          <text x="851" y="22" text-anchor="middle" fill="#9eb4cc" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">REGISTROS PTR (${dns.records.PTR.queries.length}) · INVERSA</text>
+
+          ${aNodes}
+
+          <!-- NS / SOA box -->
+          <rect x="16" y="198" width="454" height="118" rx="9" fill="#0d1d2f" stroke="#2d4c6e" stroke-width="1.4"/>
+          <text x="28" y="218" fill="#00d4ff" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">NS (${nsList.length}) · TTL ${dns.records.NS.ttl_seconds} s</text>
+          ${nsLines}
+          <line x1="255" y1="212" x2="255" y2="306" stroke="#244162" stroke-width="1"/>
+          <text x="268" y="218" fill="#2dd4bf" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">SOA · TTL ${dns.records.SOA.ttl_seconds} s · serial ${soa.serial}</text>
+          <text x="268" y="238" fill="#9eb4cc" font-size="9.5" font-family="ui-monospace, monospace">mname: <tspan fill="#e6f1ff">${esc(soa.mname)}</tspan></text>
+          <text x="268" y="255" fill="#9eb4cc" font-size="9.5" font-family="ui-monospace, monospace">rname:</text>
+          <text x="268" y="270" fill="#e6f1ff" font-size="9.5" font-family="ui-monospace, monospace">${esc(soa.rname)}</text>
+          <text x="268" y="290" fill="#9eb4cc" font-size="9" font-family="ui-monospace, monospace">refresh ${soa.refresh} · retry ${soa.retry}</text>
+          <text x="268" y="304" fill="#9eb4cc" font-size="9" font-family="ui-monospace, monospace">expire ${soa.expire} · min ${soa.minimum}</text>
+
+          <!-- Legend note -->
+          <rect x="508" y="266" width="502" height="50" rx="7" fill="rgba(245,166,35,0.08)" stroke="rgba(245,166,35,0.35)" stroke-width="1"/>
+          <text x="522" y="286" fill="#fbbf24" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">Nota de alcance:</text>
+          <text x="522" y="303" fill="#b7cae0" font-size="9.3" font-family="system-ui, sans-serif">99.86.109.34 figura resaltada solo porque coincide con resolved_remote_ip (legacy). connection_observation = NOT_OBSERVED.</text>
+        </svg>`;
+    }
+    renderChainSvg();
+
+    // 9. Latency Horizontal Bar Chart SVG + Tooltip
+    const tooltip = document.getElementById("tooltip");
+    function renderLatencyChart() {
+      const maxDur = Math.max(...chronoQueries.map((q) => q.duration_ms));
+      const padL = 166;
+      const padR = 92;
+      const padT = 30;
+      const rowH = 27;
+      const barH = 16;
+      const chartW = 700;
+      const totalW = padL + chartW + padR;
+      const totalH = padT + chronoQueries.length * rowH + 34;
+
+      const ticks = [0, 10, 20, 30, 40];
+      const gridSvg = ticks.map((t) => {
+        const x = padL + (t / (Math.ceil(maxDur / 10) * 10)) * chartW;
+        return `<line x1="${x}" y1="${padT - 8}" x2="${x}" y2="${totalH - 28}" stroke="rgba(148,163,184,0.18)" stroke-dasharray="3 3"/>
+                <text x="${x}" y="${totalH - 12}" text-anchor="middle" fill="#9eb4cc" font-size="9.5" font-family="ui-monospace, monospace">${t} ms</text>`;
+      }).join("");
+
+      const scaleMax = Math.ceil(maxDur / 10) * 10;
+      const barsSvg = chronoQueries.map((q, i) => {
+        const y = padT + i * rowH;
+        const bw = Math.max(2, (q.duration_ms / scaleMax) * chartW);
+        const isAns = q.status === "ANSWER";
+        const color = isAns ? "#2dd4bf" : "#94a3b8";
+        return `
+          <g class="lat-row" data-idx="${i}" tabindex="0" style="cursor:pointer; outline:none;">
+            <rect x="0" y="${y - 3}" width="${totalW}" height="${rowH - 2}" fill="transparent"/>
+            <text x="${padL - 10}" y="${y + 12}" text-anchor="end" fill="#e6f1ff" font-size="10.5" font-family="ui-monospace, monospace">${esc(q.label)}</text>
+            <rect x="${padL}" y="${y}" width="${bw}" height="${barH}" rx="4" fill="${color}" opacity="0.9"/>
+            <text x="${padL + bw + 8}" y="${y + 12}" fill="${isAns ? "#5eead4" : "#cbd5e1"}" font-size="10.2" font-weight="600" font-family="ui-monospace, monospace">${fmt(q.duration_ms, 3)} ms</text>
+          </g>`;
+      }).join("");
+
+      document.getElementById("latency-svg-box").innerHTML = `
+        <svg viewBox="0 0 ${totalW} ${totalH}" width="${totalW}" role="img" aria-label="Gráfico de barras de latencia de las 13 consultas DNS">
+          <g transform="translate(${padL}, 8)">
+            <rect x="0" y="0" width="11" height="11" rx="2" fill="#2dd4bf"/>
+            <text x="16" y="9.5" fill="#cbd5e1" font-size="10" font-family="system-ui, sans-serif">ANSWER</text>
+            <rect x="78" y="0" width="11" height="11" rx="2" fill="#94a3b8"/>
+            <text x="94" y="9.5" fill="#cbd5e1" font-size="10" font-family="system-ui, sans-serif">NODATA (NoAnswer)</text>
+          </g>
+          ${gridSvg}
+          ${barsSvg}
+        </svg>`;
+
+      const showTip = (ev, idx) => {
+        const q = chronoQueries[idx];
+        tooltip.innerHTML =
+          `<div class="tt-title">${esc(q.label)} · ${esc(q.status)}</div>` +
+          `<div class="tt-line">query_name: ${esc(q.query_name)}</div>` +
+          `<div class="tt-line">queried_at_utc: ${esc(q.queried_at_utc)}</div>` +
+          `<div class="tt-line">duration_ms: ${fmt(q.duration_ms, 3)} ms</div>` +
+          `<div class="tt-line">ttl_seconds: ${q.ttl_seconds === null ? "null" : esc(humanDurationSeconds(q.ttl_seconds))}</div>` +
+          `<div class="tt-line">respuestas: ${q.answers_count}${q.error ? " · error: " + esc(q.error.code) : ""}</div>`;
+        tooltip.classList.add("visible");
+        positionTip(ev);
+      };
+      const positionTip = (ev) => {
+        const pad = 14;
+        let x = (ev.clientX || 120) + pad;
+        let y = (ev.clientY || 120) + pad;
+        const rect = tooltip.getBoundingClientRect();
+        if (x + rect.width > window.innerWidth - 10) x = (ev.clientX || 200) - rect.width - pad;
+        if (y + rect.height > window.innerHeight - 10) y = (ev.clientY || 200) - rect.height - pad;
+        tooltip.style.left = Math.max(8, x) + "px";
+        tooltip.style.top = Math.max(8, y) + "px";
+      };
+
+      document.querySelectorAll(".lat-row").forEach((el) => {
+        const idx = Number(el.getAttribute("data-idx"));
+        el.addEventListener("mouseenter", (e) => showTip(e, idx));
+        el.addEventListener("mousemove", positionTip);
+        el.addEventListener("mouseleave", () => tooltip.classList.remove("visible"));
+        el.addEventListener("focus", (e) => {
+          const r = el.getBoundingClientRect();
+          showTip({ clientX: r.left + 180, clientY: r.top }, idx);
+        });
+        el.addEventListener("blur", () => tooltip.classList.remove("visible"));
+      });
+
+      const sorted = chronoQueries.map((q) => q.duration_ms).sort((a, b) => a - b);
+      const min = sorted[0];
+      const max = sorted[sorted.length - 1];
+      const med = sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
+      const mean = sumIndividualMs / sorted.length;
+      document.getElementById("latency-stats").innerHTML =
+        `<span>Mín.: <strong>${fmt(min, 3)} ms</strong> (CNAME)</span>` +
+        `<span>Mediana: <strong>${fmt(med, 3)} ms</strong></span>` +
+        `<span>Media: <strong>${fmt(mean, 3)} ms</strong></span>` +
+        `<span>Máx.: <strong>${fmt(max, 3)} ms</strong> (TXT)</span>` +
+        `<span>Suma 13 consultas: <strong>${fmt(sumIndividualMs, 3)} ms</strong></span>` +
+        `<span>Total reportado: <strong>${fmt(dns.duration_ms, 3)} ms</strong></span>` +
+        `<span>Diferencia: <strong>${fmt(overheadMs, 3)} ms</strong></span>`;
+    }
+    renderLatencyChart();
+
+    // 10. Interactive DNS Records Table
+    function renderDnsTable(filter) {
+      const rows = [];
+      directTypes.forEach((rt) => {
+        const r = dns.records[rt];
+        const isAns = r.status === "ANSWER";
+        if (filter === "answer" && !isAns) return;
+        if (filter === "nodata" && isAns) return;
+
+        let ansHtml = "";
+        if (!isAns) {
+          ansHtml = `<span style="color:var(--text-muted); font-size:0.8rem;"><code>${esc(r.error.type)} / ${esc(r.error.code)}</code> — ${esc(r.error.message)}</span>`;
+        } else if (rt === "A") {
+          ansHtml = `<div class="chip-list">` + r.answers.map((a) => {
+            const hi = a.address === RAW_META.resolved_remote_ip;
+            return `<span class="chip ${hi ? "highlight" : ""}">${esc(a.address)}${hi ? ' <span style="font-size:0.68rem; color:var(--warn);">(= legacy)</span>' : ""}</span>`;
+          }).join("") + `</div>`;
+        } else if (rt === "SOA") {
+          const s = r.answers[0];
+          ansHtml = `<div class="soa-grid">
+            <div class="soa-item"><div class="sk">mname</div><div class="sv">${esc(s.mname)}</div></div>
+            <div class="soa-item"><div class="sk">rname</div><div class="sv">${esc(s.rname)}</div></div>
+            <div class="soa-item"><div class="sk">serial</div><div class="sv">${esc(s.serial)}</div></div>
+            <div class="soa-item"><div class="sk">refresh</div><div class="sv">${esc(humanDurationSeconds(s.refresh))}</div></div>
+            <div class="soa-item"><div class="sk">retry</div><div class="sv">${esc(humanDurationSeconds(s.retry))}</div></div>
+            <div class="soa-item"><div class="sk">expire</div><div class="sv">${esc(humanDurationSeconds(s.expire))}</div></div>
+            <div class="soa-item"><div class="sk">minimum</div><div class="sv">${esc(humanDurationSeconds(s.minimum))}</div></div>
+          </div>`;
+        } else {
+          ansHtml = `<div class="chip-list">` + r.answers.map((a) => `<span class="chip">${esc(a.target)}</span>`).join("") + `</div>`;
+        }
+
+        rows.push(`<tr>
+          <td><strong class="mono">${esc(rt)}</strong></td>
+          <td class="mono" style="font-size:0.78rem;">${esc(r.query_name)}</td>
+          <td><span class="badge ${isAns ? "badge-ok" : "badge-muted"}">${esc(r.status)}</span></td>
+          <td class="num mono">${fmt(r.duration_ms, 3)} ms</td>
+          <td class="num mono" style="font-size:0.78rem;">${r.ttl_seconds === null ? `<span class="val-null">null</span>` : esc(humanDurationSeconds(r.ttl_seconds))}</td>
+          <td>${ansHtml}</td>
+        </tr>`);
+      });
+
+      // PTR group
+      if (filter !== "nodata") {
+        const ptrSum = dns.records.PTR.queries.reduce((a, q) => a + q.duration_ms, 0);
+        rows.push(`<tr>
+          <td><strong class="mono">PTR</strong></td>
+          <td class="mono" style="font-size:0.78rem;">${dns.records.PTR.queries.length} subconsultas in-addr.arpa</td>
+          <td><span class="badge badge-ok">${esc(dns.records.PTR.status)}</span></td>
+          <td class="num mono">${fmt(ptrSum, 3)} ms</td>
+          <td class="mono" style="font-size:0.76rem; color:var(--text-muted);">según IP ↓</td>
+          <td style="font-size:0.8rem; color:var(--text-muted);">Resoluciones inversas de las ${dns.records.A.answers.length} direcciones A obtenidas.</td>
+        </tr>`);
+        dns.records.PTR.queries.forEach((q) => {
+          const ip = q.query_name.replace(".in-addr.arpa.", "").split(".").reverse().join(".");
+          const isLeg = ip === RAW_META.resolved_remote_ip;
+          rows.push(`<tr class="sub-row">
+            <td class="mono" style="color:var(--text-dim); padding-left:20px;">↳ PTR</td>
+            <td class="mono" style="font-size:0.76rem;">${esc(q.query_name)}</td>
+            <td><span class="badge badge-ok">${esc(q.status)}</span></td>
+            <td class="num mono">${fmt(q.duration_ms, 3)} ms</td>
+            <td class="num mono" style="font-size:0.76rem;">${esc(humanDurationSeconds(q.ttl_seconds))}</td>
+            <td><span class="chip ${isLeg ? "highlight" : ""}">${esc(q.answers[0].target)}</span></td>
+          </tr>`);
+        });
+      }
+
+      document.getElementById("dns-records-body").innerHTML = rows.join("");
+    }
+    renderDnsTable("all");
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderDnsTable(btn.getAttribute("data-filter"));
+      });
+    });
+
+    // 11. DNS Errors table
+    document.getElementById("dns-errors-body").innerHTML = dns.errors.map((e) =>
+      `<tr>
+        <td class="mono"><strong>${esc(e.record_type)}</strong></td>
+        <td class="mono" style="font-size:0.78rem;">${esc(e.query_name)}</td>
+        <td class="mono" style="font-size:0.78rem;">${esc(e.type)}</td>
+        <td><span class="badge badge-muted">${esc(e.code)}</span></td>
+        <td>${esc(e.message)}</td>
+      </tr>`
+    ).join("");
+
+    // 12. Raw JSON Inspector with live search & syntax highlighting
+    const rawJsonText = JSON.stringify(RAW_META, null, 2);
+    const jsonLines = rawJsonText.split("\n");
+
+    function highlightJsonLine(line, term) {
+      // Syntax highlight tokens safely
+      const escaped = esc(line);
+      let html = escaped.replace(
+        /(&quot;(?:\\.|[^&]|&(?!quot;))*?&quot;)(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g,
+        (match, str, colon, kw, num) => {
+          if (str) {
+            if (colon) return `<span class="j-key">${str}</span>${colon}`;
+            return `<span class="j-str">${str}</span>`;
+          }
+          if (kw) return kw === "null" ? `<span class="j-null">${kw}</span>` : `<span class="j-bool">${kw}</span>`;
+          if (num) return `<span class="j-num">${num}</span>`;
+          return match;
+        }
+      );
+      if (term) {
+        // Highlight search text inside plain text segments (avoid breaking tags)
+        const safeRegex = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+        html = html.replace(/(>[^<]*<|^[^<]*|[^>]*$)/g, (seg) => {
+          if (seg.startsWith("<") && seg.endsWith(">")) return seg;
+          return seg.replace(safeRegex, (m) => `<mark class="hl">${m}</mark>`);
+        });
+      }
+      return html;
+    }
+
+    function renderJsonView() {
+      const term = document.getElementById("json-search").value.trim();
+      const onlyHits = document.getElementById("json-only-hits").checked;
+      let matchLines = 0;
+      const out = jsonLines.map((line) => {
+        const hit = term ? line.toLowerCase().includes(term.toLowerCase()) : false;
+        if (hit) matchLines++;
+        if (term && onlyHits && !hit) return "";
+        const cls = term ? (hit ? "json-line hit" : "json-line dim") : "json-line";
+        return `<span class="${cls}">${highlightJsonLine(line, term)}</span>`;
+      }).filter(Boolean).join("\n");
+      document.getElementById("json-pre").innerHTML = out || `<span style="color:var(--text-dim);">Sin líneas coincidentes.</span>`;
+      const badge = document.getElementById("json-match-count");
+      if (!term) {
+        badge.textContent = `${jsonLines.length} líneas`;
+        badge.className = "badge badge-muted";
+      } else {
+        badge.textContent = `${matchLines} línea${matchLines === 1 ? "" : "s"} coincidente${matchLines === 1 ? "" : "s"}`;
+        badge.className = matchLines > 0 ? "badge badge-warn" : "badge badge-muted";
+      }
+    }
+    renderJsonView();
+    document.getElementById("json-search").addEventListener("input", renderJsonView);
+    document.getElementById("json-only-hits").addEventListener("change", renderJsonView);
+    document.getElementById("copy-json-btn").addEventListener("click", function () {
+      copyText(rawJsonText, this, "Copiar JSON completo");
+    });
+    document.getElementById("download-json-btn").addEventListener("click", () => {
+      const blob = new Blob([rawJsonText], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${RAW_META.capture_id}.meta.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // 13. Navigation Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll("section[data-section]");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        sections.forEach((sec) => {
+          const cat = sec.getAttribute("data-section");
+          if (target === "all") {
+            sec.hidden = false;
+          } else {
+            sec.hidden = (cat !== target);
+          }
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // 14. Theme Toggle & Print
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeBtn.textContent = isDark ? "Modo Forense (Oscuro)" : "Modo Informe (Claro)";
+    });
+    document.getElementById("print-btn").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>
+>>>>>>> Stashed changes:iv_browser/examples/real-world-peti-2026-12-29/acquisition/EU-PETI-0003/EU-PETI-0003-CAP-0001_Visor_Meta.html
