@@ -1963,6 +1963,9 @@ body.cassandra-page {
 /* Navegación principal de todas las cabeceras, incluidas las publicaciones. */
 .iv-main-nav.navbar-dark {
   --bs-navbar-color: var(--iv-text, #fff);
+  --iv-menu-bg: var(--cs-navy, #0b1030);
+  --iv-menu-active: var(--cs-cyan-soft, var(--iv-accent-hover, #b5fcfe));
+  --iv-menu-border: #70829f;
   font-family: var(--iv-font-mono, var(--iv-mono, "JetBrains Mono", monospace));
 }
 
@@ -1982,11 +1985,17 @@ body.cassandra-page {
 .iv-main-nav .navbar-nav a.nav-link {
   display: block;
   padding: .5rem .85rem;
-  border: 1px solid #70829f;
+  border: 1px solid var(--iv-menu-border, #70829f);
   border-radius: .3rem;
 }
 
+.iv-main-nav .dropdown {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
 .iv-main-nav .navbar-nav a.nav-link {
+  border-inline-end: 0;
+  border-radius: .3rem 0 0 .3rem;
   color: var(--bs-navbar-color);
   font-size: var(--iv-font-base, 1rem);
   font-weight: var(--iv-font-weight-semibold, 600);
@@ -2000,10 +2009,59 @@ body.cassandra-page {
   font-weight: var(--iv-font-weight-normal, 400);
 }
 
-.iv-main-nav .navbar-nav .nav-link.active {
-  color: var(--cs-navy, #0b1030);
-  background-color: var(--cs-cyan-soft, var(--iv-accent-hover, #b5fcfe));
-  border-color: var(--cs-cyan-soft, var(--iv-accent-hover, #b5fcfe));
+.iv-main-nav .dropdown-toggle-split {
+  min-inline-size: 44px;
+  color: var(--bs-navbar-color);
+  background: transparent;
+  border: 1px solid var(--iv-menu-border);
+  border-radius: 0 .3rem .3rem 0;
+}
+
+.iv-main-nav .dropdown-toggle-split:is(:hover, .show) {
+  background-color: var(--iv-surface-hover, #1d2848);
+}
+
+.iv-main-nav .navbar-nav .nav-link.active,
+.iv-main-nav .nav-link.active + .dropdown-toggle-split {
+  color: var(--iv-menu-bg);
+  background-color: var(--iv-menu-active);
+  border-color: var(--iv-menu-active);
+}
+
+.iv-main-nav .nav-link.active + .dropdown-toggle-split {
+  border-inline-start-color: var(--iv-menu-border);
+}
+
+.iv-main-nav .dropdown-menu {
+  --bs-dropdown-bg: var(--iv-menu-bg);
+  --bs-dropdown-border-color: var(--iv-menu-border);
+  --bs-dropdown-min-width: 100%;
+  --bs-dropdown-font-size: var(--iv-font-sm, .875rem);
+  --bs-dropdown-item-padding-y: .625rem;
+  --bs-dropdown-link-hover-bg: var(--iv-surface-hover, #1d2848);
+  --bs-dropdown-link-active-bg: var(--iv-menu-active);
+  grid-column: 1 / -1;
+}
+
+.iv-main-nav .dropdown-menu a.dropdown-item {
+  color: var(--bs-navbar-color);
+}
+
+.iv-main-nav .dropdown-menu .dropdown-item:is(.active, :active) {
+  color: var(--iv-menu-bg);
+  font-weight: var(--iv-font-weight-semibold, 600);
+  text-decoration: underline;
+}
+
+.iv-main-nav .dropdown-menu .dropdown-item:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+@media (max-width: 991.98px) {
+  .iv-main-nav .dropdown-item {
+    white-space: normal;
+  }
 }
 
 :where(html:not(.iv-publication)) .iv-common-header :is(.iv-home-link, .iv-languages a, .iv-cassandra):hover,
@@ -2021,7 +2079,7 @@ body.cassandra-page {
   box-shadow: none;
 }
 
-.iv-main-nav :is(.nav-link, .navbar-toggler):focus-visible {
+.iv-main-nav :is(.nav-link, .navbar-toggler, .dropdown-toggle-split):focus-visible {
   outline: 3px solid #a0f4fc;
   outline-offset: 3px;
 }

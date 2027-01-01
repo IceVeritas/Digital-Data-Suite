@@ -112,14 +112,34 @@
         </button>
         <div class="collapse navbar-collapse" id="mainNavigation">
           <div class="navbar-nav gap-3 pt-3 pt-lg-0">
-            <a class="nav-link active" href="/cassandra/" hreflang="en" aria-current="page" title="PROJECT CASSANDRA · EU · 21st century">
-              <span lang="en">PROJECT CASSANDRA</span>
-              <small>EU · 21st century</small>
-            </a>
-            <a class="nav-link" href="/data/iv_browser/" hreflang="es" title="IV BROWSER · Digital preservation">
-              <span lang="en">IV BROWSER</span>
-              <small>Digital preservation</small>
-            </a>
+            <div class="dropdown d-grid">
+              <a class="nav-link active" href="/cassandra/" hreflang="en" aria-current="page" title="PROJECT CASSANDRA · EU · 21st century">
+                <span lang="en">PROJECT CASSANDRA</span>
+                <small>EU · 21st century</small>
+              </a>
+              <button class="dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown"
+                  aria-expanded="false" aria-controls="cassandraMenu"
+                  aria-label="Project Cassandra submenu" title="Project Cassandra submenu"></button>
+              <ul class="dropdown-menu" id="cassandraMenu" aria-label="Project Cassandra submenu">
+                <li><a class="dropdown-item active" href="/cassandra/" hreflang="en" aria-current="page" title="Project Cassandra · Overview">Overview</a></li>
+                <li><a class="dropdown-item" href="/cassandra/peti/" hreflang="es" title="Project Cassandra · PETI documentation (ES)">PETI documentation (ES)</a></li>
+                <li><a class="dropdown-item" href="/cassandra/es/Rev_1_Anexo_03_Consulta_Empresarial_ES.html" hreflang="es" title="Project Cassandra · Annex III · Business inquiry (ES)">Annex III · Inquiry CP02 (ES)</a></li>
+              </ul>
+            </div>
+            <div class="dropdown d-grid">
+              <a class="nav-link" href="/data/iv_browser/" hreflang="es" title="IV BROWSER · Digital preservation">
+                <span lang="en">IV BROWSER</span>
+                <small>Digital preservation</small>
+              </a>
+              <button class="dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown"
+                  aria-expanded="false" aria-controls="ivBrowserMenu"
+                  aria-label="IV Browser submenu" title="IV Browser submenu"></button>
+              <ul class="dropdown-menu" id="ivBrowserMenu" aria-label="IV Browser submenu">
+                <li><a class="dropdown-item" href="/data/iv_browser/" hreflang="es" title="IV Browser · Overview (ES)">Overview (ES)</a></li>
+                <li><a class="dropdown-item" href="/data/iv_browser/adquisicion.html" hreflang="es" title="IV Browser · Documented acquisition (ES)">Documented acquisition (ES)</a></li>
+                <li><a class="dropdown-item" href="/data/iv_browser/aspectos-juridicos.html" hreflang="es" title="IV Browser · Legal aspects (ES)">Legal aspects (ES)</a></li>
+              </ul>
+            </div>
           </div>
         </div>
       </nav>

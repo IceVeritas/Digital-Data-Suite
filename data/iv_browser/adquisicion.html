@@ -75,14 +75,34 @@
                     </button>
                     <div class="collapse navbar-collapse" id="mainNavigation">
                         <div class="navbar-nav gap-3 pt-3 pt-lg-0">
-                            <a class="nav-link" href="/cassandra/" hreflang="en" title="PROJECT CASSANDRA · EU · Siglo XXI">
-                                <span lang="en">PROJECT CASSANDRA</span>
-                                <small>EU · Siglo XXI</small>
-                            </a>
-                            <a class="nav-link active" href="/data/iv_browser/" hreflang="es" aria-current="location" title="IV BROWSER · Preservación digital">
-                                <span lang="en">IV BROWSER</span>
-                                <small>Preservación digital</small>
-                            </a>
+                            <div class="dropdown d-grid">
+                                <a class="nav-link" href="/cassandra/" hreflang="en" title="PROJECT CASSANDRA · EU · Siglo XXI">
+                                    <span lang="en">PROJECT CASSANDRA</span>
+                                    <small>EU · Siglo XXI</small>
+                                </a>
+                                <button class="dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown"
+                                        aria-expanded="false" aria-controls="cassandraMenu"
+                                        aria-label="Submenú de Project Cassandra" title="Submenú de Project Cassandra"></button>
+                                <ul class="dropdown-menu" id="cassandraMenu" aria-label="Submenú de Project Cassandra">
+                                    <li><a class="dropdown-item" href="/cassandra/es/" hreflang="es" title="Project Cassandra · Presentación">Presentación</a></li>
+                                    <li><a class="dropdown-item" href="/cassandra/peti/" hreflang="es" title="Project Cassandra · Documentación PETI">Documentación PETI</a></li>
+                                    <li><a class="dropdown-item" href="/cassandra/es/Rev_1_Anexo_03_Consulta_Empresarial_ES.html" hreflang="es" title="Project Cassandra · Anexo III · Consulta empresarial">Anexo III · Consulta CP02</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown d-grid">
+                                <a class="nav-link active" href="/data/iv_browser/" hreflang="es" aria-current="location" title="IV BROWSER · Preservación digital">
+                                    <span lang="en">IV BROWSER</span>
+                                    <small>Preservación digital</small>
+                                </a>
+                                <button class="dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown"
+                                        aria-expanded="false" aria-controls="ivBrowserMenu"
+                                        aria-label="Submenú de IV Browser" title="Submenú de IV Browser"></button>
+                                <ul class="dropdown-menu" id="ivBrowserMenu" aria-label="Submenú de IV Browser">
+                                    <li><a class="dropdown-item" href="/data/iv_browser/" hreflang="es" title="IV Browser · Presentación">Presentación</a></li>
+                                    <li><a class="dropdown-item active" href="/data/iv_browser/adquisicion.html" hreflang="es" aria-current="page" title="IV Browser · Adquisición documentada">Adquisición documentada</a></li>
+                                    <li><a class="dropdown-item" href="/data/iv_browser/aspectos-juridicos.html" hreflang="es" title="IV Browser · Aspectos jurídicos">Aspectos jurídicos</a></li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </nav>

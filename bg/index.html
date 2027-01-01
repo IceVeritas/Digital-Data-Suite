@@ -79,14 +79,33 @@
                     </button>
                     <div class="collapse navbar-collapse" id="mainNavigation">
                         <div class="navbar-nav gap-3 pt-3 pt-lg-0">
-                            <a class="nav-link" href="/cassandra/bg/" hreflang="bg" title="PROJECT CASSANDRA · ЕС · XXI век">
-                                <span lang="en">PROJECT CASSANDRA</span>
-                                <small>ЕС · XXI век</small>
-                            </a>
-                            <a class="nav-link" href="/bg/iv-browser.html" hreflang="bg" title="IV BROWSER · Цифрово съхранение">
-                                <span lang="en">IV BROWSER</span>
-                                <small>Цифрово съхранение</small>
-                            </a>
+                            <div class="dropdown d-grid">
+                                <a class="nav-link" href="/cassandra/bg/" hreflang="bg" title="PROJECT CASSANDRA · ЕС · XXI век">
+                                    <span lang="en">PROJECT CASSANDRA</span>
+                                    <small>ЕС · XXI век</small>
+                                </a>
+                                <button class="dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown"
+                                        aria-expanded="false" aria-controls="cassandraMenu"
+                                        aria-label="Подменю на Project Cassandra" title="Подменю на Project Cassandra"></button>
+                                <ul class="dropdown-menu" id="cassandraMenu" aria-label="Подменю на Project Cassandra">
+                                    <li><a class="dropdown-item" href="/cassandra/bg/" hreflang="bg" title="Project Cassandra · Представяне">Представяне</a></li>
+                                    <li><a class="dropdown-item" href="/cassandra/peti/bg/" hreflang="bg" title="Project Cassandra · Документация по PETI">Документация по PETI</a></li>
+                                    <li><a class="dropdown-item" href="/cassandra/bg/Rev_1_Anexo_03_Consulta_Empresarial_BG_Fusionado.html" hreflang="bg" title="Project Cassandra · Приложение III · Проучване CP02">Приложение III · CP02</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown d-grid">
+                                <a class="nav-link" href="/bg/iv-browser.html" hreflang="bg" title="IV BROWSER · Цифрово съхранение">
+                                    <span lang="en">IV BROWSER</span>
+                                    <small>Цифрово съхранение</small>
+                                </a>
+                                <button class="dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown"
+                                        aria-expanded="false" aria-controls="ivBrowserMenu"
+                                        aria-label="Подменю на IV Browser" title="Подменю на IV Browser"></button>
+                                <ul class="dropdown-menu" id="ivBrowserMenu" aria-label="Подменю на IV Browser">
+                                    <li><a class="dropdown-item" href="/bg/iv-browser.html" hreflang="bg" title="IV Browser · Представяне">Представяне</a></li>
+                                    <li><a class="dropdown-item" href="/bg/danni.html" hreflang="bg" title="IV Browser · Документирано заснемане">Документирано заснемане</a></li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </nav>
