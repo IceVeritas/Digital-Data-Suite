@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="bg">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Заснемане и документиране на уеб съдържание | IV Browser · Казусът PETI</title>
+        <meta name="description" content="Как IV Browser документира въпрос 4 от въпросника на портала PETI. Бележката на оператора, файловете от заснемането и резултатите от DNS заявките на 29 декември 2026 г.">
+        <meta name="author" content="IceVeritas">
+        <meta name="robots" content="index, follow">
+        <meta name="theme-color" content="#0B1030">
+        <link rel="canonical" href="https://icedux.com/bg/danni.html">
+        <link rel="alternate" hreflang="bg" href="https://icedux.com/bg/danni.html">
+        <link rel="alternate" hreflang="es" href="https://icedux.com/adquisicion.html">
+        <meta property="og:type" content="article">
+        <meta property="og:locale" content="bg_BG">
+        <meta property="og:site_name" content="IceVeritas">
+        <meta property="og:title" content="Заснемане и документиране на уеб съдържание · Казусът PETI">
+        <meta property="og:description" content="Какво се вижда при въпрос 4 и как файловете от IV Browser позволяват да се проследи техническият контекст на заснемането.">
+        <meta property="og:url" content="https://icedux.com/bg/danni.html">
+        <meta property="og:image" content="https://icedux.com/assets/img/iv-iceveritas-browser-og.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="675">
+        <meta property="og:image:alt" content="IceVeritas · IV Browser">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Заснемане и документиране на уеб съдържание · Казусът PETI">
+        <meta name="twitter:description" content="Какви данни записа IV Browser при опита за подаване на петиция до Европейския парламент.">
+        <meta name="twitter:image" content="https://icedux.com/assets/img/iv-iceveritas-browser-og.png">
+        <meta name="twitter:image:alt" content="IceVeritas · IV Browser">
+        <link rel="icon" type="image/x-icon" href="../assets/icons/iv_browser.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+        <link rel="manifest" href="../site.webmanifest">
+        <link rel="stylesheet" href="../assets/css/bootstrap.css">
+        <link rel="stylesheet" href="../assets/css/iceveritas.css">
+        <link rel="stylesheet" href="../assets/css/components.css">
+    </head>
+    <body class="ivb-page iv-site-page">
+        <a class="iv-skip" href="#contenido">Към основното съдържание</a>
+        <header class="ivb-top iv-site-header">
+            <div class="ivb-shell iv-site-container">
+                <div class="ivb-nav iv-site-bar iv-common-header">
+                    <a class="ice-veritas-logo" href="./index.html" hreflang="bg" title="IceVeritas · Начало"><img src="../assets/img/logo/iceveritas_isotipo_transparente_92_92.png" width="40" height="40" alt="">IceVeritas OSINT и софтуер</a>
+                    <a class="iv-cassandra" href="../cassandra/bg/index.html" hreflang="bg" title="PROJECT CASSANDRA · Технологии и обществена кауза">
+                        <span lang="en">PROJECT CASSANDRA</span>
+                        <small>Технологии и обществена кауза</small>
+                    </a>
+                    <div class="iv-header-tools">
+                      <a class="iv-home-link" href="./iv-browser.html" hreflang="bg" title="Обратно към IV Browser"><span aria-hidden="true">←</span>&nbsp;IV Browser</a>
+                      <nav class="iv-contact-icons" aria-label="Канали за контакт">
+                        <a class="iv-contact-link" href="mailto:iv@icedux.com" aria-label="Електронна поща" title="Електронна поща · iv@icedux.com"><svg width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <rect x="2.5" y="5" width="19" height="14" rx="2"/> <path d="m3.3 6.5 8.7 6.4 8.7-6.4"/> </g></svg></a>
+                        <a class="iv-contact-link" href="https://wa.me/33605610689" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.51-1.8-1.68-2.1-.18-.3-.02-.46.13-.61.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.59-.49-.51-.68-.52h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.11 3.23 5.12 4.53.72.31 1.28.5 1.71.63.72.23 1.37.2 1.89.12.58-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35M12.03 21.8h-.004a9.96 9.96 0 0 1-5.08-1.39l-.36-.21-3.78.99 1.01-3.68-.24-.38a9.97 9.97 0 0 1-1.52-5.3c0-5.5 4.48-9.98 9.98-9.98a9.91 9.91 0 0 1 7.06 2.93 9.91 9.91 0 0 1 2.92 7.06c0 5.5-4.48 9.98-9.99 9.98M20.52 3.48A11.88 11.88 0 0 0 12.04 0C5.42 0 .04 5.38.04 12a11.94 11.94 0 0 0 1.6 6L0 24l6.16-1.62a11.98 11.98 0 0 0 5.87 1.49h.01c6.61 0 12-5.38 12-12a11.9 11.9 0 0 0-3.52-8.39"/></svg></a>
+                      </nav>
+                    </div>
+                </div>
+                <div class="ivb-hero">
+                    <div>
+                        <p class="ivb-edition">IV Browser · 1.4.0 Beta 3</p>
+                        <h1 class="iv-site-title">Заснемане и документиране на уеб съдържание</h1>
+                        <p class="ivb-hero-sub mb-0">Какви данни регистрира IV Browser и защо една екранна снимка невинаги е достатъчна</p>
+                    </div>
+                    <dl class="ivb-hero-summary">
+                        <dt>Казусът PETI</dt>
+                        <dd>Портал за петиции на Европейския парламент</dd>
+                        <dt>Дата</dt>
+                        <dd><time datetime="2026-12-29">29 декември 2026 г.</time></dd>
+                        <dt>Идентификатор на заснемането</dt>
+                        <dd class="font-monospace text-break">EU-PETI-0007-CAP-0001</dd>
+                    </dl>
+                </div>
+            </div>
+        </header>
+        <main class="ivb-content iv-site-main" id="contenido" tabindex="-1">
+            <div class="container iv-main-content">
+                <nav class="ivb-toc iv-toc" aria-label="Съдържание на страницата">
+                    <a href="#caso">Въпрос 4 и метаданни</a>
+                    <a href="#navegacion">Бележка и адрес</a>
+                    <a href="#adquisicion">Заснемане</a>
+                    <a href="#archivos">Файлове</a>
+                    <a href="#dns">Разрешаване на имена чрез DNS</a>
+                    <a href="#comparacion">Сравнение</a>
+                    <a href="#limites">Ограничения</a>
+                </nav>
+                <section id="caso" class="iv-section iv-panel iv-prose" aria-labelledby="titulo-caso">
+                    <h2 class="iv-section-title" id="titulo-caso">Въпрос 4 от въпросника</h2>
+                    <p>На 29 декември 2026 г. при опит за подаване на петиция до Европейския парламент операторът вижда следното съобщение в портала PETI.</p>
+                    <blockquote class="iv-quote">
+                        <small class="d-block">Превод на български</small>
+                        <span class="d-block">„Отговорът на въпрос 4 от 8 не е приет“</span>
+                        <small class="d-block mt-2">Оригинал на испански</small>
+                        <span class="d-block" lang="es">„Respuesta no aceptada para la pregunta 4 de 8“</span>
+                    </blockquote>
+                    <p>Съобщението се вижда на снимката, но адресната лента показва само част от адреса. Ако страницата се промени, откъде да вземем пълния URL и къде още можем да прочетем съобщението?</p>
+                    <p>IV Browser запазва пълния адрес в метаданните, а съобщението остава в копието на страницата. Събирането на данни за контекста заедно със заснемането на изображението наричаме <strong>документирано заснемане</strong>.</p>
+                    <p class="iv-actions">
+                        <a class="iv-action" href="../examples/peti-29-12-2026/EU-PETI-0007-CAP-0001_Visor_Meta.html" hreflang="es">Преглед на метаданните за въпрос 4 (на испански)</a>
+                    </p>
+                    <p class="ivb-refnote">Съобщението се появява на една от стъпките на въпросника. Само по себе си то не удостоверява, че петицията е регистрирана или че е постановено решение за недопустимост.</p>
+                </section>
+                <section id="navegacion" class="iv-section iv-panel iv-prose" aria-labelledby="titulo-visor">
+                    <h2 class="iv-section-title" id="titulo-visor">Бележката на оператора и адресът на страницата</h2>
+                    <p>На оригиналната снимка на прозореца текстът на съобщението е маркиран. Операторът посочва, че го е маркирал, за да го копира в бележките си. Самото маркиране не е признак за промяна на страницата.</p>
+                    <p>IV Browser записва данните от заснемането в JSON файл, в който информацията е подредена в полета. Визуализаторът показва тези полета, без да е нужно въпросникът да се отваря отново. И трите илюстрации са от същия файл.</p>
+                    <figure class="my-4">
+                        <a class="d-block" href="../assets/img/peti/json_respuesta_no_aceptada_peti.png" aria-label="Увеличаване на илюстрацията с бележката на оператора, заглавието и адреса">
+                            <img class="img-fluid rounded" src="../assets/img/peti/json_respuesta_no_aceptada_peti.png" width="1572" height="613" loading="lazy" alt="Препис на съобщението, пълен адрес на въпросника и заглавие на документа във визуализатора.">
+                        </a>
+                        <figcaption class="mt-2 small">Фигура 1. Бележка, заглавие и адрес от JSON файла. Изображението се отваря в пълен размер при избиране.</figcaption>
+                    </figure>
+                    <ul>
+                        <li><code>operator_note</code> съдържа текста, който операторът е копирал в бележката си. Това е ръчно въведен текст, който не е равнозначен на HTTP отговор от сървъра.</li>
+                        <li><code>page_title</code> съдържа заглавието на документа „<span lang="es">Inicio | PETI | Comisiones | Parlamento Europeo</span>“. То е по-общо от съобщението на екрана.</li>
+                        <li><code>source_url</code> съдържа пълния адрес с домейна, пътя, параметрите и фрагмента накрая. Така се вижда и частта, която браузърът съкращава в адресната лента.</li>
+                    </ul>
+                    <h3>Какво показва URL адресът</h3>
+                    <p>Основният адрес започва с <code>https://www.europarl.europa.eu/</code>. Сред параметрите след пътя до въпросника са <code>answer=false</code> и <code>questionId=8</code>. Адресът завършва с <code>#question5</code>. „4 от 8“ е изписано в самото съобщение. Само по вътрешните идентификатори не може да се определи кой номер е видял операторът.</p>
+                    <details class="iv-disclosure">
+                        <summary>Адресът, посочен в <code>redirectToUrl</code></summary>
+                        <dl class="mb-2">
+                            <dt>Стойност, записана в URL адреса</dt>
+                            <dd><code>http%3A%2F%2Fwww.ombudsman.europa.eu%2Fstart.faces</code></dd>
+                            <dt>Стойност след декодиране</dt>
+                            <dd><code>http://www.ombudsman.europa.eu/start.faces</code></dd>
+                        </dl>
+                        <p class="mb-0">Посоченият адрес започва с <code>http://</code>. Наличието му в основния адрес с <code>https://</code> не показва дали браузърът е последвал пренасочването, дали е установил HTTP връзка или какъв би бил резултатът.</p>
+                    </details>
+                </section>
+                <section id="adquisicion" class="iv-section iv-panel" aria-labelledby="titulo-adquisicion">
+                    <h2 class="iv-section-title" id="titulo-adquisicion">Процес на заснемане и документиране</h2>
+                    <div class="iv-prose">
+                        <p>В Linux с графична система X11 IV Browser стартира браузър от семейството на Chromium с отделен профил. Операторът отваря страницата и избира какво да заснеме. При нужда въвежда бележка, преди да натисне <strong>Заснеми</strong>.</p>
+                        <p>За въпрос 4 операторът избира <strong>Прозорец на Chromium</strong>, един от четирите режима в Beta 3.</p>
+                    </div>
+                    <div class="ivb-modes">
+                        <article>
+                            <h3>Цяла страница</h3>
+                            <p>Chromium създава изображение на страницата. Според възможностите на браузъра в него може да попадне и съдържание извън видимата част.</p>
+                        </article>
+                        <article>
+                            <h3>Избрана област</h3>
+                            <p>Операторът очертава правоъгълник във видимата част на страницата, а Chromium заснема очертаната област.</p>
+                        </article>
+                        <article>
+                            <h3>Прозорец на Chromium</h3>
+                            <p>В X11 се заснема прозорецът на браузъра заедно с разделите и адресната лента. PNG файлът за въпрос 4 е с размери 1920 × 1040 пиксела.</p>
+                        </article>
+                        <article>
+                            <h3>Област от работния плот</h3>
+                            <p>Операторът очертава област от работния плот в X11. В снимката може да попаднат и други видими приложения или известия.</p>
+                        </article>
+                    </div>
+                    <h3>Стъпки при заснемането на въпрос 4</h3>
+                    <ol class="ivb-timeline">
+                        <li><strong>Изображение на прозореца</strong>IV Browser прочита полето за бележки и заснема прозореца в X11 с ImageMagick. Полученото изображение е във формат PNG.</li>
+                        <li><strong>Адрес, заглавие и час</strong>Чрез протокола за инструменти за разработчици на Chromium (CDP) програмата извлича адреса и заглавието на документа. След това в <code>capture_utc</code> записва часова отметка по UTC от часовника на компютъра.</li>
+                        <li><strong>DNS заявки за домейна</strong>IV Browser изпраща заявки към системата за имена на домейни (DNS). След това иска от операционната система IPv4 адрес за полето от предходна версия <code>resolved_remote_ip</code>.</li>
+                        <li><strong>Копие на страницата</strong>След получаване на PNG изображението програмата използва <code>Page.captureSnapshot</code>, за да запази страницата и ресурсите ѝ в MHTML файл чрез Chromium. Копието обхваща страницата, дори когато на снимката се вижда повече или по-малко от нея. В копието може да липсват динамични елементи. То не е равнозначно на оригиналния HTTP отговор.</li>
+                        <li><strong>Записване на файловете</strong>IV Browser създава нов запис или използва съществуващ, присвоява идентификатор на заснемането и подготвя JSON и TXT файловете. Записва MHTML, JSON, TXT и PNG в папката на записа и обновява манифеста.</li>
+                    </ol>
+                    <div class="iv-callout">
+                        <p><strong>Моментът на заснемане зависи от режима.</strong> При двата режима в X11 изображението се получава преди вписването на часовата отметка. При заснемане на цяла страница или избрана област програмата заявява изображението от Chromium след DNS заявките. Ако страницата е динамична, тя може да се промени между заснемането на изображението и запазването на MHTML копието.</p>
+                    </div>
+                    <details class="iv-disclosure">
+                        <summary>Защо е добре да се провери отвореният раздел</summary>
+                        <p class="mb-0 mt-2">Beta 3 избира първата подходяща уебстраница от списъка на CDP. При няколко отворени раздела тя може да не е тази, която се вижда в прозореца. Ръководството препоръчва да се остави само един отворен раздел с уебстраница и да се сверят адресът и заглавието с изображението.</p>
+                    </details>
+                </section>
+                <section id="archivos" class="iv-section iv-panel" aria-labelledby="titulo-archivos">
+                    <h2 class="iv-section-title" id="titulo-archivos">Структура на документалния запис</h2>
+                    <p>Записът <code>EU-PETI-0007</code> съдържа едно заснемане с идентификатор <code>EU-PETI-0007-CAP-0001</code>. Всяко следващо заснемане, добавено към същия запис, има свой идентификатор.</p>
+                    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="tabla-archivos">
+                        <table class="table iv-table align-top">
+                            <caption class="visually-hidden" id="tabla-archivos">Съдържание и предназначение на файловете от записа EU-PETI-0007</caption>
+                            <thead>
+                                <tr><th scope="col">Файл</th><th scope="col">Съдържание</th><th scope="col">Какво може да се прегледа</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">PNG</th>
+                                    <td>Изображението на прозореца.</td>
+                                    <td>Съобщението, маркираният текст и интерфейсът на браузъра.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">MHTML</th>
+                                    <td>Страницата и ресурсите, които Chromium е успял да запази.</td>
+                                    <td>Текста и структурата, запазени от браузъра.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">JSON</th>
+                                    <td>Данни за страницата, режима, часа, бележката и DNS заявките, както и хеш-стойностите на PNG и MHTML файловете.</td>
+                                    <td>Полета за сверяване или анализ с друга програма.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">TXT</th>
+                                    <td>Текст с идентификаторите на записа и заснемането, технически данни и бележки.</td>
+                                    <td>Данните от заснемането без отваряне на JSON файла.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="text-nowrap">Манифест</th>
+                                    <td>Опис на файловете в записа във версия 2.</td>
+                                    <td>Кои файлове принадлежат към всяко заснемане и каква хеш-стойност (SHA-256) е записана за всеки от тях.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="iv-prose mt-4">
+                        <p>За въпрос 4 са запазени и четирите файла. Хеш-стойностите им съвпадат с посочените в манифеста <code>manifest.json</code>. При прекъсване на заснемането може да останат непълни файлове. Добре е описът да се провери, преди записът да се приеме за завършен.</p>
+                        <p><strong>Ingesta</strong> включва файловете в досието в рамките на отделен процес. Оригиналите се съхраняват отделно от производните файлове, например от PDF копието на изображението.</p>
+                    </div>
+                </section>
+                <section id="dns" class="iv-section iv-panel iv-prose" aria-labelledby="titulo-dns">
+                    <h2 class="iv-section-title" id="titulo-dns">Резултати от DNS заявките и време на изпълнение</h2>
+                    <p>DNS резолверът е услуга, която отговаря на заявки за IP адреси и други данни, свързани с дадено име в интернет. За <code>www.europarl.europa.eu</code> IV Browser изпраща заявките през порт 53 към резолвера, настроен на компютъра. Частният IP адрес <code>192.168.98.1</code> е на резолвера в локалната мрежа и се различава от адресите, върнати за портала.</p>
+                    <p>Общото състояние е <code>RESOLVED</code> (името е разрешено). IV Browser не проверява цифровите подписи чрез DNSSEC при това заснемане. В записа са описани 13 заявки от 10 типа, включително четири обратни заявки. За пет типа са върнати данни. За <code>AAAA</code>, <code>MX</code>, <code>TXT</code>, <code>CAA</code> и <code>SRV</code> е записано <code>NODATA</code>, тъй като в отговора няма данни от съответния тип.</p>
+                    <figure class="my-4">
+                        <a class="d-block" href="../assets/img/peti/ip_dns_resolved_captura_pregunta_4.png" aria-label="Увеличаване на илюстрацията с настройките и хронологията на DNS заявките">
+                            <img class="img-fluid rounded" src="../assets/img/peti/ip_dns_resolved_captura_pregunta_4.png" width="1610" height="622" loading="lazy" alt="DNS панел с часова отметка за заснемането, начало и край на заявките и обозначения за неизвършените проверки.">
+                        </a>
+                        <figcaption class="mt-2 small">Фигура 2. DNS настройки и времена от JSON файла според часовника на компютъра. Изберете изображението, за да го увеличите.</figcaption>
+                    </figure>
+                    <h3>Разграничаване на времевите измервания</h3>
+                    <p>IV Browser отчита <strong>204,183 ms</strong> с монотонен часовник, който измерва изминалото време. Разликата между началната и крайната отметка по UTC е <strong>204,174 ms</strong>. От регистрираната часова отметка за заснемането до края на заявките са изминали <strong>204,290 ms</strong>.</p>
+                    <details class="iv-disclosure">
+                        <summary>Времеви отметки по UTC и настройки на резолвера</summary>
+                        <div class="table-responsive" tabindex="0" role="region" aria-labelledby="tabla-tiempo">
+                            <table class="table iv-table">
+                                <caption id="tabla-tiempo">29 декември 2026 г. · Часовник на компютъра</caption>
+                                <thead>
+                                    <tr><th scope="col">Поле</th><th scope="col">Час по UTC</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><th scope="row" class="text-nowrap"><code>capture_utc</code></th><td><time class="text-nowrap" datetime="2026-12-29T13:07:37.545064Z">13:07:37.545064</time></td></tr>
+                                    <tr><th scope="row" class="text-nowrap"><code>queried_at_utc</code></th><td><time class="text-nowrap" datetime="2026-12-29T13:07:37.545180Z">13:07:37.545180</time></td></tr>
+                                    <tr><th scope="row" class="text-nowrap"><code>completed_at_utc</code></th><td><time class="text-nowrap" datetime="2026-12-29T13:07:37.749354Z">13:07:37.749354</time></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="mt-3">DNS заявката започва 0,116 ms след регистрираната часова отметка за заснемането. Програмата отчита монотонния часовник непосредствено след като запише началния час на DNS заявките по UTC. Второто отчитане е след записването на крайния час. Показанията на двата часовника се отчитат поотделно. Броят на знаците след десетичната запетая не гарантира точността на часовника.</p>
+                        <p>Резолверът е зададен в системните настройки (<code>system configuration</code>). В записа са посочени ограничение от 1,5 s за една заявка (<code>lifetime_seconds</code>) и настроено време за изчакване от 2 s (<code>timeout_seconds</code>).</p>
+                    </details>
+                    <h3>От името на домейна до IP адресите</h3>
+                    <p>Според отговора <code>CNAME</code> името на портала е псевдоним на <code>d1lmik9x9wq9ee.cloudfront.net</code>. Отговорът на заявката от тип <code>A</code> съдържа четири IPv4 адреса. За всеки адрес е изпратена обратна заявка <code>PTR</code>, която връща съответното име.</p>
+                    <figure class="my-4">
+                        <a class="d-block" href="../assets/img/peti/cadena_resolucion_peti_pregunta_4.png" aria-label="Увеличаване на схемата с псевдонима, IPv4 адресите и имената от обратните заявки">
+                            <img class="img-fluid rounded" src="../assets/img/peti/cadena_resolucion_peti_pregunta_4.png" width="1572" height="582" loading="lazy" alt="Схема на връзката между името на портала, псевдонима и четири IP адреса. Един от адресите съвпада с резултата от системната заявка за полето от предходна версия.">
+                        </a>
+                        <figcaption class="mt-2 small">
+                            Фигура 3. Връзки между DNS отговорите в JSON файла. Изберете изображението, за да го увеличите.
+                            <span class="d-block mt-2"><strong>Уточнение.</strong> Адресът 99.86.109.76 е откроен, защото съвпада със стойността в полето от предходна версия <code>resolved_remote_ip</code>. <code>connection_observation = NOT_OBSERVED</code>.</span>
+                        </figcaption>
+                    </figure>
+                    <div class="iv-callout">
+                        <p>Данните от разрешаването на имена чрез DNS показват какво е върнал резолверът. От тях не може да се установи кой IP адрес действително е използвал браузърът при свързването. В този запис състоянието за наблюдение на връзката е <code>NOT_OBSERVED</code>, а за проверката чрез DNSSEC е <code>NOT_PERFORMED</code>.</p>
+                    </div>
+                    <details class="iv-disclosure">
+                        <summary>Четирите IP адреса и данните за DNS зоната</summary>
+                        <div class="table-responsive" tabindex="0" role="region" aria-labelledby="tabla-ptr">
+                            <table class="table iv-table">
+                                <caption id="tabla-ptr">IP адреси и имена от обратните заявки</caption>
+                                <thead>
+                                    <tr><th scope="col">IPv4 адрес (A)</th><th scope="col">Свързано име (PTR)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><th scope="row" class="text-nowrap"><code>99.86.109.79</code></th><td><code>server-99-86-109-79.<wbr>cdg52.r.<wbr>cloudfront.net.</code></td></tr>
+                                    <tr><th scope="row" class="text-nowrap"><code>99.86.109.34</code></th><td><code>server-99-86-109-34.<wbr>cdg52.r.<wbr>cloudfront.net.</code></td></tr>
+                                    <tr><th scope="row" class="text-nowrap"><code>99.86.109.128</code></th><td><code>server-99-86-109-128.<wbr>cdg52.r.<wbr>cloudfront.net.</code></td></tr>
+                                    <tr><th scope="row" class="text-nowrap"><code>99.86.109.76</code></th><td><code>server-99-86-109-76.<wbr>cdg52.r.<wbr>cloudfront.net.</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="mt-3">Имената на CloudFront сами по себе си не показват къде физически се намира сървърът или на кого принадлежи.</p>
+                        <p>Отговорът <code>NS</code> посочва четири сървъра за имена. Записът <code>SOA</code> съдържа данни за управлението на зоната. Основният сървър е <code>ns-665.awsdns-19.net.</code>, а серийният номер е 1.</p>
+                        <p><code>TTL</code> показва колко дълго може да се използва отговорът, запазен в кеша. В този запис стойността е 7 секунди за адресите и 113 секунди за псевдонима. От нея не може да се определи нито продължителността на посещението, нито кога е публикувана страницата.</p>
+                    </details>
+                </section>
+                <section id="comparacion" class="iv-section iv-panel" aria-labelledby="titulo-comparacion">
+                    <h2 class="iv-section-title" id="titulo-comparacion">Самостоятелна екранна снимка и документирано заснемане</h2>
+                    <p>Екранната снимка е полезна и сама по себе си. Бележките и допълнителните файлове могат да я допълнят. Сравнението показва какво може да се прегледа в двата случая, ако страницата вече се е променила.</p>
+                    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="tabla-comparacion">
+                        <table class="table iv-table align-top">
+                            <caption class="visually-hidden" id="tabla-comparacion">Сравнение на самостоятелна екранна снимка и документирано заснемане на въпрос 4</caption>
+                            <thead>
+                                <tr><th scope="col" class="text-nowrap">Въпрос</th><th scope="col">Самостоятелна екранна снимка</th><th scope="col">IV Browser в примера</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">Какво се вижда?</th><td>Избраният прозорец, екран или област.</td><td>PNG изображението на прозореца, размерите му и режимът на заснемане.</td></tr>
+                                <tr><th scope="row">Коя е страницата?</th><td>Видимата част от адреса и заглавието.</td><td>Пълният адрес и заглавието на документа в JSON и TXT файловете.</td></tr>
+                                <tr><th scope="row">Какво още е запазено?</th><td>Това, което се чете на снимката.</td><td>MHTML копие, в което също се вижда съобщението.</td></tr>
+                                <tr><th scope="row">Кога е заснето?</th><td>Зависи от програмата и данните, които тя записва.</td><td>Времева отметка по UTC от часовника на компютъра и времена на DNS заявките.</td></tr>
+                                <tr><th scope="row">Какво връща DNS?</th><td>За справка е нужен допълнителен запис.</td><td>Данни за резолвера, за получените отговори и за заявките без данни.</td></tr>
+                                <tr><th scope="row">Как са свързани данните?</th><td>Връзката с други източници се описва отделно.</td><td>Общ идентификатор и манифест за сверяване на файловете.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section id="limites" class="iv-section iv-panel iv-prose" aria-labelledby="titulo-limites">
+                    <h2 class="iv-section-title" id="titulo-limites">Възможности и ограничения на метода</h2>
+                    <p>Същото съобщение се вижда в PNG и в MHTML копието. Ако структурата на страницата в браузъра (DOM) е била променена преди заснемането, промяната може да личи и в двата файла. Изображението, адресът, MHTML копието и данните от DNS сами по себе си не удостоверяват, че цялото съдържание е получено без промени от отдалечения сървър.</p>
+                    <p>Документираното заснемане запазва данни, които може да са недостъпни по-късно. Съхраняването и криптографската проверка позволяват да се установи дали файловете продължават да съответстват на надеждни контролни стойности и дали има доказателства за времето. За автентичността на съдържанието при източника са нужни отделни проверки.</p>
+                    <nav class="iv-actions" aria-label="Свързана документация">
+                        <a href="./iv-browser.html#adquisicion" hreflang="bg">Обратно към IV Browser</a>
+                        <a href="../cassandra/peti/bg/index.html" hreflang="bg">Документация на петицията в проект „Касандра“</a>
+                    </nav>
+                </section>
+            </div>
+        </main>
+        <footer class="iv-site-footer">
+          <div class="iv-site-footer-inner">
+            <span class="iv-site-identity">IceVeritas · OSINT и цифрови доказателства</span>
+            <nav class="iv-site-links" aria-label="Канали за контакт">
+              <a href="./index.html" hreflang="bg" title="Начало">Начало</a>
+              <a href="mailto:iv@icedux.com" title="Електронна поща · iv@icedux.com">iv@icedux.com</a>
+              <a href="https://wa.me/33605610689" target="_blank" rel="noopener noreferrer" title="WhatsApp">WhatsApp</a>
+              <a href="https://x.com/ElGranTablero" target="_blank" rel="noopener noreferrer" title="X">X</a>
+              <a href="https://www.facebook.com/web2pal/" target="_blank" rel="noopener noreferrer" title="Facebook">Facebook</a>
+              <a href="https://github.com/IceVeritas/Digital-Data-Suite" target="_blank" rel="noopener noreferrer" title="Хранилище в GitHub">GitHub</a>
+            </nav>
+          </div>
+        </footer>
+    </body>
+</html>
