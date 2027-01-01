@@ -85,7 +85,6 @@
                 </div>
             </div>
         </header>
-<<<<<<< Updated upstream
         <main class="ivb-content iv-site-main">
             <div class="container iv-main-content">
                 <nav class="ivb-toc iv-toc" aria-label="Contenido de la página">
@@ -98,6 +97,7 @@
                 <section id="adquisicion" aria-labelledby="ivb-acq-title" class="iv-section iv-panel">
                     <h2 id="ivb-acq-title" class="iv-section-title">Documentar el contenido y su contexto</h2>
                     <p>IV Browser utiliza un entorno Chromium controlado con perfil separado y herramientas gráficas de Linux X11. El operador selecciona qué desea documentar y puede reunir varias adquisiciones bajo un mismo identificador de registro. Cada captura conserva sus propios identificadores y referencias.</p>
+                    <p><a href="./adquisicion.html" hreflang="es">Cómo se obtiene y documenta una captura: caso PETI</a></p>
                     <div class="ivb-modes">
                         <article>
                             <h3>Página completa</h3>
@@ -115,56 +115,6 @@
                             <h3>Región del escritorio</h3>
                             <p>Permite adquirir una región de la pantalla en X11. El contexto visible puede abarcar elementos que queden fuera del contenido de una página web.</p>
                         </article>
-=======
-        <main class="ivb-content ivb-shell iv-site-main iv-site-main-inner">
-            <nav class="ivb-toc" aria-label="Contenido de la página">
-                <a href="#adquisicion" title="Adquisición">Adquisición</a>
-                <a href="#ingesta" title="Ingesta y custodia">Ingesta y custodia</a>
-                <a href="#verificacion" title="Verificación">Verificación</a>
-                <a id="ejemplo" href="/gobernanza/" title="Gobernanza y moderación digital">Gobernanza y moderación digital</a>
-                <a href="#validacion" title="Validación y límites">Validación y límites</a>
-            </nav>
-            <section id="adquisicion" aria-labelledby="ivb-acq-title">
-                <h2 id="ivb-acq-title">Documentar el contenido y su contexto</h2>
-                <p>IV Browser utiliza un entorno Chromium controlado con perfil separado y herramientas gráficas de Linux X11. El operador selecciona qué desea documentar y puede reunir varias adquisiciones bajo un mismo identificador de registro. Cada captura conserva sus propios identificadores y referencias.</p>
-                <p><a href="./adquisicion.html" hreflang="es">Cómo se obtiene y documenta una captura: caso PETI</a></p>
-                <div class="ivb-modes">
-                    <article>
-                        <h3>Página completa</h3>
-                        <p>Captura el contenido renderizado de la página, también fuera de la zona inicialmente visible, dentro de los límites del navegador y del mecanismo de captura.</p>
-                    </article>
-                    <article>
-                        <h3>Área seleccionada</h3>
-                        <p>Registra la región elegida dentro del contenido de la página cuando solo interesa un fragmento concreto.</p>
-                    </article>
-                    <article>
-                        <h3>Ventana del navegador</h3>
-                        <p>Documenta la ventana de Chromium en X11, incluyendo los elementos visibles de la interfaz y el contenido mostrado.</p>
-                    </article>
-                    <article>
-                        <h3>Región del escritorio</h3>
-                        <p>Permite adquirir una región de la pantalla en X11. El contexto visible puede abarcar elementos que queden fuera del contenido de una página web.</p>
-                    </article>
-                </div>
-                <div class="ivb-split ivb-context">
-                    <div>
-                        <h3>Archivos nativos por captura</h3>
-                        <ul>
-                            <li>
-                                <strong>PNG:</strong> representación visual de lo adquirido.
-                            </li>
-                            <li>
-                                <strong>MHTML:</strong> archivo de página y recursos que Chromium consiga conservar.
-                            </li>
-                            <li>
-                                <strong>JSON:</strong> URL, título, fecha declarada, modo de captura, detalles técnicos y huellas de los archivos.
-                            </li>
-                            <li>
-                                <strong>TXT:</strong> registro documental legible, contexto y observaciones del operador.
-                            </li>
-                        </ul>
-                        <p>El manifiesto de registro v2 indexa los cuatro archivos con sus huellas SHA-256. Puede incluir múltiples capturas y una firma CMS separada.</p>
->>>>>>> Stashed changes
                     </div>
                     <div class="ivb-split ivb-context">
                         <div>
