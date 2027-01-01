@@ -6,7 +6,6 @@
 .ivb-page .ivb-top,.ivb-page .ivb-content,.ivb-page .ivb-foot {--ink:#0c1534;--teal:#08656d;--line:#cbd8e1;--mono:"JetBrains Mono",Consolas,monospace;font-family:Inter,system-ui,sans-serif}
 .ivb-page .ivb-shell {width:min(92%,1140px);margin-inline:auto}
 .ivb-page .ivb-top {background:#0b1030;color:#f5fbff;border-bottom:4px solid #99eff8;padding:1.2rem 0 3.2rem}
-.ivb-page .ivb-nav {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:1.35rem;border-bottom:1px solid #36425b}
 .ivb-page .ivb-brand {display:inline-flex;align-items:center;gap:.8rem;color:#fff;text-decoration:none;font:600 .94rem/1.4 var(--mono)}
 .ivb-page .ivb-brand img {width:40px;height:40px;object-fit:contain}
 .ivb-page .ivb-top a:not(.ivb-brand) {color:#a1edf8;text-underline-offset:.25em}
@@ -57,11 +56,6 @@
     .ivb-page .ivb-shell,
     #iv-browser .ivb-wrap {
         width: min(94%, 1140px);
-    }
-
-    .ivb-page .ivb-nav {
-        padding-bottom: 1rem;
-        gap: 0.5rem 1rem;
     }
 
     .ivb-page .ivb-hero h1 {
@@ -1960,6 +1954,16 @@ body.cassandra-page {
   }
 }
 
+/* Separador bajo la identidad y los controles de la cabecera. */
+.iv-site-header .iv-common-header {
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid #36425b;
+}
+
+@media (max-width: 575.98px) {
+  .iv-site-header .iv-common-header { padding-bottom: 1rem; }
+}
+
 /* Navegación principal de todas las cabeceras, incluidas las publicaciones. */
 .iv-main-nav.navbar-dark {
   --bs-navbar-color: var(--iv-text, #fff);
@@ -1969,16 +1973,12 @@ body.cassandra-page {
   font-family: var(--iv-font-mono, var(--iv-mono, "JetBrains Mono", monospace));
 }
 
-:is(.cs-header, .ivb-top) .iv-main-nav {
+:is(.cs-header, .ivb-top, .iv-annex-header) .iv-main-nav {
   margin-block-start: 1.5rem;
 }
 
 .iv-publication .iv-main-nav {
   margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.iv-annex-bar .iv-main-nav {
-  flex-basis: 100%;
 }
 
 .iv-common-header > a.iv-cassandra,
