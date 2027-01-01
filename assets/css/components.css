@@ -1601,7 +1601,7 @@ body.cassandra-page {
     }
   }
 
-  /* Este anexo usa la medida de la cabecera sin incorporar Bootstrap. */
+  /* El anexo conserva el ancho de lectura de la cabecera. */
   .iv-bg-annex .iv-main-content {
     width: 100%;
     max-width: var(--iv-header-shell);
@@ -1702,48 +1702,6 @@ body.cassandra-page {
     white-space: nowrap;
   }
 
-  .iv-common-header > a.iv-cassandra,
-  .iv-main-nav .navbar-nav .nav-link {
-    display: block;
-    padding: .5rem .85rem;
-    border: 1px solid #70829f;
-    border-radius: .3rem;
-  }
-
-  .iv-cassandra small,
-  .iv-main-nav .nav-link small {
-    display: block;
-    font-size: .875rem;
-    font-weight: 400;
-  }
-
-  .iv-common-header :is(.iv-home-link, .iv-languages a, .iv-cassandra):hover,
-  .iv-main-nav .nav-link:hover {
-    text-decoration: underline;
-    text-underline-offset: .2em;
-  }
-
-  /* Menú principal de la portada. */
-  .iv-main-nav.navbar-dark {
-    --bs-navbar-color: var(--iv-text);
-    --bs-navbar-hover-color: var(--iv-text);
-  }
-
-  .iv-main-nav .nav-link {
-    font-size: var(--iv-font-base);
-    font-weight: var(--iv-font-weight-semibold);
-    line-height: 1.45;
-  }
-
-  .iv-main-nav .navbar-toggler {
-    min-block-size: 44px;
-  }
-
-  .iv-main-nav :is(.nav-link, .navbar-toggler):focus {
-    box-shadow: none;
-  }
-
-  .iv-main-nav .navbar-toggler:focus-visible,
   .iv-common-header a:focus-visible,
   .iv-home .iv-site-header a:focus-visible,
   .iv-home .iv-site-footer a:focus-visible {
@@ -2000,6 +1958,83 @@ body.cassandra-page {
       margin-inline-start: 0;
     }
   }
+}
+
+/* Navegación principal de todas las cabeceras, incluidas las publicaciones. */
+.iv-main-nav.navbar-dark {
+  --bs-navbar-color: var(--iv-text, #fff);
+  font-family: var(--iv-font-mono, var(--iv-mono, "JetBrains Mono", monospace));
+}
+
+:is(.cs-header, .ivb-top) .iv-main-nav {
+  margin-block-start: 1.5rem;
+}
+
+.iv-publication .iv-main-nav {
+  margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.iv-annex-bar .iv-main-nav {
+  flex-basis: 100%;
+}
+
+.iv-common-header > a.iv-cassandra,
+.iv-main-nav .navbar-nav a.nav-link {
+  display: block;
+  padding: .5rem .85rem;
+  border: 1px solid #70829f;
+  border-radius: .3rem;
+}
+
+.iv-main-nav .navbar-nav a.nav-link {
+  color: var(--bs-navbar-color);
+  font-size: var(--iv-font-base, 1rem);
+  font-weight: var(--iv-font-weight-semibold, 600);
+  line-height: 1.45;
+}
+
+.iv-cassandra small,
+.iv-main-nav .nav-link small {
+  display: block;
+  font-size: var(--iv-font-sm, .875rem);
+  font-weight: var(--iv-font-weight-normal, 400);
+}
+
+.iv-main-nav .navbar-nav .nav-link.active {
+  color: var(--cs-navy, #0b1030);
+  background-color: var(--cs-cyan-soft, var(--iv-accent-hover, #b5fcfe));
+  border-color: var(--cs-cyan-soft, var(--iv-accent-hover, #b5fcfe));
+}
+
+:where(html:not(.iv-publication)) .iv-common-header :is(.iv-home-link, .iv-languages a, .iv-cassandra):hover,
+.iv-main-nav .nav-link:hover,
+.iv-main-nav .nav-link.active span {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.iv-main-nav .navbar-toggler {
+  min-block-size: 44px;
+}
+
+.iv-main-nav :is(.nav-link, .navbar-toggler):focus {
+  box-shadow: none;
+}
+
+.iv-main-nav :is(.nav-link, .navbar-toggler):focus-visible {
+  outline: 3px solid #a0f4fc;
+  outline-offset: 3px;
+}
+
+@media (min-width: 992px) {
+  .iv-main-nav .navbar-nav a.nav-link,
+  .iv-main-nav .nav-link small {
+    font-size: .65rem;
+  }
+}
+
+@media print {
+  .iv-main-nav { display: none; }
 }
 
 /* Solo la demostración SHA-256. Los selectores ivb-* también son contratos del script. */

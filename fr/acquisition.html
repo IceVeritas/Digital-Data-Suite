@@ -32,6 +32,7 @@
         <link rel="stylesheet" href="../assets/css/bootstrap.css">
         <link rel="stylesheet" href="../assets/css/iceveritas.css">
         <link rel="stylesheet" href="../assets/css/components.css">
+        <script defer src="../assets/js/bootstrap.bundle.min.js"></script>
     </head>
     <body class="ivb-page iv-site-page">
         <a class="iv-skip" href="#contenido">Aller au contenu principal</a>
@@ -39,10 +40,6 @@
             <div class="ivb-shell iv-site-container">
                 <div class="ivb-nav iv-site-bar iv-common-header">
                     <a class="ice-veritas-logo" href="./index.html" title="IceVeritas · Accueil"><img src="../assets/img/logo/iceveritas_isotipo_transparente_92_92.png" width="40" height="40" alt="">IceVeritas OSINT et logiciels</a>
-                    <a class="iv-cassandra" href="../cassandra/fr/index.html" hreflang="fr" title="PROJECT CASSANDRA · Technologie et engagement citoyen">
-                        <span lang="en">PROJECT CASSANDRA</span>
-                        <small>Technologie et engagement citoyen</small>
-                    </a>
                     <div class="iv-header-tools">
                       <a class="iv-home-link" href="./iv-browser.html" hreflang="fr" title="Retour à IV Browser"><span aria-hidden="true">←</span>&nbsp;IV Browser</a>
                       <nav class="iv-contact-icons" aria-label="Moyens de contact">
@@ -66,6 +63,29 @@
                         <dd class="font-monospace text-break">EU-PETI-0007-CAP-0001</dd>
                     </dl>
                 </div>
+
+                <!-- Navigation principale -->
+                <nav class="navbar navbar-expand-lg navbar-dark p-0 iv-main-nav" aria-label="Navigation principale">
+                    <button class="navbar-toggler rounded-0 border-secondary" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#mainNavigation"
+                            aria-controls="mainNavigation" aria-expanded="false"
+                            aria-label="Afficher ou masquer le menu principal" title="Afficher ou masquer le menu principal">
+                        <span class="navbar-toggler-icon"></span>
+                        <span class="ms-2 small">MENU</span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mainNavigation">
+                        <div class="navbar-nav gap-3 pt-3 pt-lg-0">
+                            <a class="nav-link" href="/cassandra/fr/" hreflang="fr" title="PROJECT CASSANDRA · UE · XXIᵉ siècle">
+                                <span lang="en">PROJECT CASSANDRA</span>
+                                <small>UE · XXIᵉ siècle</small>
+                            </a>
+                            <a class="nav-link active" href="/fr/iv-browser.html" hreflang="fr" aria-current="location" title="IV BROWSER · Préservation numérique">
+                                <span lang="en">IV BROWSER</span>
+                                <small>Préservation numérique</small>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
             </div>
         </header>
         <main class="ivb-content iv-site-main" id="contenido" tabindex="-1">

@@ -43,13 +43,13 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
         <script defer src="../assets/js/iv-browser-merkle.js"></script>
+        <script defer src="../assets/js/bootstrap.bundle.min.js"></script>
     </head>
     <body class="ivb-page iv-site-page">
         <header class="ivb-top iv-site-header">
             <div class="ivb-shell iv-site-container">
                 <div class="ivb-nav iv-site-bar iv-common-header">
                     <a class="ice-veritas-logo" href="./index.html" hreflang="bg" title="IceVeritas · Начало"><img src="../assets/img/logo/iceveritas_isotipo_transparente_92_92.png" width="40" height="40" alt="">IceVeritas OSINT и Софтуер</a>
-                    <a class="iv-cassandra" href="../cassandra/bg/index.html" hreflang="bg" title="PROJECT CASSANDRA · Технологии и обществена кауза"> <span lang="en">PROJECT CASSANDRA</span> <small>Технологии и обществена кауза</small> </a>
                     <div class="iv-header-tools">
                         <nav class="iv-languages" aria-label="Избор на език">
                             <a href="../data/iv_browser/" lang="es" hreflang="es" aria-label="Español (ES)" title="Español">ES</a>
@@ -87,6 +87,29 @@
                         <dd>Цялост · Merkle · CMS / X.509 · RFC 3161 · OpenTimestamps</dd>
                     </dl>
                 </div>
+
+                <!-- Основна навигация -->
+                <nav class="navbar navbar-expand-lg navbar-dark p-0 iv-main-nav" aria-label="Основна навигация">
+                    <button class="navbar-toggler rounded-0 border-secondary" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#mainNavigation"
+                            aria-controls="mainNavigation" aria-expanded="false"
+                            aria-label="Показване или скриване на главното меню" title="Показване или скриване на главното меню">
+                        <span class="navbar-toggler-icon"></span>
+                        <span class="ms-2 small">МЕНЮ</span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mainNavigation">
+                        <div class="navbar-nav gap-3 pt-3 pt-lg-0">
+                            <a class="nav-link" href="/cassandra/bg/" hreflang="bg" title="PROJECT CASSANDRA · ЕС · XXI век">
+                                <span lang="en">PROJECT CASSANDRA</span>
+                                <small>ЕС · XXI век</small>
+                            </a>
+                            <a class="nav-link active" href="/bg/iv-browser.html" hreflang="bg" aria-current="page" title="IV BROWSER · Цифрово съхранение">
+                                <span lang="en">IV BROWSER</span>
+                                <small>Цифрово съхранение</small>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
             </div>
         </header>
         <main class="ivb-content iv-site-main">
