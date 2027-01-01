@@ -1,0 +1,3349 @@
+{
+  "schema": "iceveritas.merkle_tree.v1",
+  "project": "GigaVeritas-Digital-Data-Suite",
+  "brand": "IceVeritas",
+  "author": "Atanas Bozhidarov Atanasov",
+  "program_version": "Merkle Tree V1.0.1",
+  "hash_algorithm": "SHA-256 (RFC 6962 domain-separated: 0x00 leaf / 0x01 node)",
+  "generated_utc": "2026-12-29T13:08:50.075319Z",
+  "run_id": "65cfd258-cbc3-4c00-856b-58631973d44f",
+  "source_manifest": {
+    "filename": "ingesta_manifest.json",
+    "schema": "iceveritas.almaz.ingesta.v1",
+    "audit_id": "20261229T125856Z_d552b4f8",
+    "manifest_sha256": "3473b334216344016243a5e70a736eaf730472e6143e90dcf8763708325255a5",
+    "source_html_sha256": null
+  },
+  "merkle_root": "8cc06ef021251a7f1ed3affbfc26bd647b2914bfd906658eb15a22e32a0b5952",
+  "leaf_count": 73,
+  "tree_depth": 7,
+  "records_index": {
+    "EU-PETI-0001": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      64,
+      65,
+      66
+    ],
+    "EU-PETI-0002": [
+      6,
+      7,
+      34,
+      35,
+      36,
+      37,
+      38,
+      67
+    ],
+    "EU-PETI-0003": [
+      8,
+      9,
+      39,
+      40,
+      41,
+      42,
+      43,
+      68
+    ],
+    "EU-PETI-0004": [
+      10,
+      11,
+      44,
+      45,
+      46,
+      47,
+      48,
+      69
+    ],
+    "EU-PETI-0005": [
+      12,
+      13,
+      49,
+      50,
+      51,
+      52,
+      53,
+      70
+    ],
+    "EU-PETI-0006": [
+      14,
+      15,
+      54,
+      55,
+      56,
+      57,
+      58,
+      71
+    ],
+    "EU-PETI-0007": [
+      16,
+      17,
+      59,
+      60,
+      61,
+      62,
+      63,
+      72
+    ],
+    "__SESSION__": [
+      18,
+      20
+    ],
+    "__MANIFEST_DOCUMENT__": [
+      19
+    ]
+  },
+  "entries": [
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "caf92b12b1930c31ee90587e8f1bcd411ab1c470b92fdf3e838b6d0f3b8c64e7",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0001_window.pdf",
+      "artifact_path": "derivatives/EU-PETI-0001/EU-PETI-0001-CAP-0001_window.pdf",
+      "artifact_sha256": "6139da623d47c10c3a0f45d6bf271c3da6b50a94d1ffd0f30046bc1f4112fafa",
+      "leaf_index": 0,
+      "leaf_hash": "a683727ce872855a535b89a00d1c2d6e161243548f0d5e1fd6129d0ea040febd",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "b153bb1b8fd6283e31b3bb2ec99b133004afea6fc9c43a8542011bb28c3d4e4a"
+        },
+        {
+          "position": "right",
+          "hash": "1d39ad1caa5e80ffeebb3f2484a4cdff2bc536d875ee1a32fa6bc6d260172cd8"
+        },
+        {
+          "position": "right",
+          "hash": "ec3519f3c3cf4a6af064a757059e76bad55ecb90e8e444c60ef1c0fae63cebf4"
+        },
+        {
+          "position": "right",
+          "hash": "923ac15ecfc4d3b73cffa203109b0e386ad98b49d8c4675a8bc7f1bbaac6a6a4"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "4653ab845188e5081de968818b634febd15bf9b03f9ce49fb2737d4c40a019a0",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0001_window.png.conversion.json",
+      "artifact_path": "derivatives/EU-PETI-0001/EU-PETI-0001-CAP-0001_window.png.conversion.json",
+      "artifact_sha256": "0b5b0eacf81412fd02204c3377335dc4fc51fc366405c48a8bcced87d2df34d4",
+      "leaf_index": 1,
+      "leaf_hash": "b153bb1b8fd6283e31b3bb2ec99b133004afea6fc9c43a8542011bb28c3d4e4a",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "a683727ce872855a535b89a00d1c2d6e161243548f0d5e1fd6129d0ea040febd"
+        },
+        {
+          "position": "right",
+          "hash": "1d39ad1caa5e80ffeebb3f2484a4cdff2bc536d875ee1a32fa6bc6d260172cd8"
+        },
+        {
+          "position": "right",
+          "hash": "ec3519f3c3cf4a6af064a757059e76bad55ecb90e8e444c60ef1c0fae63cebf4"
+        },
+        {
+          "position": "right",
+          "hash": "923ac15ecfc4d3b73cffa203109b0e386ad98b49d8c4675a8bc7f1bbaac6a6a4"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0002",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "e21828f17a0f579af051c10051c0fe5311bf9025e83429d2f2188a4c9a335747",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0002_window.pdf",
+      "artifact_path": "derivatives/EU-PETI-0001/EU-PETI-0001-CAP-0002_window.pdf",
+      "artifact_sha256": "624ceb009c4532f4cfffcf66f9b7744766bbc50e9f106fe386105326ec9558d3",
+      "leaf_index": 2,
+      "leaf_hash": "bcc93b45aa40b40d91739b26ee36b207e82b6e18340b909eb2baea0fb8786b50",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "c68cdade41ccd3f49f5c189a1ce4eff2279c1d7fc0a43ee341f911dda7d18c8d"
+        },
+        {
+          "position": "left",
+          "hash": "8ea7685062c92c99ca9d35a160bb0c92dbfd3cfaab13278f6368ed1f77a1f600"
+        },
+        {
+          "position": "right",
+          "hash": "ec3519f3c3cf4a6af064a757059e76bad55ecb90e8e444c60ef1c0fae63cebf4"
+        },
+        {
+          "position": "right",
+          "hash": "923ac15ecfc4d3b73cffa203109b0e386ad98b49d8c4675a8bc7f1bbaac6a6a4"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0002",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "5645d74be5cec4473c3cef7d83439f04f35a98d6defb10ed9445051ef189ec59",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0002_window.png.conversion.json",
+      "artifact_path": "derivatives/EU-PETI-0001/EU-PETI-0001-CAP-0002_window.png.conversion.json",
+      "artifact_sha256": "3c0418add74fa899b9c66bc87120d5d632ac0ce72f5e126f554f4e99f7a9c6e4",
+      "leaf_index": 3,
+      "leaf_hash": "c68cdade41ccd3f49f5c189a1ce4eff2279c1d7fc0a43ee341f911dda7d18c8d",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "bcc93b45aa40b40d91739b26ee36b207e82b6e18340b909eb2baea0fb8786b50"
+        },
+        {
+          "position": "left",
+          "hash": "8ea7685062c92c99ca9d35a160bb0c92dbfd3cfaab13278f6368ed1f77a1f600"
+        },
+        {
+          "position": "right",
+          "hash": "ec3519f3c3cf4a6af064a757059e76bad55ecb90e8e444c60ef1c0fae63cebf4"
+        },
+        {
+          "position": "right",
+          "hash": "923ac15ecfc4d3b73cffa203109b0e386ad98b49d8c4675a8bc7f1bbaac6a6a4"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0003",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "0428ce6bf03deee67204832fb3dd436d5802107b7103ec9bb4048c806d064230",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0003_window.pdf",
+      "artifact_path": "derivatives/EU-PETI-0001/EU-PETI-0001-CAP-0003_window.pdf",
+      "artifact_sha256": "4a259c5e6c2255d56ea67da5825361aaf45d1496e75a45b43dd7956ce6dba006",
+      "leaf_index": 4,
+      "leaf_hash": "14aa5a924b7501f56244ceec42165037333d8072f52a486a6b53d96bd34a2584",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "66ad67bedf2a74671f3b07eaa3f95040b7850dff9f498f26d299b703cc065a04"
+        },
+        {
+          "position": "right",
+          "hash": "1c9ae091a9de147e58a6ade5efd996672e06151077fc08ec6032d9ae0cbf7aaa"
+        },
+        {
+          "position": "left",
+          "hash": "a2c5b73eec9b0c5e7511be43c540b0e5bc7433dd179b50f0f4566af33be00a7b"
+        },
+        {
+          "position": "right",
+          "hash": "923ac15ecfc4d3b73cffa203109b0e386ad98b49d8c4675a8bc7f1bbaac6a6a4"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0003",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "30b658ae6ec151583c5bd81760265bc8e48dd8a12e5b0e64bc3024e563852ce5",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0003_window.png.conversion.json",
+      "artifact_path": "derivatives/EU-PETI-0001/EU-PETI-0001-CAP-0003_window.png.conversion.json",
+      "artifact_sha256": "f3e9f3bea87fd06c3309ba21552c1624460e9ccd8d21e0d28ff9195f73e1afa6",
+      "leaf_index": 5,
+      "leaf_hash": "66ad67bedf2a74671f3b07eaa3f95040b7850dff9f498f26d299b703cc065a04",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "14aa5a924b7501f56244ceec42165037333d8072f52a486a6b53d96bd34a2584"
+        },
+        {
+          "position": "right",
+          "hash": "1c9ae091a9de147e58a6ade5efd996672e06151077fc08ec6032d9ae0cbf7aaa"
+        },
+        {
+          "position": "left",
+          "hash": "a2c5b73eec9b0c5e7511be43c540b0e5bc7433dd179b50f0f4566af33be00a7b"
+        },
+        {
+          "position": "right",
+          "hash": "923ac15ecfc4d3b73cffa203109b0e386ad98b49d8c4675a8bc7f1bbaac6a6a4"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0002",
+      "capture_id": "EU-PETI-0002-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "824d8506ea72c927d63e1473067bb1890fefcd6f5d5c58611e318c85f63fb3e0",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0002/EU-PETI-0002-CAP-0001_window.pdf",
+      "artifact_path": "derivatives/EU-PETI-0002/EU-PETI-0002-CAP-0001_window.pdf",
+      "artifact_sha256": "15c5557c4d8362f905b2aed90451e73b4db46f6b514eb7293d009a56d1239617",
+      "leaf_index": 6,
+      "leaf_hash": "0c9d688335a06538f7ebb80ded7be8af98fc0a5c7d3671e785fa910bd34a4b00",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "55ccfd3b068ca5a1de31379f4422ea5f6e27b74ecfbe3faeaa01e8b7cf97b5b9"
+        },
+        {
+          "position": "left",
+          "hash": "3e63ae27c072e3ccb3a29cbb2fe2779d5ba4289ceed468b10a6aed5ab367fdaa"
+        },
+        {
+          "position": "left",
+          "hash": "a2c5b73eec9b0c5e7511be43c540b0e5bc7433dd179b50f0f4566af33be00a7b"
+        },
+        {
+          "position": "right",
+          "hash": "923ac15ecfc4d3b73cffa203109b0e386ad98b49d8c4675a8bc7f1bbaac6a6a4"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0002",
+      "capture_id": "EU-PETI-0002-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "5122b73c01739fa39149142041e3c4331e4ce87697e5f81893b9344a08c17eae",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0002/EU-PETI-0002-CAP-0001_window.png.conversion.json",
+      "artifact_path": "derivatives/EU-PETI-0002/EU-PETI-0002-CAP-0001_window.png.conversion.json",
+      "artifact_sha256": "2fc1498182326c444f828b9755e71a33529abfa77f0576fa00799a6fac194358",
+      "leaf_index": 7,
+      "leaf_hash": "55ccfd3b068ca5a1de31379f4422ea5f6e27b74ecfbe3faeaa01e8b7cf97b5b9",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "0c9d688335a06538f7ebb80ded7be8af98fc0a5c7d3671e785fa910bd34a4b00"
+        },
+        {
+          "position": "left",
+          "hash": "3e63ae27c072e3ccb3a29cbb2fe2779d5ba4289ceed468b10a6aed5ab367fdaa"
+        },
+        {
+          "position": "left",
+          "hash": "a2c5b73eec9b0c5e7511be43c540b0e5bc7433dd179b50f0f4566af33be00a7b"
+        },
+        {
+          "position": "right",
+          "hash": "923ac15ecfc4d3b73cffa203109b0e386ad98b49d8c4675a8bc7f1bbaac6a6a4"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0003",
+      "capture_id": "EU-PETI-0003-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "5786e241a38cfab382e852cc622ff8644048ad5bbb587bc707371cb99b9c038e",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0003/EU-PETI-0003-CAP-0001_window.pdf",
+      "artifact_path": "derivatives/EU-PETI-0003/EU-PETI-0003-CAP-0001_window.pdf",
+      "artifact_sha256": "8313e518c03e5a4475355efee2d4c8e555808104f10fe0347f87b46ff69a7320",
+      "leaf_index": 8,
+      "leaf_hash": "b91a149375bea551ff7175830cf0b40457315d6b019a31c3ef663dc101adac2f",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "1e950173ef542e20692e4ca2070a773986285160d23e0ace1d8f32ccbb0ce5d1"
+        },
+        {
+          "position": "right",
+          "hash": "75c1f6c3f34ca93fd235bdda16026a54f5f34a8874bafd3904e6a8819e20df05"
+        },
+        {
+          "position": "right",
+          "hash": "7e984a0dd5dbcbc19c046f34cfab23f517cb647692905ee1f559b2eed9080b61"
+        },
+        {
+          "position": "left",
+          "hash": "9b1dc36159d9355ae679a06bba85616669b844e9c5691d9b20abb123d0406eb5"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0003",
+      "capture_id": "EU-PETI-0003-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "342e8b7b1c8f118173a394df66ec7f0a3ca0a92abbdbc4bce272561fe30ce109",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0003/EU-PETI-0003-CAP-0001_window.png.conversion.json",
+      "artifact_path": "derivatives/EU-PETI-0003/EU-PETI-0003-CAP-0001_window.png.conversion.json",
+      "artifact_sha256": "d5b68e3abf5af2cb4565c696b80fd2b0e40f2f5be76675ec1ce443a5e7096c38",
+      "leaf_index": 9,
+      "leaf_hash": "1e950173ef542e20692e4ca2070a773986285160d23e0ace1d8f32ccbb0ce5d1",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "b91a149375bea551ff7175830cf0b40457315d6b019a31c3ef663dc101adac2f"
+        },
+        {
+          "position": "right",
+          "hash": "75c1f6c3f34ca93fd235bdda16026a54f5f34a8874bafd3904e6a8819e20df05"
+        },
+        {
+          "position": "right",
+          "hash": "7e984a0dd5dbcbc19c046f34cfab23f517cb647692905ee1f559b2eed9080b61"
+        },
+        {
+          "position": "left",
+          "hash": "9b1dc36159d9355ae679a06bba85616669b844e9c5691d9b20abb123d0406eb5"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0004",
+      "capture_id": "EU-PETI-0004-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "d6aabce0a96df9c867e14ccca8992690056371770f40b09113a08586b4770446",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0004/EU-PETI-0004-CAP-0001_window.pdf",
+      "artifact_path": "derivatives/EU-PETI-0004/EU-PETI-0004-CAP-0001_window.pdf",
+      "artifact_sha256": "96ff6a68ae6c68c73e66f3eab5c4d75de4af813550085e26c3d33d49391aaf87",
+      "leaf_index": 10,
+      "leaf_hash": "7908e62f185f259412348a2e0ccf7f66b28162e5d8c000fc02ead288b268a747",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "367481f8b8bfcdeeef5bfacb5d713fe65312cfd263cc33a27cf6a5533d23fec6"
+        },
+        {
+          "position": "left",
+          "hash": "526f23fbcb60bc135f78aa0d997a079c741c51b1eb92321f5fd38c055b0e7164"
+        },
+        {
+          "position": "right",
+          "hash": "7e984a0dd5dbcbc19c046f34cfab23f517cb647692905ee1f559b2eed9080b61"
+        },
+        {
+          "position": "left",
+          "hash": "9b1dc36159d9355ae679a06bba85616669b844e9c5691d9b20abb123d0406eb5"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0004",
+      "capture_id": "EU-PETI-0004-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "05b1cf7ff4393d8af5014804ae48a1a8cc1f27e055392edf3ab4bdebd6119949",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0004/EU-PETI-0004-CAP-0001_window.png.conversion.json",
+      "artifact_path": "derivatives/EU-PETI-0004/EU-PETI-0004-CAP-0001_window.png.conversion.json",
+      "artifact_sha256": "4db6eb697a817eb537e58d595ae9c119fd13e32cd018ec58cedf5f6ab49e9504",
+      "leaf_index": 11,
+      "leaf_hash": "367481f8b8bfcdeeef5bfacb5d713fe65312cfd263cc33a27cf6a5533d23fec6",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "7908e62f185f259412348a2e0ccf7f66b28162e5d8c000fc02ead288b268a747"
+        },
+        {
+          "position": "left",
+          "hash": "526f23fbcb60bc135f78aa0d997a079c741c51b1eb92321f5fd38c055b0e7164"
+        },
+        {
+          "position": "right",
+          "hash": "7e984a0dd5dbcbc19c046f34cfab23f517cb647692905ee1f559b2eed9080b61"
+        },
+        {
+          "position": "left",
+          "hash": "9b1dc36159d9355ae679a06bba85616669b844e9c5691d9b20abb123d0406eb5"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0005",
+      "capture_id": "EU-PETI-0005-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "55cb6de0b8b8e59c8fd23af74d92aadfa668af940a9c93b6fb9598deca05e6a1",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0005/EU-PETI-0005-CAP-0001_window.pdf",
+      "artifact_path": "derivatives/EU-PETI-0005/EU-PETI-0005-CAP-0001_window.pdf",
+      "artifact_sha256": "55afb69a6a816b4028622030f1e5aa3b300a38159005d94bb7357629d323b901",
+      "leaf_index": 12,
+      "leaf_hash": "7fdd57dae04b1cde1ad0398df689de47f5b92957611a17ff67ade2e54a54217c",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "9f430f5fae153f7e81335a83f75f96489388f0213337ced0aa55d8f70ff662eb"
+        },
+        {
+          "position": "right",
+          "hash": "19d83ba4f6f27eff03b1f752efa1835e4b4ec92c6f4118f4dd47ea7a4a965c79"
+        },
+        {
+          "position": "left",
+          "hash": "6118ee9acf9f4ddb222b02450bafd8e04aded7b27846091a9a20a12cf7db1e02"
+        },
+        {
+          "position": "left",
+          "hash": "9b1dc36159d9355ae679a06bba85616669b844e9c5691d9b20abb123d0406eb5"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0005",
+      "capture_id": "EU-PETI-0005-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "c1f52c9c899f6a87851942eb1b10f4b37134235ae3cd4a86a538a16342fe0b54",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0005/EU-PETI-0005-CAP-0001_window.png.conversion.json",
+      "artifact_path": "derivatives/EU-PETI-0005/EU-PETI-0005-CAP-0001_window.png.conversion.json",
+      "artifact_sha256": "149b0a5e035b760f3c907639f357b8215d128dfb7bc62f91c247cbd1c94576eb",
+      "leaf_index": 13,
+      "leaf_hash": "9f430f5fae153f7e81335a83f75f96489388f0213337ced0aa55d8f70ff662eb",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "7fdd57dae04b1cde1ad0398df689de47f5b92957611a17ff67ade2e54a54217c"
+        },
+        {
+          "position": "right",
+          "hash": "19d83ba4f6f27eff03b1f752efa1835e4b4ec92c6f4118f4dd47ea7a4a965c79"
+        },
+        {
+          "position": "left",
+          "hash": "6118ee9acf9f4ddb222b02450bafd8e04aded7b27846091a9a20a12cf7db1e02"
+        },
+        {
+          "position": "left",
+          "hash": "9b1dc36159d9355ae679a06bba85616669b844e9c5691d9b20abb123d0406eb5"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0006",
+      "capture_id": "EU-PETI-0006-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "36d322f24f9d6b38231b32651cd8efe26c6b137e7f886d6f4f8bcbfddb090fea",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0006/EU-PETI-0006-CAP-0001_window.pdf",
+      "artifact_path": "derivatives/EU-PETI-0006/EU-PETI-0006-CAP-0001_window.pdf",
+      "artifact_sha256": "e1cd24af98d30cb35fddaa10fef3e179f80bdea64fb4b217e8f2af59a5d89964",
+      "leaf_index": 14,
+      "leaf_hash": "1c60c5d82240743b32e318e7660e1d260c30a46403f0543a2001c80694e671f4",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "ea8f64a5de267755f62805ce204dacbd73f6cdae4bfb7e6e692809f1372f7858"
+        },
+        {
+          "position": "left",
+          "hash": "84b2990ed5532497a3ddcb07ec950885e80972f470bea56d5315366ddeb43af5"
+        },
+        {
+          "position": "left",
+          "hash": "6118ee9acf9f4ddb222b02450bafd8e04aded7b27846091a9a20a12cf7db1e02"
+        },
+        {
+          "position": "left",
+          "hash": "9b1dc36159d9355ae679a06bba85616669b844e9c5691d9b20abb123d0406eb5"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0006",
+      "capture_id": "EU-PETI-0006-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "cf6b9e61f12ce77ea97e99b670d785023ad622bada6db6135feb02cddec69507",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0006/EU-PETI-0006-CAP-0001_window.png.conversion.json",
+      "artifact_path": "derivatives/EU-PETI-0006/EU-PETI-0006-CAP-0001_window.png.conversion.json",
+      "artifact_sha256": "a2cbe544849a0736c22343b0d341767f4ecf13197782ccb5dcd059b343624a81",
+      "leaf_index": 15,
+      "leaf_hash": "ea8f64a5de267755f62805ce204dacbd73f6cdae4bfb7e6e692809f1372f7858",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "1c60c5d82240743b32e318e7660e1d260c30a46403f0543a2001c80694e671f4"
+        },
+        {
+          "position": "left",
+          "hash": "84b2990ed5532497a3ddcb07ec950885e80972f470bea56d5315366ddeb43af5"
+        },
+        {
+          "position": "left",
+          "hash": "6118ee9acf9f4ddb222b02450bafd8e04aded7b27846091a9a20a12cf7db1e02"
+        },
+        {
+          "position": "left",
+          "hash": "9b1dc36159d9355ae679a06bba85616669b844e9c5691d9b20abb123d0406eb5"
+        },
+        {
+          "position": "right",
+          "hash": "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0007",
+      "capture_id": "EU-PETI-0007-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "8743145054135ad245f5e8b92447197323e0e2f3d5d67279c9e4ccb91605bc91",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0007/EU-PETI-0007-CAP-0001_window.pdf",
+      "artifact_path": "derivatives/EU-PETI-0007/EU-PETI-0007-CAP-0001_window.pdf",
+      "artifact_sha256": "06fa3e3aefc0eee5f06cb29375c9246b78bf11f323d81651ed565bf039f45189",
+      "leaf_index": 16,
+      "leaf_hash": "3117de93c4c248abdddec3209a6600972f73a470bd127af138466eb1ba0dbe3b",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "1938db520902990332317943352d0897f0bfc38eaaa292bfcf8d245b83674099"
+        },
+        {
+          "position": "right",
+          "hash": "6767b37de7366a9baf35cdf4cdfb970c519959a823f662ff43ca6569d0fd2c39"
+        },
+        {
+          "position": "right",
+          "hash": "3ac76d6078424f8fa46f18275b84bae5e6086a861a4b744e18daa4d21045b513"
+        },
+        {
+          "position": "right",
+          "hash": "add3071df039ed9230f6896d68c85a3a2e271a0188fc253eaa2da0480b9614f9"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0007",
+      "capture_id": "EU-PETI-0007-CAP-0001",
+      "artifact_type": "DERIVATIVE",
+      "artifact_id": "9fb2e28e306b55cc1454958db289e4827a3189491d7826b90007e31ff9feeac9",
+      "location": "derivatives",
+      "relative_path": "EU-PETI-0007/EU-PETI-0007-CAP-0001_window.png.conversion.json",
+      "artifact_path": "derivatives/EU-PETI-0007/EU-PETI-0007-CAP-0001_window.png.conversion.json",
+      "artifact_sha256": "505a3e552c1736a5a7aebd32c18616b36f8a78d37d15459736149f0d71688e1e",
+      "leaf_index": 17,
+      "leaf_hash": "1938db520902990332317943352d0897f0bfc38eaaa292bfcf8d245b83674099",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "3117de93c4c248abdddec3209a6600972f73a470bd127af138466eb1ba0dbe3b"
+        },
+        {
+          "position": "right",
+          "hash": "6767b37de7366a9baf35cdf4cdfb970c519959a823f662ff43ca6569d0fd2c39"
+        },
+        {
+          "position": "right",
+          "hash": "3ac76d6078424f8fa46f18275b84bae5e6086a861a4b744e18daa4d21045b513"
+        },
+        {
+          "position": "right",
+          "hash": "add3071df039ed9230f6896d68c85a3a2e271a0188fc253eaa2da0480b9614f9"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "__SESSION__",
+      "capture_id": null,
+      "artifact_type": "CUSTODY_LOG",
+      "artifact_id": "2c92a2552117d029cfff995ddc5c00d7b8542b25d0ae7ec3cef6a5f58c179ce9",
+      "location": "run",
+      "relative_path": "ingesta_custody_log.jsonl",
+      "artifact_path": "ingesta_custody_log.jsonl",
+      "artifact_sha256": "e2bce0102813f66c7343fcd14652227d3f91ef9e76e65ea66b082cd09efa91e0",
+      "leaf_index": 18,
+      "leaf_hash": "32dbb6d732d686f4b2721ad4808a172ac6c241142c3b37a447adc362308a9764",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "6daa585bc78572ef037856cf2dad5fa3c92aa80718a96c6a6998dff005dedf2d"
+        },
+        {
+          "position": "left",
+          "hash": "160ef4339a0befe1f6bc52dab746433c3a44cb58e127affcca9135f1bf53016e"
+        },
+        {
+          "position": "right",
+          "hash": "3ac76d6078424f8fa46f18275b84bae5e6086a861a4b744e18daa4d21045b513"
+        },
+        {
+          "position": "right",
+          "hash": "add3071df039ed9230f6896d68c85a3a2e271a0188fc253eaa2da0480b9614f9"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "__MANIFEST_DOCUMENT__",
+      "capture_id": null,
+      "artifact_type": "MANIFEST",
+      "location": "run",
+      "relative_path": "ingesta_manifest.json",
+      "artifact_path": "ingesta_manifest.json",
+      "artifact_sha256": "3473b334216344016243a5e70a736eaf730472e6143e90dcf8763708325255a5",
+      "leaf_index": 19,
+      "leaf_hash": "6daa585bc78572ef037856cf2dad5fa3c92aa80718a96c6a6998dff005dedf2d",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "32dbb6d732d686f4b2721ad4808a172ac6c241142c3b37a447adc362308a9764"
+        },
+        {
+          "position": "left",
+          "hash": "160ef4339a0befe1f6bc52dab746433c3a44cb58e127affcca9135f1bf53016e"
+        },
+        {
+          "position": "right",
+          "hash": "3ac76d6078424f8fa46f18275b84bae5e6086a861a4b744e18daa4d21045b513"
+        },
+        {
+          "position": "right",
+          "hash": "add3071df039ed9230f6896d68c85a3a2e271a0188fc253eaa2da0480b9614f9"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "__SESSION__",
+      "capture_id": null,
+      "artifact_type": "LOG",
+      "artifact_id": "07885612ed9c8a870c290405ca0f9690cb82debe6c4ce3354e736dc901a9a740",
+      "location": "logs",
+      "relative_path": "ingesta_watcher.log",
+      "artifact_path": "logs/ingesta_watcher.log",
+      "artifact_sha256": "b1e7c7dabf9480c939dde93a2ee2b0461c9c56bcdcbf69a8d71101611fad60c1",
+      "leaf_index": 20,
+      "leaf_hash": "c2465a11b94b79c267faf1ee800e616c0b4fc7497a654bc5e771a7f4b4ecb160",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "26b197f16402bdcbdd8edb27af3bf63e09d72c8d70932e910b233fef5e2866f2"
+        },
+        {
+          "position": "right",
+          "hash": "a575e1ac9072e25c0ffe42c527114488e229a1530bfb5127ae9a462eb2fd6022"
+        },
+        {
+          "position": "left",
+          "hash": "9dd3243f45fce9f7e34383d6813fc100847f6d67da19e52af9eb1675b5a1a857"
+        },
+        {
+          "position": "right",
+          "hash": "add3071df039ed9230f6896d68c85a3a2e271a0188fc253eaa2da0480b9614f9"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "b3b799ce318459ef7e485aae4a362e7b7e4d74814686afe2b879d64adc71005c",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0001.meta.json",
+      "artifact_path": "originals/EU-PETI-0001/EU-PETI-0001-CAP-0001.meta.json",
+      "artifact_sha256": "490efdb60662fb0ec2092bed0a4f884ff76541d29a1d5bcf95461f7ad0c281c5",
+      "leaf_index": 21,
+      "leaf_hash": "26b197f16402bdcbdd8edb27af3bf63e09d72c8d70932e910b233fef5e2866f2",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "c2465a11b94b79c267faf1ee800e616c0b4fc7497a654bc5e771a7f4b4ecb160"
+        },
+        {
+          "position": "right",
+          "hash": "a575e1ac9072e25c0ffe42c527114488e229a1530bfb5127ae9a462eb2fd6022"
+        },
+        {
+          "position": "left",
+          "hash": "9dd3243f45fce9f7e34383d6813fc100847f6d67da19e52af9eb1675b5a1a857"
+        },
+        {
+          "position": "right",
+          "hash": "add3071df039ed9230f6896d68c85a3a2e271a0188fc253eaa2da0480b9614f9"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "9a09d8e7d023d602fa6addde2670407c52ad098eff6c5832cd0bedd7f1020808",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0001.mhtml",
+      "artifact_path": "originals/EU-PETI-0001/EU-PETI-0001-CAP-0001.mhtml",
+      "artifact_sha256": "f27745b14476a2c1c37757e314f6090544458c005394665542ef751622a97e1d",
+      "leaf_index": 22,
+      "leaf_hash": "1e51cff453fd07a4b69d52c335fb32296d5e84b16cbc8f0ba0235020c3fd0e36",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "17f96c17a04b7f5821f73d56ef2ad3d9ab75b098453265ac0da16626cc5b14e0"
+        },
+        {
+          "position": "left",
+          "hash": "41b3603c4fa011c3ac5ec96ba1aba327f1fc033e87c3f6d5e63b5b54ab3aad6b"
+        },
+        {
+          "position": "left",
+          "hash": "9dd3243f45fce9f7e34383d6813fc100847f6d67da19e52af9eb1675b5a1a857"
+        },
+        {
+          "position": "right",
+          "hash": "add3071df039ed9230f6896d68c85a3a2e271a0188fc253eaa2da0480b9614f9"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "ae1ce9785b78f967675861fd54ccd8097a719d6fc257387a15a5f5d3870c52fe",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0001_window.png",
+      "artifact_path": "originals/EU-PETI-0001/EU-PETI-0001-CAP-0001_window.png",
+      "artifact_sha256": "ae477799311d90956dda93a2c0594da852ad4da6b7f3053a7eb947b281c654a3",
+      "leaf_index": 23,
+      "leaf_hash": "17f96c17a04b7f5821f73d56ef2ad3d9ab75b098453265ac0da16626cc5b14e0",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "1e51cff453fd07a4b69d52c335fb32296d5e84b16cbc8f0ba0235020c3fd0e36"
+        },
+        {
+          "position": "left",
+          "hash": "41b3603c4fa011c3ac5ec96ba1aba327f1fc033e87c3f6d5e63b5b54ab3aad6b"
+        },
+        {
+          "position": "left",
+          "hash": "9dd3243f45fce9f7e34383d6813fc100847f6d67da19e52af9eb1675b5a1a857"
+        },
+        {
+          "position": "right",
+          "hash": "add3071df039ed9230f6896d68c85a3a2e271a0188fc253eaa2da0480b9614f9"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0002",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "306e53d1f481bb7175e1893ab8367e0df3ac7e6cc77a55ee48d97661fa8bf0af",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0002.meta.json",
+      "artifact_path": "originals/EU-PETI-0001/EU-PETI-0001-CAP-0002.meta.json",
+      "artifact_sha256": "8665edd47b1c82994e7a752db3e70fed17cc071900036ae96ad286ebf20336b1",
+      "leaf_index": 24,
+      "leaf_hash": "1067100550fb831ac40922ad648592d2203ddeafdbc30cecf2c7b9691b93357f",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "2db574b62feb16e91d26dad825f05fb2f5b25e198ed4ad6633c176f1f2152fcb"
+        },
+        {
+          "position": "right",
+          "hash": "5b6c5468236045a3ded99e7611b66c60f44f096517b5a6a6ec3744766085608c"
+        },
+        {
+          "position": "right",
+          "hash": "418aed88be8d398105d6736c40d78c6c2a50337c0160fddd2e281c39b25056d7"
+        },
+        {
+          "position": "left",
+          "hash": "49fc1a69d9233882099a404f1cb45000d9aa8ba89698d6f60d88ff9c84108ce3"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0002",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "c4571a4ee572de3e7259aca536e30606af9ad207bf8394169be1285dde02f4e8",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0002.mhtml",
+      "artifact_path": "originals/EU-PETI-0001/EU-PETI-0001-CAP-0002.mhtml",
+      "artifact_sha256": "807216c4aa39316f3289d5c10298475d419e57616eaf87f75626ddff977d9180",
+      "leaf_index": 25,
+      "leaf_hash": "2db574b62feb16e91d26dad825f05fb2f5b25e198ed4ad6633c176f1f2152fcb",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "1067100550fb831ac40922ad648592d2203ddeafdbc30cecf2c7b9691b93357f"
+        },
+        {
+          "position": "right",
+          "hash": "5b6c5468236045a3ded99e7611b66c60f44f096517b5a6a6ec3744766085608c"
+        },
+        {
+          "position": "right",
+          "hash": "418aed88be8d398105d6736c40d78c6c2a50337c0160fddd2e281c39b25056d7"
+        },
+        {
+          "position": "left",
+          "hash": "49fc1a69d9233882099a404f1cb45000d9aa8ba89698d6f60d88ff9c84108ce3"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0002",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "e87478ab36967fe5044298faa66642dbdcae9c008f1c6e644f99fef42c260114",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0002_window.png",
+      "artifact_path": "originals/EU-PETI-0001/EU-PETI-0001-CAP-0002_window.png",
+      "artifact_sha256": "501bff608a7affe998a2131fe7f5faf54f6a65f3fd81a95e59fdc97788da0804",
+      "leaf_index": 26,
+      "leaf_hash": "508acd165bfd20dfa7463a3b10c22cd522205846516471068e9bc44f8ac42d7a",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "43704b050709ace91db652496cc06adb4ca7d04b043ea2556db54ddcb359c69f"
+        },
+        {
+          "position": "left",
+          "hash": "1d263317eb58cf337678f906e078b054eddff48d5bd2254c240efa7e8af4296a"
+        },
+        {
+          "position": "right",
+          "hash": "418aed88be8d398105d6736c40d78c6c2a50337c0160fddd2e281c39b25056d7"
+        },
+        {
+          "position": "left",
+          "hash": "49fc1a69d9233882099a404f1cb45000d9aa8ba89698d6f60d88ff9c84108ce3"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0003",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "14db6d0aec21399cd66e22d6d35897ed3fe3d09a1d0420f66e232fc9eb9fc5a0",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0003.meta.json",
+      "artifact_path": "originals/EU-PETI-0001/EU-PETI-0001-CAP-0003.meta.json",
+      "artifact_sha256": "f8268a2812ff5adc84fac118564c39358d53e4b4cb197cb0a1f02476b6c5104e",
+      "leaf_index": 27,
+      "leaf_hash": "43704b050709ace91db652496cc06adb4ca7d04b043ea2556db54ddcb359c69f",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "508acd165bfd20dfa7463a3b10c22cd522205846516471068e9bc44f8ac42d7a"
+        },
+        {
+          "position": "left",
+          "hash": "1d263317eb58cf337678f906e078b054eddff48d5bd2254c240efa7e8af4296a"
+        },
+        {
+          "position": "right",
+          "hash": "418aed88be8d398105d6736c40d78c6c2a50337c0160fddd2e281c39b25056d7"
+        },
+        {
+          "position": "left",
+          "hash": "49fc1a69d9233882099a404f1cb45000d9aa8ba89698d6f60d88ff9c84108ce3"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0003",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "c4620f16c4e87c008bc0b6b62b547d79577e100030b568e9ca1737f008f56cdb",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0003.mhtml",
+      "artifact_path": "originals/EU-PETI-0001/EU-PETI-0001-CAP-0003.mhtml",
+      "artifact_sha256": "0eec504a8c70b17c20294da5a05db750f97466692d855332826a61672f36652c",
+      "leaf_index": 28,
+      "leaf_hash": "e2bc83f0f1583d7a063a5beaea83c50a229c033d3248b2fc02afa08360885b15",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "f7c8a741f0e7dcf43252b6821218b1df312cba61a670d7766856d294291b2ded"
+        },
+        {
+          "position": "right",
+          "hash": "3c842490eb47cb841c44b15d98bcf894d5146ecb03ea733e571a1d9fd2f6fb30"
+        },
+        {
+          "position": "left",
+          "hash": "33c0e7c190dd7e0000b14c4d5afebed14a5e8c8fa538b37dfe862ec515cc3a11"
+        },
+        {
+          "position": "left",
+          "hash": "49fc1a69d9233882099a404f1cb45000d9aa8ba89698d6f60d88ff9c84108ce3"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0003",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "4b93dff49ce135955310706c013bc454ddea1469b22a43c4ee94c37024941323",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0003_window.png",
+      "artifact_path": "originals/EU-PETI-0001/EU-PETI-0001-CAP-0003_window.png",
+      "artifact_sha256": "2783a6ea6cd7c26c7df05d15a8bf73fe6f79e007944ede0bb8e64131e633971c",
+      "leaf_index": 29,
+      "leaf_hash": "f7c8a741f0e7dcf43252b6821218b1df312cba61a670d7766856d294291b2ded",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "e2bc83f0f1583d7a063a5beaea83c50a229c033d3248b2fc02afa08360885b15"
+        },
+        {
+          "position": "right",
+          "hash": "3c842490eb47cb841c44b15d98bcf894d5146ecb03ea733e571a1d9fd2f6fb30"
+        },
+        {
+          "position": "left",
+          "hash": "33c0e7c190dd7e0000b14c4d5afebed14a5e8c8fa538b37dfe862ec515cc3a11"
+        },
+        {
+          "position": "left",
+          "hash": "49fc1a69d9233882099a404f1cb45000d9aa8ba89698d6f60d88ff9c84108ce3"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "b789bfe448176245eba5fcac4481f510c012be33b6b3d23de5ca842b4ffaec6b",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/EVIDENCE_EU-PETI-0001-CAP-0001.txt",
+      "artifact_path": "originals/EU-PETI-0001/EVIDENCE_EU-PETI-0001-CAP-0001.txt",
+      "artifact_sha256": "d5f9228b051f26ca6ba7ee9feb0a42c1638b26fcedfb7010978372fa4fe2bcd8",
+      "leaf_index": 30,
+      "leaf_hash": "783a7da7cb7473e8adaa1dee64f2a94052360fa79c7ce1bb9f3f9c50da1aa34f",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "6fd79e757ae7ac92aae2a3a11fe46e3ddcf9594ef4c8359dc2dc36a7417d60fb"
+        },
+        {
+          "position": "left",
+          "hash": "77babacb2dba6bc5f69cbb5212d82a5dc25a1dd354ea82e457e34dc8e9cdaa63"
+        },
+        {
+          "position": "left",
+          "hash": "33c0e7c190dd7e0000b14c4d5afebed14a5e8c8fa538b37dfe862ec515cc3a11"
+        },
+        {
+          "position": "left",
+          "hash": "49fc1a69d9233882099a404f1cb45000d9aa8ba89698d6f60d88ff9c84108ce3"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0002",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "e1c8fee9d45c6c2a6b15512e69146688605bdebd847f69c8f97ab806d3aba353",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/EVIDENCE_EU-PETI-0001-CAP-0002.txt",
+      "artifact_path": "originals/EU-PETI-0001/EVIDENCE_EU-PETI-0001-CAP-0002.txt",
+      "artifact_sha256": "d51f5c85f95e1f3ed13639913fa301eea7e0fe1facedd2d8c82d0a9ea92e6049",
+      "leaf_index": 31,
+      "leaf_hash": "6fd79e757ae7ac92aae2a3a11fe46e3ddcf9594ef4c8359dc2dc36a7417d60fb",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "783a7da7cb7473e8adaa1dee64f2a94052360fa79c7ce1bb9f3f9c50da1aa34f"
+        },
+        {
+          "position": "left",
+          "hash": "77babacb2dba6bc5f69cbb5212d82a5dc25a1dd354ea82e457e34dc8e9cdaa63"
+        },
+        {
+          "position": "left",
+          "hash": "33c0e7c190dd7e0000b14c4d5afebed14a5e8c8fa538b37dfe862ec515cc3a11"
+        },
+        {
+          "position": "left",
+          "hash": "49fc1a69d9233882099a404f1cb45000d9aa8ba89698d6f60d88ff9c84108ce3"
+        },
+        {
+          "position": "left",
+          "hash": "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595"
+        },
+        {
+          "position": "right",
+          "hash": "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0003",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "c6c58bc377d55dd5876adf65e6fb211c050d97df36ebfac0b1c35975e76b7fff",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/EVIDENCE_EU-PETI-0001-CAP-0003.txt",
+      "artifact_path": "originals/EU-PETI-0001/EVIDENCE_EU-PETI-0001-CAP-0003.txt",
+      "artifact_sha256": "ced5aa671d015ee7cca8a167ca37166f7c20f182336ca5891d4ca89e87499cc2",
+      "leaf_index": 32,
+      "leaf_hash": "4192d9cd403fd3bda877ab0ac15dcf2a37d420d91022cb10269bbc2b3d2ef30c",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "ebab0216ee9508db4ee4bf70a1f88cd32ac7b300bc74c3105a57edf8bbec9b11"
+        },
+        {
+          "position": "right",
+          "hash": "2f14fec44c5439916794b065423367b840f6c930ed5248f0255a0ba13883b42e"
+        },
+        {
+          "position": "right",
+          "hash": "23f61dcc9837532ce40fc8af06d820c69182f2de8afb227231bb7a2f35e41d99"
+        },
+        {
+          "position": "right",
+          "hash": "8212f840fa1e9efccc22ca672cdc4ce424db3d0090ebb63da598430f592defed"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": null,
+      "artifact_type": "MANIFEST",
+      "artifact_id": "52304935c3cd6800d7112ea9e8ddedc055ba95211685e58d062dac815d28586f",
+      "location": "originals",
+      "relative_path": "EU-PETI-0001/manifest.json",
+      "artifact_path": "originals/EU-PETI-0001/manifest.json",
+      "artifact_sha256": "d1a9bd8905c13a20ec0d0593fc4738dd840f6a0f7de181667030fb65bb162635",
+      "leaf_index": 33,
+      "leaf_hash": "ebab0216ee9508db4ee4bf70a1f88cd32ac7b300bc74c3105a57edf8bbec9b11",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "4192d9cd403fd3bda877ab0ac15dcf2a37d420d91022cb10269bbc2b3d2ef30c"
+        },
+        {
+          "position": "right",
+          "hash": "2f14fec44c5439916794b065423367b840f6c930ed5248f0255a0ba13883b42e"
+        },
+        {
+          "position": "right",
+          "hash": "23f61dcc9837532ce40fc8af06d820c69182f2de8afb227231bb7a2f35e41d99"
+        },
+        {
+          "position": "right",
+          "hash": "8212f840fa1e9efccc22ca672cdc4ce424db3d0090ebb63da598430f592defed"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0002",
+      "capture_id": "EU-PETI-0002-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "62a4be059c921c62b28cc9d4fe90cd2a66d1cb467e969f16a3d6b55688abbb73",
+      "location": "originals",
+      "relative_path": "EU-PETI-0002/EU-PETI-0002-CAP-0001.meta.json",
+      "artifact_path": "originals/EU-PETI-0002/EU-PETI-0002-CAP-0001.meta.json",
+      "artifact_sha256": "348a37a8b7d937448e776bf5a186a095a77782f227d778454be78a20fef47e9f",
+      "leaf_index": 34,
+      "leaf_hash": "2e9a7839284a2dcaaab1503e461045cf7c79c782895fa164c6a512865756bf75",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "e8ed33c72ff153cab8fbac605ce5dfcf914ec2ecd980f5609b7ac74e8ebd852d"
+        },
+        {
+          "position": "left",
+          "hash": "820529313214066a64b9f2f1ecc406a37aada0d8441b824710263feab3f298fe"
+        },
+        {
+          "position": "right",
+          "hash": "23f61dcc9837532ce40fc8af06d820c69182f2de8afb227231bb7a2f35e41d99"
+        },
+        {
+          "position": "right",
+          "hash": "8212f840fa1e9efccc22ca672cdc4ce424db3d0090ebb63da598430f592defed"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0002",
+      "capture_id": "EU-PETI-0002-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "ecb753d28fbd11d57386f49ccc3dd557864155825667aa2814d6c1a6e852da07",
+      "location": "originals",
+      "relative_path": "EU-PETI-0002/EU-PETI-0002-CAP-0001.mhtml",
+      "artifact_path": "originals/EU-PETI-0002/EU-PETI-0002-CAP-0001.mhtml",
+      "artifact_sha256": "115217a2d67359a9e9c0cb6e1f4d554b7a3820630291e7dbeaea84f347d345a5",
+      "leaf_index": 35,
+      "leaf_hash": "e8ed33c72ff153cab8fbac605ce5dfcf914ec2ecd980f5609b7ac74e8ebd852d",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "2e9a7839284a2dcaaab1503e461045cf7c79c782895fa164c6a512865756bf75"
+        },
+        {
+          "position": "left",
+          "hash": "820529313214066a64b9f2f1ecc406a37aada0d8441b824710263feab3f298fe"
+        },
+        {
+          "position": "right",
+          "hash": "23f61dcc9837532ce40fc8af06d820c69182f2de8afb227231bb7a2f35e41d99"
+        },
+        {
+          "position": "right",
+          "hash": "8212f840fa1e9efccc22ca672cdc4ce424db3d0090ebb63da598430f592defed"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0002",
+      "capture_id": "EU-PETI-0002-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "db5cf8cee42e2de0a4305ba4673f2a1157c7a0009e3e96a1b7d53ff4b047279c",
+      "location": "originals",
+      "relative_path": "EU-PETI-0002/EU-PETI-0002-CAP-0001_window.png",
+      "artifact_path": "originals/EU-PETI-0002/EU-PETI-0002-CAP-0001_window.png",
+      "artifact_sha256": "f74494f69a2adfda6da5eb482ecee3247e84a29d720fbbaf86fb76417594b8b4",
+      "leaf_index": 36,
+      "leaf_hash": "90bde4704da942d0bc2898591c9e17e358c24c05f3fb9efeb63fe519a66e4c79",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "91bb0f7d40eecb68c6b0879d453d9cda4c9e9029b47504ceeaa7b63eac610f1e"
+        },
+        {
+          "position": "right",
+          "hash": "2ffc4bfccfb130a302be04a7044743cbd713ce8fbc6fc3a5e04d4f9d374d33d5"
+        },
+        {
+          "position": "left",
+          "hash": "19a942b79796cd2e4048b1570c670d807ef7ba9e51a64bb497b4b012879308af"
+        },
+        {
+          "position": "right",
+          "hash": "8212f840fa1e9efccc22ca672cdc4ce424db3d0090ebb63da598430f592defed"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0002",
+      "capture_id": "EU-PETI-0002-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "5dbd1d4de44ea3b584dc5ff06e964e3eac5f19bf8e94d4b2806398c45d7bf86c",
+      "location": "originals",
+      "relative_path": "EU-PETI-0002/EVIDENCE_EU-PETI-0002-CAP-0001.txt",
+      "artifact_path": "originals/EU-PETI-0002/EVIDENCE_EU-PETI-0002-CAP-0001.txt",
+      "artifact_sha256": "77dd1a74e85481341e4c3ac24204ce139facbc7a99b06382e36a1c4a8b298e17",
+      "leaf_index": 37,
+      "leaf_hash": "91bb0f7d40eecb68c6b0879d453d9cda4c9e9029b47504ceeaa7b63eac610f1e",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "90bde4704da942d0bc2898591c9e17e358c24c05f3fb9efeb63fe519a66e4c79"
+        },
+        {
+          "position": "right",
+          "hash": "2ffc4bfccfb130a302be04a7044743cbd713ce8fbc6fc3a5e04d4f9d374d33d5"
+        },
+        {
+          "position": "left",
+          "hash": "19a942b79796cd2e4048b1570c670d807ef7ba9e51a64bb497b4b012879308af"
+        },
+        {
+          "position": "right",
+          "hash": "8212f840fa1e9efccc22ca672cdc4ce424db3d0090ebb63da598430f592defed"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0002",
+      "capture_id": null,
+      "artifact_type": "MANIFEST",
+      "artifact_id": "61a59356b7520cc1327c46b1677ba68551c947c9325e4103955da28ec1f8d8dd",
+      "location": "originals",
+      "relative_path": "EU-PETI-0002/manifest.json",
+      "artifact_path": "originals/EU-PETI-0002/manifest.json",
+      "artifact_sha256": "69286b1f4faa6a64f47d1e9ac277dd50304176768a7138bbbed938498d34ac73",
+      "leaf_index": 38,
+      "leaf_hash": "b3b0abfeeb7c5b48619ca26c19b418e73524c4022ad136d3a10714b6117fbc27",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "e836e8c82598150b4eac7b0aa8c7bbd821f92e333ad37bd68c254746660f14d2"
+        },
+        {
+          "position": "left",
+          "hash": "ea1e00cd1435d238777a528f27568e33db032b994b93c952291c52eac977c5ac"
+        },
+        {
+          "position": "left",
+          "hash": "19a942b79796cd2e4048b1570c670d807ef7ba9e51a64bb497b4b012879308af"
+        },
+        {
+          "position": "right",
+          "hash": "8212f840fa1e9efccc22ca672cdc4ce424db3d0090ebb63da598430f592defed"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0003",
+      "capture_id": "EU-PETI-0003-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "00640b7e4b7d995f0035300e102d1888885dd7bb6f3d9f140faa9af54cce30a7",
+      "location": "originals",
+      "relative_path": "EU-PETI-0003/EU-PETI-0003-CAP-0001.meta.json",
+      "artifact_path": "originals/EU-PETI-0003/EU-PETI-0003-CAP-0001.meta.json",
+      "artifact_sha256": "4b58ac8be4380dcaab6b068054497b188f55b19a7addab08181bc5139168c27b",
+      "leaf_index": 39,
+      "leaf_hash": "e836e8c82598150b4eac7b0aa8c7bbd821f92e333ad37bd68c254746660f14d2",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "b3b0abfeeb7c5b48619ca26c19b418e73524c4022ad136d3a10714b6117fbc27"
+        },
+        {
+          "position": "left",
+          "hash": "ea1e00cd1435d238777a528f27568e33db032b994b93c952291c52eac977c5ac"
+        },
+        {
+          "position": "left",
+          "hash": "19a942b79796cd2e4048b1570c670d807ef7ba9e51a64bb497b4b012879308af"
+        },
+        {
+          "position": "right",
+          "hash": "8212f840fa1e9efccc22ca672cdc4ce424db3d0090ebb63da598430f592defed"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0003",
+      "capture_id": "EU-PETI-0003-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "bb63142262464cb4e75b9e86af3b47e92cfc1c1f74410c8fef70e4d37d2b1afe",
+      "location": "originals",
+      "relative_path": "EU-PETI-0003/EU-PETI-0003-CAP-0001.mhtml",
+      "artifact_path": "originals/EU-PETI-0003/EU-PETI-0003-CAP-0001.mhtml",
+      "artifact_sha256": "979ea2f18a0fd06f2a76edfea2fc2b8ea6e778c1b660d6994270b16688422805",
+      "leaf_index": 40,
+      "leaf_hash": "7c9291ac14d07f0180236f91cd434455499b8cde57647ba5383561319cd97940",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "067bf9268248a0b3e6d2ff9f8179cc9ac71f99912f54ffeedd1e83f82b73726e"
+        },
+        {
+          "position": "right",
+          "hash": "bfdec1184a80d81a301509107a0b49e8212b8d566e571e4cc6d8663595d767c6"
+        },
+        {
+          "position": "right",
+          "hash": "52e2428ead42c0df6e9c88eb4b7fc7e9d2307116b313976437202915a85ce06d"
+        },
+        {
+          "position": "left",
+          "hash": "ced18d15f2cc65a82a9431b355e85e7ef24523ddc7c1938acb1020dbf757b9b7"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0003",
+      "capture_id": "EU-PETI-0003-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "c9d2bde52c448903b61ef5abf3895fc4113ed8ba3f50884a46388a8e40299cf4",
+      "location": "originals",
+      "relative_path": "EU-PETI-0003/EU-PETI-0003-CAP-0001_window.png",
+      "artifact_path": "originals/EU-PETI-0003/EU-PETI-0003-CAP-0001_window.png",
+      "artifact_sha256": "7bbb5f839090bc63d4376a1010421adac620cb28e43166a320679589bbfcb165",
+      "leaf_index": 41,
+      "leaf_hash": "067bf9268248a0b3e6d2ff9f8179cc9ac71f99912f54ffeedd1e83f82b73726e",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "7c9291ac14d07f0180236f91cd434455499b8cde57647ba5383561319cd97940"
+        },
+        {
+          "position": "right",
+          "hash": "bfdec1184a80d81a301509107a0b49e8212b8d566e571e4cc6d8663595d767c6"
+        },
+        {
+          "position": "right",
+          "hash": "52e2428ead42c0df6e9c88eb4b7fc7e9d2307116b313976437202915a85ce06d"
+        },
+        {
+          "position": "left",
+          "hash": "ced18d15f2cc65a82a9431b355e85e7ef24523ddc7c1938acb1020dbf757b9b7"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0003",
+      "capture_id": "EU-PETI-0003-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "3fc9a9a7335c7235fab9b3b696ce842a3d7048df2a1e09f8af7abdab3d2d1ae0",
+      "location": "originals",
+      "relative_path": "EU-PETI-0003/EVIDENCE_EU-PETI-0003-CAP-0001.txt",
+      "artifact_path": "originals/EU-PETI-0003/EVIDENCE_EU-PETI-0003-CAP-0001.txt",
+      "artifact_sha256": "1a327aeb1844d73c2f08d34a46cff80816826fcb89bca1afef1982f88e2a6657",
+      "leaf_index": 42,
+      "leaf_hash": "ee392c915df9f55ba2bd47c1880c45d765a0a89f6a16936b9f332dd769e4a96b",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "839044afda765b00afb89eda77461534a5c3b18502a5d20eb23007fe4cdf103f"
+        },
+        {
+          "position": "left",
+          "hash": "1173f60fe9d666e867a11151d26870d9b6bda3c0b9a6538c6c8ac413a9808b05"
+        },
+        {
+          "position": "right",
+          "hash": "52e2428ead42c0df6e9c88eb4b7fc7e9d2307116b313976437202915a85ce06d"
+        },
+        {
+          "position": "left",
+          "hash": "ced18d15f2cc65a82a9431b355e85e7ef24523ddc7c1938acb1020dbf757b9b7"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0003",
+      "capture_id": null,
+      "artifact_type": "MANIFEST",
+      "artifact_id": "8c7b75438c24161cbbaf8bc8ed947a0b8817c35805e500c4d63fbf050d404ad7",
+      "location": "originals",
+      "relative_path": "EU-PETI-0003/manifest.json",
+      "artifact_path": "originals/EU-PETI-0003/manifest.json",
+      "artifact_sha256": "d4c16b13de8e378501b68d05098d12b14717ab60b6cef006d6bb272029fdea5b",
+      "leaf_index": 43,
+      "leaf_hash": "839044afda765b00afb89eda77461534a5c3b18502a5d20eb23007fe4cdf103f",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "ee392c915df9f55ba2bd47c1880c45d765a0a89f6a16936b9f332dd769e4a96b"
+        },
+        {
+          "position": "left",
+          "hash": "1173f60fe9d666e867a11151d26870d9b6bda3c0b9a6538c6c8ac413a9808b05"
+        },
+        {
+          "position": "right",
+          "hash": "52e2428ead42c0df6e9c88eb4b7fc7e9d2307116b313976437202915a85ce06d"
+        },
+        {
+          "position": "left",
+          "hash": "ced18d15f2cc65a82a9431b355e85e7ef24523ddc7c1938acb1020dbf757b9b7"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0004",
+      "capture_id": "EU-PETI-0004-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "275db818ada85c9da64430aa9a704e44842378b8625db2d89bd5061c3ecb69db",
+      "location": "originals",
+      "relative_path": "EU-PETI-0004/EU-PETI-0004-CAP-0001.meta.json",
+      "artifact_path": "originals/EU-PETI-0004/EU-PETI-0004-CAP-0001.meta.json",
+      "artifact_sha256": "6ea5b03ca2f29b0f8f0ed0a3b28a69944f106e3da3622b81f1ebbdeb20c4c3d7",
+      "leaf_index": 44,
+      "leaf_hash": "d010c69a9d96cb55e23067400357988bd41d044f15ba3f607d0a2cf106001d2d",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "6af9990c40c10e98a2f30f84b974089467a0fe2f14813d9dc388d0b5aa58248c"
+        },
+        {
+          "position": "right",
+          "hash": "338b5ce579ed64ed7c618c1cee5e238f2925d97917d533d614cf829f8d12e2c5"
+        },
+        {
+          "position": "left",
+          "hash": "d8e7ae05c3d9cc3ef8588417ac90c73accb5f5d535f7ecf0a8cf596e29d0ed41"
+        },
+        {
+          "position": "left",
+          "hash": "ced18d15f2cc65a82a9431b355e85e7ef24523ddc7c1938acb1020dbf757b9b7"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0004",
+      "capture_id": "EU-PETI-0004-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "1aa6e5e236ab1904ea98cef3d42982262bcd81bc5a2b14b1c5c30ab2aeada870",
+      "location": "originals",
+      "relative_path": "EU-PETI-0004/EU-PETI-0004-CAP-0001.mhtml",
+      "artifact_path": "originals/EU-PETI-0004/EU-PETI-0004-CAP-0001.mhtml",
+      "artifact_sha256": "2ff1a55287b6789e01b8b4b0d493f8fa86c9b25509a59337d9de309b880eec9e",
+      "leaf_index": 45,
+      "leaf_hash": "6af9990c40c10e98a2f30f84b974089467a0fe2f14813d9dc388d0b5aa58248c",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "d010c69a9d96cb55e23067400357988bd41d044f15ba3f607d0a2cf106001d2d"
+        },
+        {
+          "position": "right",
+          "hash": "338b5ce579ed64ed7c618c1cee5e238f2925d97917d533d614cf829f8d12e2c5"
+        },
+        {
+          "position": "left",
+          "hash": "d8e7ae05c3d9cc3ef8588417ac90c73accb5f5d535f7ecf0a8cf596e29d0ed41"
+        },
+        {
+          "position": "left",
+          "hash": "ced18d15f2cc65a82a9431b355e85e7ef24523ddc7c1938acb1020dbf757b9b7"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0004",
+      "capture_id": "EU-PETI-0004-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "c3cf473f394df28ea106c38fa3936c1e7c4ce67961bbb8afe14af9d14cdd42a8",
+      "location": "originals",
+      "relative_path": "EU-PETI-0004/EU-PETI-0004-CAP-0001_window.png",
+      "artifact_path": "originals/EU-PETI-0004/EU-PETI-0004-CAP-0001_window.png",
+      "artifact_sha256": "a70e5e45c9e41fafafa27bc1ac210937d1e368237d597039636d987f2ff8e458",
+      "leaf_index": 46,
+      "leaf_hash": "0cbaee1468f1ddff2a83b60f896b0cf40fe40bc73ab991c59f56469b2cbbb069",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "1d61e60d4c360b10a5ae0f2535d8dc4a40d79a63e39a45a136745acc3b897e05"
+        },
+        {
+          "position": "left",
+          "hash": "50e3f4cd6f6df1fe43228df6dc19504fddf065840a3233055d434e8837d7af55"
+        },
+        {
+          "position": "left",
+          "hash": "d8e7ae05c3d9cc3ef8588417ac90c73accb5f5d535f7ecf0a8cf596e29d0ed41"
+        },
+        {
+          "position": "left",
+          "hash": "ced18d15f2cc65a82a9431b355e85e7ef24523ddc7c1938acb1020dbf757b9b7"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0004",
+      "capture_id": "EU-PETI-0004-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "58ff78a89bf8b89375c0fd3d2430502f89375899b47e02db844470bcbc26937b",
+      "location": "originals",
+      "relative_path": "EU-PETI-0004/EVIDENCE_EU-PETI-0004-CAP-0001.txt",
+      "artifact_path": "originals/EU-PETI-0004/EVIDENCE_EU-PETI-0004-CAP-0001.txt",
+      "artifact_sha256": "dbb5ef22d4e203b373ccf983a2237a61c5a96b2f7344a8db0e0faaa85a6fd40e",
+      "leaf_index": 47,
+      "leaf_hash": "1d61e60d4c360b10a5ae0f2535d8dc4a40d79a63e39a45a136745acc3b897e05",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "0cbaee1468f1ddff2a83b60f896b0cf40fe40bc73ab991c59f56469b2cbbb069"
+        },
+        {
+          "position": "left",
+          "hash": "50e3f4cd6f6df1fe43228df6dc19504fddf065840a3233055d434e8837d7af55"
+        },
+        {
+          "position": "left",
+          "hash": "d8e7ae05c3d9cc3ef8588417ac90c73accb5f5d535f7ecf0a8cf596e29d0ed41"
+        },
+        {
+          "position": "left",
+          "hash": "ced18d15f2cc65a82a9431b355e85e7ef24523ddc7c1938acb1020dbf757b9b7"
+        },
+        {
+          "position": "right",
+          "hash": "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0004",
+      "capture_id": null,
+      "artifact_type": "MANIFEST",
+      "artifact_id": "e6d76d8272a3cb57f1a481e3dee1b0f4c9ed77177e08f6930b2a4de69f4634b4",
+      "location": "originals",
+      "relative_path": "EU-PETI-0004/manifest.json",
+      "artifact_path": "originals/EU-PETI-0004/manifest.json",
+      "artifact_sha256": "37621073dcd6d2134555c5b345bc2a68e924eae4ada1058b8b954416ee83b095",
+      "leaf_index": 48,
+      "leaf_hash": "92a9eed6f4249f68158b2373a85271f835431ea4d86ada19be1b6fecb33429bb",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "3a86b572a3d049efe3ca0a3ad457dbf78ab8bb4f9841c93c4c0386e6fb72189d"
+        },
+        {
+          "position": "right",
+          "hash": "b54d290c64798a0d61d4e1b5d585eeaa124b70b791a17f96729007e52a19603c"
+        },
+        {
+          "position": "right",
+          "hash": "8e595a9d5d0205b0bfb6e14ec26166e5273dd23d454f1bc18ce2946b3c091abd"
+        },
+        {
+          "position": "right",
+          "hash": "fd894ae88d1da2ec6031b0fcf81f22110c7ee8600ed10b653eea5af377c041fc"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0005",
+      "capture_id": "EU-PETI-0005-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "96eb7db9a50d4dd8ba01d96db5533c3be7fb0fdcede5f86c3c69b41e62309855",
+      "location": "originals",
+      "relative_path": "EU-PETI-0005/EU-PETI-0005-CAP-0001.meta.json",
+      "artifact_path": "originals/EU-PETI-0005/EU-PETI-0005-CAP-0001.meta.json",
+      "artifact_sha256": "462f8c72f24bf741d94afa9138ed5b5e7536aa34ad2934b31923a4eacc1fadcf",
+      "leaf_index": 49,
+      "leaf_hash": "3a86b572a3d049efe3ca0a3ad457dbf78ab8bb4f9841c93c4c0386e6fb72189d",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "92a9eed6f4249f68158b2373a85271f835431ea4d86ada19be1b6fecb33429bb"
+        },
+        {
+          "position": "right",
+          "hash": "b54d290c64798a0d61d4e1b5d585eeaa124b70b791a17f96729007e52a19603c"
+        },
+        {
+          "position": "right",
+          "hash": "8e595a9d5d0205b0bfb6e14ec26166e5273dd23d454f1bc18ce2946b3c091abd"
+        },
+        {
+          "position": "right",
+          "hash": "fd894ae88d1da2ec6031b0fcf81f22110c7ee8600ed10b653eea5af377c041fc"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0005",
+      "capture_id": "EU-PETI-0005-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "ea83ada1791c90ed669a51e7f68779531e3f690c40c044799895f35b28fc289a",
+      "location": "originals",
+      "relative_path": "EU-PETI-0005/EU-PETI-0005-CAP-0001.mhtml",
+      "artifact_path": "originals/EU-PETI-0005/EU-PETI-0005-CAP-0001.mhtml",
+      "artifact_sha256": "ced95bf5f98b009c37f49833a622341a5f65524af35e573271455b7f834c9d3d",
+      "leaf_index": 50,
+      "leaf_hash": "176ffcb9fe53f7e1bebc2f753577aab67f1e6d62af689ecbe01bc265c11266e3",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "f22259bc116b911783d55e03c3058544bc1487b1cc4dad066e714935428ffa4c"
+        },
+        {
+          "position": "left",
+          "hash": "d9f59a5246eb2e467fba94a1264caba2e5ff7f7a3900ea5a3a84288a61794288"
+        },
+        {
+          "position": "right",
+          "hash": "8e595a9d5d0205b0bfb6e14ec26166e5273dd23d454f1bc18ce2946b3c091abd"
+        },
+        {
+          "position": "right",
+          "hash": "fd894ae88d1da2ec6031b0fcf81f22110c7ee8600ed10b653eea5af377c041fc"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0005",
+      "capture_id": "EU-PETI-0005-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "6d5a8b3f99acb31baf59536c4359a0de248eb6fb74946162344103ec2ef0358b",
+      "location": "originals",
+      "relative_path": "EU-PETI-0005/EU-PETI-0005-CAP-0001_window.png",
+      "artifact_path": "originals/EU-PETI-0005/EU-PETI-0005-CAP-0001_window.png",
+      "artifact_sha256": "6312d70fabf5853b725f9153db006041dccdb8da2d1d109c98787d9c927b6017",
+      "leaf_index": 51,
+      "leaf_hash": "f22259bc116b911783d55e03c3058544bc1487b1cc4dad066e714935428ffa4c",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "176ffcb9fe53f7e1bebc2f753577aab67f1e6d62af689ecbe01bc265c11266e3"
+        },
+        {
+          "position": "left",
+          "hash": "d9f59a5246eb2e467fba94a1264caba2e5ff7f7a3900ea5a3a84288a61794288"
+        },
+        {
+          "position": "right",
+          "hash": "8e595a9d5d0205b0bfb6e14ec26166e5273dd23d454f1bc18ce2946b3c091abd"
+        },
+        {
+          "position": "right",
+          "hash": "fd894ae88d1da2ec6031b0fcf81f22110c7ee8600ed10b653eea5af377c041fc"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0005",
+      "capture_id": "EU-PETI-0005-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "14ffde74174f0f12f670e012db25cea011ebc32b489363b313d330b073b39086",
+      "location": "originals",
+      "relative_path": "EU-PETI-0005/EVIDENCE_EU-PETI-0005-CAP-0001.txt",
+      "artifact_path": "originals/EU-PETI-0005/EVIDENCE_EU-PETI-0005-CAP-0001.txt",
+      "artifact_sha256": "7bd0b4bfcb6a69e7cff7f04c37191e8ba755864232a83d680b0f78e8a77df46c",
+      "leaf_index": 52,
+      "leaf_hash": "047367103a9f2b371b01bd1a88386703f72b10aba68fcc8e70d274e47b949e11",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "a9c5d308731191bcb8348e1441312d5fd53ba7007a1ab82dea4ea38a8001b7a5"
+        },
+        {
+          "position": "right",
+          "hash": "c7384b4d9819ea57e24e48eba5ee567d1f918d12069f4664318bd90973717598"
+        },
+        {
+          "position": "left",
+          "hash": "815097a845769105c417227f826de2c74d7257d50c99730cbf9e7e30cb5b4677"
+        },
+        {
+          "position": "right",
+          "hash": "fd894ae88d1da2ec6031b0fcf81f22110c7ee8600ed10b653eea5af377c041fc"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0005",
+      "capture_id": null,
+      "artifact_type": "MANIFEST",
+      "artifact_id": "d48495e7e93c791dd51dbcd5a00fa3d255f2f8e0d8fc3df4382749543d8fb7a9",
+      "location": "originals",
+      "relative_path": "EU-PETI-0005/manifest.json",
+      "artifact_path": "originals/EU-PETI-0005/manifest.json",
+      "artifact_sha256": "96a3076cba86cd763abd991af15e7594481209ed834fa9494871ae0c4df70d65",
+      "leaf_index": 53,
+      "leaf_hash": "a9c5d308731191bcb8348e1441312d5fd53ba7007a1ab82dea4ea38a8001b7a5",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "047367103a9f2b371b01bd1a88386703f72b10aba68fcc8e70d274e47b949e11"
+        },
+        {
+          "position": "right",
+          "hash": "c7384b4d9819ea57e24e48eba5ee567d1f918d12069f4664318bd90973717598"
+        },
+        {
+          "position": "left",
+          "hash": "815097a845769105c417227f826de2c74d7257d50c99730cbf9e7e30cb5b4677"
+        },
+        {
+          "position": "right",
+          "hash": "fd894ae88d1da2ec6031b0fcf81f22110c7ee8600ed10b653eea5af377c041fc"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0006",
+      "capture_id": "EU-PETI-0006-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "a478fc64d9d83f774463fa16eef422e727dd5f641e400448a8208be5a712ca75",
+      "location": "originals",
+      "relative_path": "EU-PETI-0006/EU-PETI-0006-CAP-0001.meta.json",
+      "artifact_path": "originals/EU-PETI-0006/EU-PETI-0006-CAP-0001.meta.json",
+      "artifact_sha256": "6d5698170f17bacc3f1fdbe0eb176a149093af083649eba2338f81ad17f53b23",
+      "leaf_index": 54,
+      "leaf_hash": "b218ab8238bf1658543c2d02ab21d89f33006a968c78e66beb8a742975ad83e3",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "10f118f6e553cb31aa3101dcb32e4a089fa91cf28dd18a88e993906c56c93eae"
+        },
+        {
+          "position": "left",
+          "hash": "e8160797a6ba24cf3a9104a454a226dd2807480b5bee10b142f603102bc41532"
+        },
+        {
+          "position": "left",
+          "hash": "815097a845769105c417227f826de2c74d7257d50c99730cbf9e7e30cb5b4677"
+        },
+        {
+          "position": "right",
+          "hash": "fd894ae88d1da2ec6031b0fcf81f22110c7ee8600ed10b653eea5af377c041fc"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0006",
+      "capture_id": "EU-PETI-0006-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "7234fd43e6c510b3f3d83c1c998c830068a37b4659ef635a2d88f14b1e9ea479",
+      "location": "originals",
+      "relative_path": "EU-PETI-0006/EU-PETI-0006-CAP-0001.mhtml",
+      "artifact_path": "originals/EU-PETI-0006/EU-PETI-0006-CAP-0001.mhtml",
+      "artifact_sha256": "f1e3a76452f1292318c0230e99e1409a822efd69bf40a171018c649c51b7f868",
+      "leaf_index": 55,
+      "leaf_hash": "10f118f6e553cb31aa3101dcb32e4a089fa91cf28dd18a88e993906c56c93eae",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "b218ab8238bf1658543c2d02ab21d89f33006a968c78e66beb8a742975ad83e3"
+        },
+        {
+          "position": "left",
+          "hash": "e8160797a6ba24cf3a9104a454a226dd2807480b5bee10b142f603102bc41532"
+        },
+        {
+          "position": "left",
+          "hash": "815097a845769105c417227f826de2c74d7257d50c99730cbf9e7e30cb5b4677"
+        },
+        {
+          "position": "right",
+          "hash": "fd894ae88d1da2ec6031b0fcf81f22110c7ee8600ed10b653eea5af377c041fc"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0006",
+      "capture_id": "EU-PETI-0006-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "892315a802cf00d386c90a93b9e0fd38a0abed3d0e4cad7ee6d89eab3aa66839",
+      "location": "originals",
+      "relative_path": "EU-PETI-0006/EU-PETI-0006-CAP-0001_window.png",
+      "artifact_path": "originals/EU-PETI-0006/EU-PETI-0006-CAP-0001_window.png",
+      "artifact_sha256": "633503ca8216a4083e332bd427614919e34e5d72450c1b7b94b70a3f991344ab",
+      "leaf_index": 56,
+      "leaf_hash": "cd1a7603b214dd05d551dc233868f0cb38bf808a41c88b32440ae80c3d8c90db",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "50ad3e6e23ce0291efe54ccef93cf6370e64a80ebf0a6b66d8ce1862722f0d38"
+        },
+        {
+          "position": "right",
+          "hash": "b3e4563fd222401b9adf0bcf3eb39dfd2e49daba321204ab190fd489377f0f95"
+        },
+        {
+          "position": "right",
+          "hash": "8a58b5feb74e8cf63abcbc4a3257c6b6d13d5e52085fecdfdaa637bb7e687bae"
+        },
+        {
+          "position": "left",
+          "hash": "14b08da7d4a05b9b82347c79e90e9b859ef8530712c77e48a526b15ed59be955"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0006",
+      "capture_id": "EU-PETI-0006-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "1dd6afcd4611a73400d6aa6f8c0d84cc39085039bbe54f93716cec63176f780e",
+      "location": "originals",
+      "relative_path": "EU-PETI-0006/EVIDENCE_EU-PETI-0006-CAP-0001.txt",
+      "artifact_path": "originals/EU-PETI-0006/EVIDENCE_EU-PETI-0006-CAP-0001.txt",
+      "artifact_sha256": "3129f4782d282cc015089bcaa88b6d97041834e7061123c5e926949511b6b778",
+      "leaf_index": 57,
+      "leaf_hash": "50ad3e6e23ce0291efe54ccef93cf6370e64a80ebf0a6b66d8ce1862722f0d38",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "cd1a7603b214dd05d551dc233868f0cb38bf808a41c88b32440ae80c3d8c90db"
+        },
+        {
+          "position": "right",
+          "hash": "b3e4563fd222401b9adf0bcf3eb39dfd2e49daba321204ab190fd489377f0f95"
+        },
+        {
+          "position": "right",
+          "hash": "8a58b5feb74e8cf63abcbc4a3257c6b6d13d5e52085fecdfdaa637bb7e687bae"
+        },
+        {
+          "position": "left",
+          "hash": "14b08da7d4a05b9b82347c79e90e9b859ef8530712c77e48a526b15ed59be955"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0006",
+      "capture_id": null,
+      "artifact_type": "MANIFEST",
+      "artifact_id": "bcbb5d330382de6abfe60fc2bdbfd3a35144d489e6e5cfd6ded1bdb987caff0e",
+      "location": "originals",
+      "relative_path": "EU-PETI-0006/manifest.json",
+      "artifact_path": "originals/EU-PETI-0006/manifest.json",
+      "artifact_sha256": "16bbc944e7a036c8a711d755a0f410bfd7105d66c2856a699a8cb0243d3de101",
+      "leaf_index": 58,
+      "leaf_hash": "e0d18bca44c5284348951b96c03adbce1940e785ab9cff72e03dcb6c2f3f6b01",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "46970036cb1eb8a01e266ece084bf76678c27a341dd91aab1af9f9459d2abe89"
+        },
+        {
+          "position": "left",
+          "hash": "aa034df656e4e720c7a392bc7844ba1e7d7428ba0f131bb53dbcb1606bf7edfb"
+        },
+        {
+          "position": "right",
+          "hash": "8a58b5feb74e8cf63abcbc4a3257c6b6d13d5e52085fecdfdaa637bb7e687bae"
+        },
+        {
+          "position": "left",
+          "hash": "14b08da7d4a05b9b82347c79e90e9b859ef8530712c77e48a526b15ed59be955"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0007",
+      "capture_id": "EU-PETI-0007-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "58a73e3780304f7537bb3e14a0da72b8addc12160e5d98904b687f28f6ec966f",
+      "location": "originals",
+      "relative_path": "EU-PETI-0007/EU-PETI-0007-CAP-0001.meta.json",
+      "artifact_path": "originals/EU-PETI-0007/EU-PETI-0007-CAP-0001.meta.json",
+      "artifact_sha256": "843648f8e559169aba72bf48dbb518a8a052792595dda449a99c4912cc197aee",
+      "leaf_index": 59,
+      "leaf_hash": "46970036cb1eb8a01e266ece084bf76678c27a341dd91aab1af9f9459d2abe89",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "e0d18bca44c5284348951b96c03adbce1940e785ab9cff72e03dcb6c2f3f6b01"
+        },
+        {
+          "position": "left",
+          "hash": "aa034df656e4e720c7a392bc7844ba1e7d7428ba0f131bb53dbcb1606bf7edfb"
+        },
+        {
+          "position": "right",
+          "hash": "8a58b5feb74e8cf63abcbc4a3257c6b6d13d5e52085fecdfdaa637bb7e687bae"
+        },
+        {
+          "position": "left",
+          "hash": "14b08da7d4a05b9b82347c79e90e9b859ef8530712c77e48a526b15ed59be955"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0007",
+      "capture_id": "EU-PETI-0007-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "ffa98997c4e4c3edb7c891eabb5cd3afad6feab457b28f0dcc298c0d674e8db7",
+      "location": "originals",
+      "relative_path": "EU-PETI-0007/EU-PETI-0007-CAP-0001.mhtml",
+      "artifact_path": "originals/EU-PETI-0007/EU-PETI-0007-CAP-0001.mhtml",
+      "artifact_sha256": "e11884669a085bfeee110df833159b737f5d645c21d5e48d3eb92e446deba1e7",
+      "leaf_index": 60,
+      "leaf_hash": "2b0cc6a674e09bfc094411cf8a333873cb8aaf92651381ffd4ccb169f5e60ac0",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "1f0a87ac193980b39725c603953dbee0c7f4cd5517ede2afe999366fda26ee27"
+        },
+        {
+          "position": "right",
+          "hash": "50646669e58485736728a75fdb57af559a2c26e86323b0d6206832f34566e5fd"
+        },
+        {
+          "position": "left",
+          "hash": "d70d6fab12bfaffbf11ca19b033edb4a0e0ed32126c26b56e8aa1b6161394e34"
+        },
+        {
+          "position": "left",
+          "hash": "14b08da7d4a05b9b82347c79e90e9b859ef8530712c77e48a526b15ed59be955"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0007",
+      "capture_id": "EU-PETI-0007-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "ed711b9140b7488e3d4a64658c4f70d694afdb0d1cc3dd6a09537d68c9f16d5f",
+      "location": "originals",
+      "relative_path": "EU-PETI-0007/EU-PETI-0007-CAP-0001_window.png",
+      "artifact_path": "originals/EU-PETI-0007/EU-PETI-0007-CAP-0001_window.png",
+      "artifact_sha256": "b5523d525d319b8658e4834d77b3f72f2ddc243183f3ed45bcdd8fba2d2b749b",
+      "leaf_index": 61,
+      "leaf_hash": "1f0a87ac193980b39725c603953dbee0c7f4cd5517ede2afe999366fda26ee27",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "2b0cc6a674e09bfc094411cf8a333873cb8aaf92651381ffd4ccb169f5e60ac0"
+        },
+        {
+          "position": "right",
+          "hash": "50646669e58485736728a75fdb57af559a2c26e86323b0d6206832f34566e5fd"
+        },
+        {
+          "position": "left",
+          "hash": "d70d6fab12bfaffbf11ca19b033edb4a0e0ed32126c26b56e8aa1b6161394e34"
+        },
+        {
+          "position": "left",
+          "hash": "14b08da7d4a05b9b82347c79e90e9b859ef8530712c77e48a526b15ed59be955"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0007",
+      "capture_id": "EU-PETI-0007-CAP-0001",
+      "artifact_type": "ORIGINAL",
+      "artifact_id": "be807490d6c6fb0e4eef062b6823b22bf6068ee4c0c1d84bf4df0335ed2de596",
+      "location": "originals",
+      "relative_path": "EU-PETI-0007/EVIDENCE_EU-PETI-0007-CAP-0001.txt",
+      "artifact_path": "originals/EU-PETI-0007/EVIDENCE_EU-PETI-0007-CAP-0001.txt",
+      "artifact_sha256": "9bda1dfba85a7ccb6f74d57fc5c7a68d2041aff8f4e47580619b5355487d70bf",
+      "leaf_index": 62,
+      "leaf_hash": "4b44715ed82a56f65e924b13d2673fb33c620fa2c4421d2ef639c11195b28d7f",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "c69dc1cb80bfc7ccdddfb53482251968af81f42535355426bf013e00a325cc0f"
+        },
+        {
+          "position": "left",
+          "hash": "2b0fb4156bb04c98988533ca6eeef3fe64d2080fa7112ac2ce4983fec38e7342"
+        },
+        {
+          "position": "left",
+          "hash": "d70d6fab12bfaffbf11ca19b033edb4a0e0ed32126c26b56e8aa1b6161394e34"
+        },
+        {
+          "position": "left",
+          "hash": "14b08da7d4a05b9b82347c79e90e9b859ef8530712c77e48a526b15ed59be955"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0007",
+      "capture_id": null,
+      "artifact_type": "MANIFEST",
+      "artifact_id": "bae7f19bab17f7879bd68f4d8164f0f817006b56cc40779a663d39e0dcc9c11d",
+      "location": "originals",
+      "relative_path": "EU-PETI-0007/manifest.json",
+      "artifact_path": "originals/EU-PETI-0007/manifest.json",
+      "artifact_sha256": "cfad77fefbe2a68b70ed68f60bc304617f9471b8612a4ffad696a5fc5a8f48e2",
+      "leaf_index": 63,
+      "leaf_hash": "c69dc1cb80bfc7ccdddfb53482251968af81f42535355426bf013e00a325cc0f",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "4b44715ed82a56f65e924b13d2673fb33c620fa2c4421d2ef639c11195b28d7f"
+        },
+        {
+          "position": "left",
+          "hash": "2b0fb4156bb04c98988533ca6eeef3fe64d2080fa7112ac2ce4983fec38e7342"
+        },
+        {
+          "position": "left",
+          "hash": "d70d6fab12bfaffbf11ca19b033edb4a0e0ed32126c26b56e8aa1b6161394e34"
+        },
+        {
+          "position": "left",
+          "hash": "14b08da7d4a05b9b82347c79e90e9b859ef8530712c77e48a526b15ed59be955"
+        },
+        {
+          "position": "left",
+          "hash": "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11"
+        },
+        {
+          "position": "left",
+          "hash": "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e"
+        },
+        {
+          "position": "right",
+          "hash": "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0001",
+      "artifact_type": "SEALED",
+      "artifact_id": "3a6846d9f0e14480768d44c28067f9fb037b199ae4c69da1995454bb248123fd",
+      "location": "sealed",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0001_window.png",
+      "artifact_path": "sealed/EU-PETI-0001/EU-PETI-0001-CAP-0001_window.png",
+      "artifact_sha256": "1b697ac4e5cba5851e10d19a86c9b681d2464bbac96f274d55e0ab26f38d7fd6",
+      "leaf_index": 64,
+      "leaf_hash": "73d82421e5b852dd047edec4e524cf4925dd48417cad081b6f527288939446d1",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "4ec8539779849646c2f0502bd0ccfc749debc26c444414565fbac845c2d63b26"
+        },
+        {
+          "position": "right",
+          "hash": "60c6845f1223b90ea1713f616f590f79a786b7d6bd289806c7ac613515579cd7"
+        },
+        {
+          "position": "right",
+          "hash": "db03e4a5c7d676e9b49835fe30d3926a370b5c78cd142e056982438f88cec9cf"
+        },
+        {
+          "position": "right",
+          "hash": "80c1ec6eb6d71dfd8e7adb6882700b49d788fb7da7318e6aa176ce4be98d81c9"
+        },
+        {
+          "position": "right",
+          "hash": "fdf6066895c17f10f290dae53931a55cb1c8759b94566553938a02748ab9ec79"
+        },
+        {
+          "position": "right",
+          "hash": "5f3088f48b76675424d313683f5c7ecc409e37f6c0b5dd43687815bf888247c1"
+        },
+        {
+          "position": "left",
+          "hash": "c4d4929c32e7df1e5c4bd320982ef8870e86c9c0e12d22a75969dc719633524b"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0002",
+      "artifact_type": "SEALED",
+      "artifact_id": "c2009af21b21e9edd76caf8c45efb8d0f835e181f533186783bce1bc1492222f",
+      "location": "sealed",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0002_window.png",
+      "artifact_path": "sealed/EU-PETI-0001/EU-PETI-0001-CAP-0002_window.png",
+      "artifact_sha256": "fe5f8e0c6b8b2cd0adef214d31b559c714a3e03e22a082ab4528558c9c33e2a2",
+      "leaf_index": 65,
+      "leaf_hash": "4ec8539779849646c2f0502bd0ccfc749debc26c444414565fbac845c2d63b26",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "73d82421e5b852dd047edec4e524cf4925dd48417cad081b6f527288939446d1"
+        },
+        {
+          "position": "right",
+          "hash": "60c6845f1223b90ea1713f616f590f79a786b7d6bd289806c7ac613515579cd7"
+        },
+        {
+          "position": "right",
+          "hash": "db03e4a5c7d676e9b49835fe30d3926a370b5c78cd142e056982438f88cec9cf"
+        },
+        {
+          "position": "right",
+          "hash": "80c1ec6eb6d71dfd8e7adb6882700b49d788fb7da7318e6aa176ce4be98d81c9"
+        },
+        {
+          "position": "right",
+          "hash": "fdf6066895c17f10f290dae53931a55cb1c8759b94566553938a02748ab9ec79"
+        },
+        {
+          "position": "right",
+          "hash": "5f3088f48b76675424d313683f5c7ecc409e37f6c0b5dd43687815bf888247c1"
+        },
+        {
+          "position": "left",
+          "hash": "c4d4929c32e7df1e5c4bd320982ef8870e86c9c0e12d22a75969dc719633524b"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0001",
+      "capture_id": "EU-PETI-0001-CAP-0003",
+      "artifact_type": "SEALED",
+      "artifact_id": "f738881a2a7b2f3175875788e14d90e0ce87d83f265b5536800d3735a2e8d5a1",
+      "location": "sealed",
+      "relative_path": "EU-PETI-0001/EU-PETI-0001-CAP-0003_window.png",
+      "artifact_path": "sealed/EU-PETI-0001/EU-PETI-0001-CAP-0003_window.png",
+      "artifact_sha256": "0353d11df6dfc1893ccfc4eea708d5bac713ade96353cd5ced4e341be123630f",
+      "leaf_index": 66,
+      "leaf_hash": "a1b8f60b9e56a5a760a93d8223f031abf93f657a5151bbbd6750fa59bf2c9dab",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "1e09a5912c2b20a87d6dc4906b118e2099129d5c0d2a6cb293cb9ef46eac4162"
+        },
+        {
+          "position": "left",
+          "hash": "af44c05f5b217c809c493ebe166c6b65771387d0f4fe48ece2abc4f9d787b710"
+        },
+        {
+          "position": "right",
+          "hash": "db03e4a5c7d676e9b49835fe30d3926a370b5c78cd142e056982438f88cec9cf"
+        },
+        {
+          "position": "right",
+          "hash": "80c1ec6eb6d71dfd8e7adb6882700b49d788fb7da7318e6aa176ce4be98d81c9"
+        },
+        {
+          "position": "right",
+          "hash": "fdf6066895c17f10f290dae53931a55cb1c8759b94566553938a02748ab9ec79"
+        },
+        {
+          "position": "right",
+          "hash": "5f3088f48b76675424d313683f5c7ecc409e37f6c0b5dd43687815bf888247c1"
+        },
+        {
+          "position": "left",
+          "hash": "c4d4929c32e7df1e5c4bd320982ef8870e86c9c0e12d22a75969dc719633524b"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0002",
+      "capture_id": "EU-PETI-0002-CAP-0001",
+      "artifact_type": "SEALED",
+      "artifact_id": "8614551f84e6f00a08e78c65e95b3598163fde0c6a2371c5cc939a77040ffcef",
+      "location": "sealed",
+      "relative_path": "EU-PETI-0002/EU-PETI-0002-CAP-0001_window.png",
+      "artifact_path": "sealed/EU-PETI-0002/EU-PETI-0002-CAP-0001_window.png",
+      "artifact_sha256": "cb3cdb98b385e8bf11eb8aac17e2df328667b5561d7565975f996d2ff8c3439c",
+      "leaf_index": 67,
+      "leaf_hash": "1e09a5912c2b20a87d6dc4906b118e2099129d5c0d2a6cb293cb9ef46eac4162",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "a1b8f60b9e56a5a760a93d8223f031abf93f657a5151bbbd6750fa59bf2c9dab"
+        },
+        {
+          "position": "left",
+          "hash": "af44c05f5b217c809c493ebe166c6b65771387d0f4fe48ece2abc4f9d787b710"
+        },
+        {
+          "position": "right",
+          "hash": "db03e4a5c7d676e9b49835fe30d3926a370b5c78cd142e056982438f88cec9cf"
+        },
+        {
+          "position": "right",
+          "hash": "80c1ec6eb6d71dfd8e7adb6882700b49d788fb7da7318e6aa176ce4be98d81c9"
+        },
+        {
+          "position": "right",
+          "hash": "fdf6066895c17f10f290dae53931a55cb1c8759b94566553938a02748ab9ec79"
+        },
+        {
+          "position": "right",
+          "hash": "5f3088f48b76675424d313683f5c7ecc409e37f6c0b5dd43687815bf888247c1"
+        },
+        {
+          "position": "left",
+          "hash": "c4d4929c32e7df1e5c4bd320982ef8870e86c9c0e12d22a75969dc719633524b"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0003",
+      "capture_id": "EU-PETI-0003-CAP-0001",
+      "artifact_type": "SEALED",
+      "artifact_id": "95eef13bc956127170164c711f85ed52272ffa8164c3babaa5df52919c8fe7ef",
+      "location": "sealed",
+      "relative_path": "EU-PETI-0003/EU-PETI-0003-CAP-0001_window.png",
+      "artifact_path": "sealed/EU-PETI-0003/EU-PETI-0003-CAP-0001_window.png",
+      "artifact_sha256": "9c19c979408128ee256c0bc62317e3f76211adb85e21e1c10bec2b7d5b662a4d",
+      "leaf_index": 68,
+      "leaf_hash": "f768cf49a4aa6be9af4951754dc40a1735dbf684e5501798c4ff1eda9eefc1fd",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "d09a949b62d7e3596629c8b4f767fcc0ff51ce30d026aa25d20a4c5987b367a0"
+        },
+        {
+          "position": "right",
+          "hash": "a91c2816d435b01b513ee63dbe35cfca399d6cf10cc67f354e974540700f6f4f"
+        },
+        {
+          "position": "left",
+          "hash": "ec87b3abf7d1fbaa1f9487c66374ad8a7b1e89a9d540141057c7c8d57b4eca6c"
+        },
+        {
+          "position": "right",
+          "hash": "80c1ec6eb6d71dfd8e7adb6882700b49d788fb7da7318e6aa176ce4be98d81c9"
+        },
+        {
+          "position": "right",
+          "hash": "fdf6066895c17f10f290dae53931a55cb1c8759b94566553938a02748ab9ec79"
+        },
+        {
+          "position": "right",
+          "hash": "5f3088f48b76675424d313683f5c7ecc409e37f6c0b5dd43687815bf888247c1"
+        },
+        {
+          "position": "left",
+          "hash": "c4d4929c32e7df1e5c4bd320982ef8870e86c9c0e12d22a75969dc719633524b"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0004",
+      "capture_id": "EU-PETI-0004-CAP-0001",
+      "artifact_type": "SEALED",
+      "artifact_id": "02d81e58ba5d8058d32e4f195fda92644f6233dd28d34de6369bfc1eb9f6c580",
+      "location": "sealed",
+      "relative_path": "EU-PETI-0004/EU-PETI-0004-CAP-0001_window.png",
+      "artifact_path": "sealed/EU-PETI-0004/EU-PETI-0004-CAP-0001_window.png",
+      "artifact_sha256": "7a1de8a6796de050d6974d3a00e3edfac45bc72831648958fbd766e24311b265",
+      "leaf_index": 69,
+      "leaf_hash": "d09a949b62d7e3596629c8b4f767fcc0ff51ce30d026aa25d20a4c5987b367a0",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "f768cf49a4aa6be9af4951754dc40a1735dbf684e5501798c4ff1eda9eefc1fd"
+        },
+        {
+          "position": "right",
+          "hash": "a91c2816d435b01b513ee63dbe35cfca399d6cf10cc67f354e974540700f6f4f"
+        },
+        {
+          "position": "left",
+          "hash": "ec87b3abf7d1fbaa1f9487c66374ad8a7b1e89a9d540141057c7c8d57b4eca6c"
+        },
+        {
+          "position": "right",
+          "hash": "80c1ec6eb6d71dfd8e7adb6882700b49d788fb7da7318e6aa176ce4be98d81c9"
+        },
+        {
+          "position": "right",
+          "hash": "fdf6066895c17f10f290dae53931a55cb1c8759b94566553938a02748ab9ec79"
+        },
+        {
+          "position": "right",
+          "hash": "5f3088f48b76675424d313683f5c7ecc409e37f6c0b5dd43687815bf888247c1"
+        },
+        {
+          "position": "left",
+          "hash": "c4d4929c32e7df1e5c4bd320982ef8870e86c9c0e12d22a75969dc719633524b"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0005",
+      "capture_id": "EU-PETI-0005-CAP-0001",
+      "artifact_type": "SEALED",
+      "artifact_id": "2a3d78fbdc07c55d1b8c6d2b982bc5b299cb083ac9419fe0d78a072e9b7d969b",
+      "location": "sealed",
+      "relative_path": "EU-PETI-0005/EU-PETI-0005-CAP-0001_window.png",
+      "artifact_path": "sealed/EU-PETI-0005/EU-PETI-0005-CAP-0001_window.png",
+      "artifact_sha256": "85c837378c84ecc54ccbd56d9033263b59a30daad60d72c0272d17aeda941281",
+      "leaf_index": 70,
+      "leaf_hash": "e7087e55d65a8e222938cbe490535ea1376de59b9e60c7bafee031558a93a464",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "b82999fd31fa77dff653d2af331268b4741098b9954daa896735a1129b08e1b9"
+        },
+        {
+          "position": "left",
+          "hash": "5f057806f480837f1e7b57095e978d7ed35fb7d6ae0752a423787bde551617bf"
+        },
+        {
+          "position": "left",
+          "hash": "ec87b3abf7d1fbaa1f9487c66374ad8a7b1e89a9d540141057c7c8d57b4eca6c"
+        },
+        {
+          "position": "right",
+          "hash": "80c1ec6eb6d71dfd8e7adb6882700b49d788fb7da7318e6aa176ce4be98d81c9"
+        },
+        {
+          "position": "right",
+          "hash": "fdf6066895c17f10f290dae53931a55cb1c8759b94566553938a02748ab9ec79"
+        },
+        {
+          "position": "right",
+          "hash": "5f3088f48b76675424d313683f5c7ecc409e37f6c0b5dd43687815bf888247c1"
+        },
+        {
+          "position": "left",
+          "hash": "c4d4929c32e7df1e5c4bd320982ef8870e86c9c0e12d22a75969dc719633524b"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0006",
+      "capture_id": "EU-PETI-0006-CAP-0001",
+      "artifact_type": "SEALED",
+      "artifact_id": "c1e263f85408037c9ab7dfd89b5210a524816dbb2e99ee42ffc425f502c67c06",
+      "location": "sealed",
+      "relative_path": "EU-PETI-0006/EU-PETI-0006-CAP-0001_window.png",
+      "artifact_path": "sealed/EU-PETI-0006/EU-PETI-0006-CAP-0001_window.png",
+      "artifact_sha256": "506ab474d123f2acaba14297703c955e499215424a5ea03967a98ebc70b5734d",
+      "leaf_index": 71,
+      "leaf_hash": "b82999fd31fa77dff653d2af331268b4741098b9954daa896735a1129b08e1b9",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "e7087e55d65a8e222938cbe490535ea1376de59b9e60c7bafee031558a93a464"
+        },
+        {
+          "position": "left",
+          "hash": "5f057806f480837f1e7b57095e978d7ed35fb7d6ae0752a423787bde551617bf"
+        },
+        {
+          "position": "left",
+          "hash": "ec87b3abf7d1fbaa1f9487c66374ad8a7b1e89a9d540141057c7c8d57b4eca6c"
+        },
+        {
+          "position": "right",
+          "hash": "80c1ec6eb6d71dfd8e7adb6882700b49d788fb7da7318e6aa176ce4be98d81c9"
+        },
+        {
+          "position": "right",
+          "hash": "fdf6066895c17f10f290dae53931a55cb1c8759b94566553938a02748ab9ec79"
+        },
+        {
+          "position": "right",
+          "hash": "5f3088f48b76675424d313683f5c7ecc409e37f6c0b5dd43687815bf888247c1"
+        },
+        {
+          "position": "left",
+          "hash": "c4d4929c32e7df1e5c4bd320982ef8870e86c9c0e12d22a75969dc719633524b"
+        }
+      ]
+    },
+    {
+      "record_id": "EU-PETI-0007",
+      "capture_id": "EU-PETI-0007-CAP-0001",
+      "artifact_type": "SEALED",
+      "artifact_id": "f4c2b202bdcf198f688c724a7773bd677cade14b1233629a746c950d78fbd859",
+      "location": "sealed",
+      "relative_path": "EU-PETI-0007/EU-PETI-0007-CAP-0001_window.png",
+      "artifact_path": "sealed/EU-PETI-0007/EU-PETI-0007-CAP-0001_window.png",
+      "artifact_sha256": "053623c804b7a1db4324b31c2325763ee7863c17f29091d34ea5e291bc2680be",
+      "leaf_index": 72,
+      "leaf_hash": "508cb0ba2d80fa38bc3ce771f976488a9918f52463b91d63bb9d1cb8aa1dc29a",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "508cb0ba2d80fa38bc3ce771f976488a9918f52463b91d63bb9d1cb8aa1dc29a"
+        },
+        {
+          "position": "right",
+          "hash": "9807c715d690658c48c378024d5dc9d10efc9db7171ba90565c3973471755e7f"
+        },
+        {
+          "position": "right",
+          "hash": "e248403a6390299cbf6a5e41f099ccbdfb389044880c09af3690f64aceb2cdf2"
+        },
+        {
+          "position": "left",
+          "hash": "6bc7946bda56fd4de86fc009736edc37d945b4458918c008cb480c69733a958d"
+        },
+        {
+          "position": "right",
+          "hash": "fdf6066895c17f10f290dae53931a55cb1c8759b94566553938a02748ab9ec79"
+        },
+        {
+          "position": "right",
+          "hash": "5f3088f48b76675424d313683f5c7ecc409e37f6c0b5dd43687815bf888247c1"
+        },
+        {
+          "position": "left",
+          "hash": "c4d4929c32e7df1e5c4bd320982ef8870e86c9c0e12d22a75969dc719633524b"
+        }
+      ]
+    }
+  ],
+  "tree_levels": [
+    [
+      "a683727ce872855a535b89a00d1c2d6e161243548f0d5e1fd6129d0ea040febd",
+      "b153bb1b8fd6283e31b3bb2ec99b133004afea6fc9c43a8542011bb28c3d4e4a",
+      "bcc93b45aa40b40d91739b26ee36b207e82b6e18340b909eb2baea0fb8786b50",
+      "c68cdade41ccd3f49f5c189a1ce4eff2279c1d7fc0a43ee341f911dda7d18c8d",
+      "14aa5a924b7501f56244ceec42165037333d8072f52a486a6b53d96bd34a2584",
+      "66ad67bedf2a74671f3b07eaa3f95040b7850dff9f498f26d299b703cc065a04",
+      "0c9d688335a06538f7ebb80ded7be8af98fc0a5c7d3671e785fa910bd34a4b00",
+      "55ccfd3b068ca5a1de31379f4422ea5f6e27b74ecfbe3faeaa01e8b7cf97b5b9",
+      "b91a149375bea551ff7175830cf0b40457315d6b019a31c3ef663dc101adac2f",
+      "1e950173ef542e20692e4ca2070a773986285160d23e0ace1d8f32ccbb0ce5d1",
+      "7908e62f185f259412348a2e0ccf7f66b28162e5d8c000fc02ead288b268a747",
+      "367481f8b8bfcdeeef5bfacb5d713fe65312cfd263cc33a27cf6a5533d23fec6",
+      "7fdd57dae04b1cde1ad0398df689de47f5b92957611a17ff67ade2e54a54217c",
+      "9f430f5fae153f7e81335a83f75f96489388f0213337ced0aa55d8f70ff662eb",
+      "1c60c5d82240743b32e318e7660e1d260c30a46403f0543a2001c80694e671f4",
+      "ea8f64a5de267755f62805ce204dacbd73f6cdae4bfb7e6e692809f1372f7858",
+      "3117de93c4c248abdddec3209a6600972f73a470bd127af138466eb1ba0dbe3b",
+      "1938db520902990332317943352d0897f0bfc38eaaa292bfcf8d245b83674099",
+      "32dbb6d732d686f4b2721ad4808a172ac6c241142c3b37a447adc362308a9764",
+      "6daa585bc78572ef037856cf2dad5fa3c92aa80718a96c6a6998dff005dedf2d",
+      "c2465a11b94b79c267faf1ee800e616c0b4fc7497a654bc5e771a7f4b4ecb160",
+      "26b197f16402bdcbdd8edb27af3bf63e09d72c8d70932e910b233fef5e2866f2",
+      "1e51cff453fd07a4b69d52c335fb32296d5e84b16cbc8f0ba0235020c3fd0e36",
+      "17f96c17a04b7f5821f73d56ef2ad3d9ab75b098453265ac0da16626cc5b14e0",
+      "1067100550fb831ac40922ad648592d2203ddeafdbc30cecf2c7b9691b93357f",
+      "2db574b62feb16e91d26dad825f05fb2f5b25e198ed4ad6633c176f1f2152fcb",
+      "508acd165bfd20dfa7463a3b10c22cd522205846516471068e9bc44f8ac42d7a",
+      "43704b050709ace91db652496cc06adb4ca7d04b043ea2556db54ddcb359c69f",
+      "e2bc83f0f1583d7a063a5beaea83c50a229c033d3248b2fc02afa08360885b15",
+      "f7c8a741f0e7dcf43252b6821218b1df312cba61a670d7766856d294291b2ded",
+      "783a7da7cb7473e8adaa1dee64f2a94052360fa79c7ce1bb9f3f9c50da1aa34f",
+      "6fd79e757ae7ac92aae2a3a11fe46e3ddcf9594ef4c8359dc2dc36a7417d60fb",
+      "4192d9cd403fd3bda877ab0ac15dcf2a37d420d91022cb10269bbc2b3d2ef30c",
+      "ebab0216ee9508db4ee4bf70a1f88cd32ac7b300bc74c3105a57edf8bbec9b11",
+      "2e9a7839284a2dcaaab1503e461045cf7c79c782895fa164c6a512865756bf75",
+      "e8ed33c72ff153cab8fbac605ce5dfcf914ec2ecd980f5609b7ac74e8ebd852d",
+      "90bde4704da942d0bc2898591c9e17e358c24c05f3fb9efeb63fe519a66e4c79",
+      "91bb0f7d40eecb68c6b0879d453d9cda4c9e9029b47504ceeaa7b63eac610f1e",
+      "b3b0abfeeb7c5b48619ca26c19b418e73524c4022ad136d3a10714b6117fbc27",
+      "e836e8c82598150b4eac7b0aa8c7bbd821f92e333ad37bd68c254746660f14d2",
+      "7c9291ac14d07f0180236f91cd434455499b8cde57647ba5383561319cd97940",
+      "067bf9268248a0b3e6d2ff9f8179cc9ac71f99912f54ffeedd1e83f82b73726e",
+      "ee392c915df9f55ba2bd47c1880c45d765a0a89f6a16936b9f332dd769e4a96b",
+      "839044afda765b00afb89eda77461534a5c3b18502a5d20eb23007fe4cdf103f",
+      "d010c69a9d96cb55e23067400357988bd41d044f15ba3f607d0a2cf106001d2d",
+      "6af9990c40c10e98a2f30f84b974089467a0fe2f14813d9dc388d0b5aa58248c",
+      "0cbaee1468f1ddff2a83b60f896b0cf40fe40bc73ab991c59f56469b2cbbb069",
+      "1d61e60d4c360b10a5ae0f2535d8dc4a40d79a63e39a45a136745acc3b897e05",
+      "92a9eed6f4249f68158b2373a85271f835431ea4d86ada19be1b6fecb33429bb",
+      "3a86b572a3d049efe3ca0a3ad457dbf78ab8bb4f9841c93c4c0386e6fb72189d",
+      "176ffcb9fe53f7e1bebc2f753577aab67f1e6d62af689ecbe01bc265c11266e3",
+      "f22259bc116b911783d55e03c3058544bc1487b1cc4dad066e714935428ffa4c",
+      "047367103a9f2b371b01bd1a88386703f72b10aba68fcc8e70d274e47b949e11",
+      "a9c5d308731191bcb8348e1441312d5fd53ba7007a1ab82dea4ea38a8001b7a5",
+      "b218ab8238bf1658543c2d02ab21d89f33006a968c78e66beb8a742975ad83e3",
+      "10f118f6e553cb31aa3101dcb32e4a089fa91cf28dd18a88e993906c56c93eae",
+      "cd1a7603b214dd05d551dc233868f0cb38bf808a41c88b32440ae80c3d8c90db",
+      "50ad3e6e23ce0291efe54ccef93cf6370e64a80ebf0a6b66d8ce1862722f0d38",
+      "e0d18bca44c5284348951b96c03adbce1940e785ab9cff72e03dcb6c2f3f6b01",
+      "46970036cb1eb8a01e266ece084bf76678c27a341dd91aab1af9f9459d2abe89",
+      "2b0cc6a674e09bfc094411cf8a333873cb8aaf92651381ffd4ccb169f5e60ac0",
+      "1f0a87ac193980b39725c603953dbee0c7f4cd5517ede2afe999366fda26ee27",
+      "4b44715ed82a56f65e924b13d2673fb33c620fa2c4421d2ef639c11195b28d7f",
+      "c69dc1cb80bfc7ccdddfb53482251968af81f42535355426bf013e00a325cc0f",
+      "73d82421e5b852dd047edec4e524cf4925dd48417cad081b6f527288939446d1",
+      "4ec8539779849646c2f0502bd0ccfc749debc26c444414565fbac845c2d63b26",
+      "a1b8f60b9e56a5a760a93d8223f031abf93f657a5151bbbd6750fa59bf2c9dab",
+      "1e09a5912c2b20a87d6dc4906b118e2099129d5c0d2a6cb293cb9ef46eac4162",
+      "f768cf49a4aa6be9af4951754dc40a1735dbf684e5501798c4ff1eda9eefc1fd",
+      "d09a949b62d7e3596629c8b4f767fcc0ff51ce30d026aa25d20a4c5987b367a0",
+      "e7087e55d65a8e222938cbe490535ea1376de59b9e60c7bafee031558a93a464",
+      "b82999fd31fa77dff653d2af331268b4741098b9954daa896735a1129b08e1b9",
+      "508cb0ba2d80fa38bc3ce771f976488a9918f52463b91d63bb9d1cb8aa1dc29a"
+    ],
+    [
+      "8ea7685062c92c99ca9d35a160bb0c92dbfd3cfaab13278f6368ed1f77a1f600",
+      "1d39ad1caa5e80ffeebb3f2484a4cdff2bc536d875ee1a32fa6bc6d260172cd8",
+      "3e63ae27c072e3ccb3a29cbb2fe2779d5ba4289ceed468b10a6aed5ab367fdaa",
+      "1c9ae091a9de147e58a6ade5efd996672e06151077fc08ec6032d9ae0cbf7aaa",
+      "526f23fbcb60bc135f78aa0d997a079c741c51b1eb92321f5fd38c055b0e7164",
+      "75c1f6c3f34ca93fd235bdda16026a54f5f34a8874bafd3904e6a8819e20df05",
+      "84b2990ed5532497a3ddcb07ec950885e80972f470bea56d5315366ddeb43af5",
+      "19d83ba4f6f27eff03b1f752efa1835e4b4ec92c6f4118f4dd47ea7a4a965c79",
+      "160ef4339a0befe1f6bc52dab746433c3a44cb58e127affcca9135f1bf53016e",
+      "6767b37de7366a9baf35cdf4cdfb970c519959a823f662ff43ca6569d0fd2c39",
+      "41b3603c4fa011c3ac5ec96ba1aba327f1fc033e87c3f6d5e63b5b54ab3aad6b",
+      "a575e1ac9072e25c0ffe42c527114488e229a1530bfb5127ae9a462eb2fd6022",
+      "1d263317eb58cf337678f906e078b054eddff48d5bd2254c240efa7e8af4296a",
+      "5b6c5468236045a3ded99e7611b66c60f44f096517b5a6a6ec3744766085608c",
+      "77babacb2dba6bc5f69cbb5212d82a5dc25a1dd354ea82e457e34dc8e9cdaa63",
+      "3c842490eb47cb841c44b15d98bcf894d5146ecb03ea733e571a1d9fd2f6fb30",
+      "820529313214066a64b9f2f1ecc406a37aada0d8441b824710263feab3f298fe",
+      "2f14fec44c5439916794b065423367b840f6c930ed5248f0255a0ba13883b42e",
+      "ea1e00cd1435d238777a528f27568e33db032b994b93c952291c52eac977c5ac",
+      "2ffc4bfccfb130a302be04a7044743cbd713ce8fbc6fc3a5e04d4f9d374d33d5",
+      "1173f60fe9d666e867a11151d26870d9b6bda3c0b9a6538c6c8ac413a9808b05",
+      "bfdec1184a80d81a301509107a0b49e8212b8d566e571e4cc6d8663595d767c6",
+      "50e3f4cd6f6df1fe43228df6dc19504fddf065840a3233055d434e8837d7af55",
+      "338b5ce579ed64ed7c618c1cee5e238f2925d97917d533d614cf829f8d12e2c5",
+      "d9f59a5246eb2e467fba94a1264caba2e5ff7f7a3900ea5a3a84288a61794288",
+      "b54d290c64798a0d61d4e1b5d585eeaa124b70b791a17f96729007e52a19603c",
+      "e8160797a6ba24cf3a9104a454a226dd2807480b5bee10b142f603102bc41532",
+      "c7384b4d9819ea57e24e48eba5ee567d1f918d12069f4664318bd90973717598",
+      "aa034df656e4e720c7a392bc7844ba1e7d7428ba0f131bb53dbcb1606bf7edfb",
+      "b3e4563fd222401b9adf0bcf3eb39dfd2e49daba321204ab190fd489377f0f95",
+      "2b0fb4156bb04c98988533ca6eeef3fe64d2080fa7112ac2ce4983fec38e7342",
+      "50646669e58485736728a75fdb57af559a2c26e86323b0d6206832f34566e5fd",
+      "af44c05f5b217c809c493ebe166c6b65771387d0f4fe48ece2abc4f9d787b710",
+      "60c6845f1223b90ea1713f616f590f79a786b7d6bd289806c7ac613515579cd7",
+      "5f057806f480837f1e7b57095e978d7ed35fb7d6ae0752a423787bde551617bf",
+      "a91c2816d435b01b513ee63dbe35cfca399d6cf10cc67f354e974540700f6f4f",
+      "9807c715d690658c48c378024d5dc9d10efc9db7171ba90565c3973471755e7f"
+    ],
+    [
+      "a2c5b73eec9b0c5e7511be43c540b0e5bc7433dd179b50f0f4566af33be00a7b",
+      "ec3519f3c3cf4a6af064a757059e76bad55ecb90e8e444c60ef1c0fae63cebf4",
+      "6118ee9acf9f4ddb222b02450bafd8e04aded7b27846091a9a20a12cf7db1e02",
+      "7e984a0dd5dbcbc19c046f34cfab23f517cb647692905ee1f559b2eed9080b61",
+      "9dd3243f45fce9f7e34383d6813fc100847f6d67da19e52af9eb1675b5a1a857",
+      "3ac76d6078424f8fa46f18275b84bae5e6086a861a4b744e18daa4d21045b513",
+      "33c0e7c190dd7e0000b14c4d5afebed14a5e8c8fa538b37dfe862ec515cc3a11",
+      "418aed88be8d398105d6736c40d78c6c2a50337c0160fddd2e281c39b25056d7",
+      "19a942b79796cd2e4048b1570c670d807ef7ba9e51a64bb497b4b012879308af",
+      "23f61dcc9837532ce40fc8af06d820c69182f2de8afb227231bb7a2f35e41d99",
+      "d8e7ae05c3d9cc3ef8588417ac90c73accb5f5d535f7ecf0a8cf596e29d0ed41",
+      "52e2428ead42c0df6e9c88eb4b7fc7e9d2307116b313976437202915a85ce06d",
+      "815097a845769105c417227f826de2c74d7257d50c99730cbf9e7e30cb5b4677",
+      "8e595a9d5d0205b0bfb6e14ec26166e5273dd23d454f1bc18ce2946b3c091abd",
+      "d70d6fab12bfaffbf11ca19b033edb4a0e0ed32126c26b56e8aa1b6161394e34",
+      "8a58b5feb74e8cf63abcbc4a3257c6b6d13d5e52085fecdfdaa637bb7e687bae",
+      "ec87b3abf7d1fbaa1f9487c66374ad8a7b1e89a9d540141057c7c8d57b4eca6c",
+      "db03e4a5c7d676e9b49835fe30d3926a370b5c78cd142e056982438f88cec9cf",
+      "e248403a6390299cbf6a5e41f099ccbdfb389044880c09af3690f64aceb2cdf2"
+    ],
+    [
+      "9b1dc36159d9355ae679a06bba85616669b844e9c5691d9b20abb123d0406eb5",
+      "923ac15ecfc4d3b73cffa203109b0e386ad98b49d8c4675a8bc7f1bbaac6a6a4",
+      "49fc1a69d9233882099a404f1cb45000d9aa8ba89698d6f60d88ff9c84108ce3",
+      "add3071df039ed9230f6896d68c85a3a2e271a0188fc253eaa2da0480b9614f9",
+      "ced18d15f2cc65a82a9431b355e85e7ef24523ddc7c1938acb1020dbf757b9b7",
+      "8212f840fa1e9efccc22ca672cdc4ce424db3d0090ebb63da598430f592defed",
+      "14b08da7d4a05b9b82347c79e90e9b859ef8530712c77e48a526b15ed59be955",
+      "fd894ae88d1da2ec6031b0fcf81f22110c7ee8600ed10b653eea5af377c041fc",
+      "6bc7946bda56fd4de86fc009736edc37d945b4458918c008cb480c69733a958d",
+      "80c1ec6eb6d71dfd8e7adb6882700b49d788fb7da7318e6aa176ce4be98d81c9"
+    ],
+    [
+      "272df2ed5b0580c3cc4d3a1b1dd505e610de229966cce1ed6410706b77d17595",
+      "067709f446726375dc86d9f6dc4cb23f7b1acd35ec64790824e058ceec897b44",
+      "62f49bdba7623f7b58d1821b555eb09f941ae2841512160797003750164eff11",
+      "dd91eb6d143ea62192342fd1ee457d1b3c7bd195506e16d9cbe06d870cdb4d4f",
+      "fdf6066895c17f10f290dae53931a55cb1c8759b94566553938a02748ab9ec79"
+    ],
+    [
+      "5eee643324c414453c63e70adf7f89edb47715ca4aa451ac8acefc3bb8390e6e",
+      "5de4cdc6dac7794ea5fbb6cf040d81333e33af1a02bc925c06810bef4790b638",
+      "5f3088f48b76675424d313683f5c7ecc409e37f6c0b5dd43687815bf888247c1"
+    ],
+    [
+      "c4d4929c32e7df1e5c4bd320982ef8870e86c9c0e12d22a75969dc719633524b",
+      "a10672550825c4870d314f1436b4679cf9c5cfe3ca564fcac7cfac3f44b2d378"
+    ],
+    [
+      "8cc06ef021251a7f1ed3affbfc26bd647b2914bfd906658eb15a22e32a0b5952"
+    ]
+  ],
+  "scope_note": "La raíz de Merkle compromete criptográficamente el conjunto cerrado de huellas SHA-256 del manifiesto origen. Apta para anclaje en OpenTimestamps (.ots) o blockchain."
+}

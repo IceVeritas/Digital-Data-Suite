@@ -1,0 +1,316 @@
+{
+  "schema": "iceveritas.capture_sidecar.v1",
+  "record_id": "EU-PETI-0001",
+  "capture_id": "EU-PETI-0001-CAP-0002",
+  "capture_type": "window",
+  "capture_area": null,
+  "capture_details": {
+    "capture_source": "x11_window",
+    "window_id": "0x04c00003",
+    "window_pid": 8576,
+    "window_title": "IceVeritas Inicio | PETI | Comisiones | Parlamento Europeo - Google Chrome",
+    "window_geometry": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1040
+    },
+    "image_dimensions": {
+      "width": 1920,
+      "height": 1040
+    },
+    "display": ":0",
+    "session_type": "x11"
+  },
+  "capture_utc": "2026-12-29T13:01:02.761141Z",
+  "source_url": "https://www.europarl.europa.eu/petitions/es/petition/readit",
+  "page_title": "Inicio | PETI | Comisiones | Parlamento Europeo",
+  "resolved_remote_ip": "99.86.109.34",
+  "resolved_remote_ip_source": "legacy system DNS lookup; not an observed browser connection",
+  "dns_intelligence": {
+    "schema": "iceveritas.dns_intelligence.v1",
+    "queried_at_utc": "2026-12-29T13:01:02.761165Z",
+    "hostname": "www.europarl.europa.eu",
+    "status": "RESOLVED",
+    "resolver": {
+      "source": "system configuration",
+      "nameservers": [
+        "192.168.98.1"
+      ],
+      "port": 53,
+      "lifetime_seconds": 1.5,
+      "timeout_seconds": 2.0
+    },
+    "records": {
+      "A": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "A",
+        "queried_at_utc": "2026-12-29T13:01:02.761648Z",
+        "duration_ms": 44.205,
+        "status": "ANSWER",
+        "ttl_seconds": 60,
+        "answers": [
+          {
+            "address": "99.86.109.34"
+          },
+          {
+            "address": "99.86.109.128"
+          },
+          {
+            "address": "99.86.109.76"
+          },
+          {
+            "address": "99.86.109.79"
+          }
+        ],
+        "error": null
+      },
+      "AAAA": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "AAAA",
+        "queried_at_utc": "2026-12-29T13:01:02.805890Z",
+        "duration_ms": 12.891,
+        "status": "NODATA",
+        "ttl_seconds": null,
+        "answers": [],
+        "error": {
+          "type": "NoAnswer",
+          "code": "NODATA",
+          "message": "No hay datos para este tipo de registro."
+        }
+      },
+      "CNAME": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "CNAME",
+        "queried_at_utc": "2026-12-29T13:01:02.818817Z",
+        "duration_ms": 6.798,
+        "status": "ANSWER",
+        "ttl_seconds": 117,
+        "answers": [
+          {
+            "target": "d1lmik9x9wq9ee.cloudfront.net."
+          }
+        ],
+        "error": null
+      },
+      "MX": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "MX",
+        "queried_at_utc": "2026-12-29T13:01:02.825643Z",
+        "duration_ms": 31.583,
+        "status": "NODATA",
+        "ttl_seconds": null,
+        "answers": [],
+        "error": {
+          "type": "NoAnswer",
+          "code": "NODATA",
+          "message": "No hay datos para este tipo de registro."
+        }
+      },
+      "NS": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "NS",
+        "queried_at_utc": "2026-12-29T13:01:02.857260Z",
+        "duration_ms": 28.94,
+        "status": "ANSWER",
+        "ttl_seconds": 21546,
+        "answers": [
+          {
+            "target": "ns-315.awsdns-39.com."
+          },
+          {
+            "target": "ns-1492.awsdns-58.org."
+          },
+          {
+            "target": "ns-665.awsdns-19.net."
+          },
+          {
+            "target": "ns-1919.awsdns-47.co.uk."
+          }
+        ],
+        "error": null
+      },
+      "SOA": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "SOA",
+        "queried_at_utc": "2026-12-29T13:01:02.886229Z",
+        "duration_ms": 7.596,
+        "status": "ANSWER",
+        "ttl_seconds": 6,
+        "answers": [
+          {
+            "mname": "ns-665.awsdns-19.net.",
+            "rname": "awsdns-hostmaster.amazon.com.",
+            "serial": 1,
+            "refresh": 7200,
+            "retry": 900,
+            "expire": 1209600,
+            "minimum": 86400
+          }
+        ],
+        "error": null
+      },
+      "TXT": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "TXT",
+        "queried_at_utc": "2026-12-29T13:01:02.893854Z",
+        "duration_ms": 45.005,
+        "status": "NODATA",
+        "ttl_seconds": null,
+        "answers": [],
+        "error": {
+          "type": "NoAnswer",
+          "code": "NODATA",
+          "message": "No hay datos para este tipo de registro."
+        }
+      },
+      "CAA": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "CAA",
+        "queried_at_utc": "2026-12-29T13:01:02.938892Z",
+        "duration_ms": 36.187,
+        "status": "NODATA",
+        "ttl_seconds": null,
+        "answers": [],
+        "error": {
+          "type": "NoAnswer",
+          "code": "NODATA",
+          "message": "No hay datos para este tipo de registro."
+        }
+      },
+      "SRV": {
+        "query_name": "www.europarl.europa.eu.",
+        "record_type": "SRV",
+        "queried_at_utc": "2026-12-29T13:01:02.975113Z",
+        "duration_ms": 5.799,
+        "status": "NODATA",
+        "ttl_seconds": null,
+        "answers": [],
+        "error": {
+          "type": "NoAnswer",
+          "code": "NODATA",
+          "message": "No hay datos para este tipo de registro."
+        }
+      },
+      "PTR": {
+        "status": "RESOLVED",
+        "queries": [
+          {
+            "query_name": "34.109.86.99.in-addr.arpa.",
+            "record_type": "PTR",
+            "queried_at_utc": "2026-12-29T13:01:02.981007Z",
+            "duration_ms": 6.781,
+            "status": "ANSWER",
+            "ttl_seconds": 12238,
+            "answers": [
+              {
+                "target": "server-99-86-109-34.cdg52.r.cloudfront.net."
+              }
+            ],
+            "error": null
+          },
+          {
+            "query_name": "128.109.86.99.in-addr.arpa.",
+            "record_type": "PTR",
+            "queried_at_utc": "2026-12-29T13:01:02.987869Z",
+            "duration_ms": 9.612,
+            "status": "ANSWER",
+            "ttl_seconds": 20855,
+            "answers": [
+              {
+                "target": "server-99-86-109-128.cdg52.r.cloudfront.net."
+              }
+            ],
+            "error": null
+          },
+          {
+            "query_name": "76.109.86.99.in-addr.arpa.",
+            "record_type": "PTR",
+            "queried_at_utc": "2026-12-29T13:01:02.997561Z",
+            "duration_ms": 6.658,
+            "status": "ANSWER",
+            "ttl_seconds": 21545,
+            "answers": [
+              {
+                "target": "server-99-86-109-76.cdg52.r.cloudfront.net."
+              }
+            ],
+            "error": null
+          },
+          {
+            "query_name": "79.109.86.99.in-addr.arpa.",
+            "record_type": "PTR",
+            "queried_at_utc": "2026-12-29T13:01:03.004300Z",
+            "duration_ms": 12.29,
+            "status": "ANSWER",
+            "ttl_seconds": 21545,
+            "answers": [
+              {
+                "target": "server-99-86-109-79.cdg52.r.cloudfront.net."
+              }
+            ],
+            "error": null
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "record_type": "AAAA",
+        "query_name": "www.europarl.europa.eu.",
+        "type": "NoAnswer",
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro."
+      },
+      {
+        "record_type": "MX",
+        "query_name": "www.europarl.europa.eu.",
+        "type": "NoAnswer",
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro."
+      },
+      {
+        "record_type": "TXT",
+        "query_name": "www.europarl.europa.eu.",
+        "type": "NoAnswer",
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro."
+      },
+      {
+        "record_type": "CAA",
+        "query_name": "www.europarl.europa.eu.",
+        "type": "NoAnswer",
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro."
+      },
+      {
+        "record_type": "SRV",
+        "query_name": "www.europarl.europa.eu.",
+        "type": "NoAnswer",
+        "code": "NODATA",
+        "message": "No hay datos para este tipo de registro."
+      }
+    ],
+    "duration_ms": 255.473,
+    "dnssec_validation": "NOT_PERFORMED",
+    "legacy_resolved_remote_ip": "99.86.109.34",
+    "legacy_resolution": {
+      "status": "RESOLVED",
+      "error": null
+    },
+    "connection_observation": {
+      "status": "NOT_OBSERVED",
+      "ip": null,
+      "method": null
+    },
+    "completed_at_utc": "2026-12-29T13:01:03.016641Z"
+  },
+  "acquisition_tool": "IV Browser 1.4.0 Beta 3 (Linux X11)",
+  "operator_note": "Informacion general sobre inicio de una peticion: Lea esto antes de empezar\n1. Es posible que una petición similar o incluso idéntica ya haya sido presentada por otro ciudadano europeo. Por lo tanto, puede ser buena idea dirigirse en primer lugar a la sección Ver peticiones y buscar peticiones sobre temas similares. En lugar de presentar una nueva petición sobre un asunto existente, puede plantearse la posibilidad de adherirse a peticiones que estén abiertas a adhesiones en el portal.\n\n2. La Comisión de Peticiones recibe cada año un gran número de peticiones. El tratamiento de dichas peticiones puede llevar un tiempo considerable. Por lo tanto, si su problema requiere una atención urgente, piense detenidamente cuál sería el organismo susceptible de ayudarle inmediatamente o cuál sería la autoridad competente cerca de usted (local, regional, nacional).\n\n3. Es importante que tenga en cuenta que el Parlamento Europeo no puede revocar las decisiones adoptadas por las autoridades competentes de los Estados miembros. El Parlamento Europeo no es un órgano judicial y no tiene facultades para realizar investigaciones judiciales, dictar sentencias o revocar decisiones de los tribunales de justicia de los Estados miembros.\n\n4. La Comisión de Peticiones no ofrece asistencia ni asesoramiento jurídico o financiero, no examina solicitudes de empleo, no homologa procedimientos, no evalúa teorías científicas ni presta otros servicios personales.\n\n5. La Comisión de Peticiones del Parlamento Europeo no responde a solicitudes de información (sírvase dirigirse a AskEP) ni a comentarios generales sobre las políticas de la Unión. La Comisión de Peticiones no ofrece dictámenes jurídicos.\n\n6. Las peticiones ilegibles, confusas o que contengan un lenguaje vulgar o inciten al odio no pueden ser tratadas.\n\n7. Para más información sobre el procedimiento de petición y para asistencia técnica, lea atentamente la sección de preguntas más frecuentes del Portal de Peticiones.\n\n8. Los peticionarios que deseen recurrir una decisión relativa a su petición deben enviar un correo electrónico a peti-secretariat@europarl.europa.eu en lugar de presentar una nueva petición.",
+  "artifacts": {
+    "png_file": "EU-PETI-0001-CAP-0002_window.png",
+    "png_sha256": "501bff608a7affe998a2131fe7f5faf54f6a65f3fd81a95e59fdc97788da0804",
+    "mhtml_file": "EU-PETI-0001-CAP-0002.mhtml",
+    "mhtml_sha256": "807216c4aa39316f3289d5c10298475d419e57616eaf87f75626ddff977d9180"
+  }
+}
