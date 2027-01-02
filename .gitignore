@@ -25,3 +25,10 @@ _pgbackup
 pinegrow.json
 /contact/
 contact
+/_drafts/
+/data/*
+!/data/iv_browser/
+/data/iv_browser/*
+!/data/iv_browser/index.html
+!/data/iv_browser/adquisicion.html
+!/data/iv_browser/aspectos-juridicos.html
